@@ -1,4 +1,4 @@
 Workspace {
     toolchain: "0.0.30"
-    members: ["mentions", "recall", "drafts", "rolls", "folk", "atlas", "tabletop", "examples"]
+    members: ["mentions", "recall", "drafts", "rolls", "folk", "atlas", "tabletop", "srd", "examples"]
 }
