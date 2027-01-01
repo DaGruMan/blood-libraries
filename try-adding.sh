@@ -1,6 +1,8 @@
 #!/bin/sh
 # Adds each library to an empty project, from the last commit here, and uses it once.
 set -e
+# atlas brings folk from the same place, which Blood only allows for a local one if asked.
+export BLOOD_PKG_ALLOW_LOCAL=1
 here=$(cd "$(dirname "$0")" && pwd)
 rev=$(git -C "$here" rev-parse HEAD)
 work=$(mktemp -d)
@@ -9,7 +11,6 @@ try() {
     blood new "$work/$1" --name app --lib > /dev/null
     (
         cd "$work/$1"
-        rm -f ./*.blood.bak
         blood pkg add "file://$here" --rev "$rev" --path "$1" --name "$1"
         printf 'namespace app\n\ntest "it can be used" {\n    %s\n}\n' "$2" > used_tests.blood
         blood test used_tests.blood
