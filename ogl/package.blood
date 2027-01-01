@@ -1,0 +1,8 @@
+/// 297 more creatures as stat blocks, under the Open Game License 1.0a.
+Package {
+    name: "ogl"
+    version: "0.1.0"
+    src: "."
+    caps: []
+    deps: [Dep { name: "tabletop" }]
+}

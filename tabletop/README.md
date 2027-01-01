@@ -1,7 +1,8 @@
 # tabletop
 
 Fifth edition rules for programs about tabletop games: character sheets, stat blocks, encounter difficulty and treasure.
-The creatures themselves are in [`srd`](../srd/README.md).
+The creatures themselves are in [`srd`](../srd/README.md), and more of them, under a stricter license, in
+[`ogl`](../ogl/README.md).
 
 ## Character sheets
 

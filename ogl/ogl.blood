@@ -1,0 +1,55 @@
+/// 297 creatures that the SRD 5.2.1 doesn't have, under the Open Game License 1.0a. Every stat block here is Open Game
+/// Content, and the code around them is not. A program that uses them has to carry [[LICENSE]].
+namespace ogl
+
+/// Enough about a creature to choose it from a list, without reading its whole stat block.
+@derive(Eq, Show, std.Json)
+pub struct Listing { pub name: str, pub kind: str, pub cr: tabletop.Cr, pub xp: u64 }
+
+/// Calls `f` with each stat block as text, from A to Z.
+priv fn each(f: str -> () from { f }) {
+    for c in CREATURES_A_B { f(c) }
+    for c in CREATURES_C_D { f(c) }
+    for c in CREATURES_E_G { f(c) }
+    for c in CREATURES_H_M { f(c) }
+    for c in CREATURES_N_S { f(c) }
+    for c in CREATURES_T_Z { f(c) }
+}
+
+priv fn first_line(text: str) -> str {
+    text[0..text.find("\n") ?? text.len()].clone()
+}
+
+pub fn names() -> Vec<str> {
+    let out: Vec<str> = []
+    each() { c => out.push(first_line(c)) }
+    out
+}
+
+/// The creature with this name, whatever its capitals.
+pub fn creature(name: str) -> Option<tabletop.Creature> {
+    let want = std.text.lower(name.trim())
+    let out = Option<tabletop.Creature>.None
+    each() { c =>
+        if out is .None && std.text.lower(first_line(c)) == want { out = read(c) }
+    }
+    out
+}
+
+priv fn read(text: str) -> Option<tabletop.Creature> {
+    try { Option.Some(tabletop.read_creature(text)?) } catch { tabletop.NotACreature { .. } => .None }
+}
+
+/// Every creature. This reads 297 stat blocks, so keep the result.
+pub fn creatures() -> Vec<tabletop.Creature> {
+    let out: Vec<tabletop.Creature> = []
+    each() { c => if read(c) is .Some(x) { out.push(x) } }
+    out
+}
+
+/// Every creature in short, for a list or for [[tabletop.suggest]]. This reads them all too.
+pub fn listings() -> Vec<Listing> {
+    let out: Vec<Listing> = []
+    for c in creatures() { out.push(Listing { name: c.name.clone(), kind: c.kind.clone(), cr: c.cr, xp: c.xp }) }
+    out
+}

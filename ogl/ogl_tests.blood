@@ -1,0 +1,39 @@
+namespace ogl
+
+test "every stat block is read whole, and written back word for word" {
+    let all = names()
+    assert all.len() == 297
+    let seen: Set<str> = Set.new<str>()
+    for n in all { assert seen.insert(n.clone()) }
+    let n: u64 = 0
+    each() { c =>
+        let x = read(c)
+        assert x is .Some(_)
+        if x is .Some(k) {
+            if k.to_text() != "$c\n" { dbg(k.to_text()) }
+            assert k.to_text() == "$c\n"
+            assert !k.parts.is_empty() && !k.size.is_empty() && !k.kind.is_empty()
+            for p in k.parts { assert !p.deeds.is_empty() }
+            assert k.xp == k.cr.xp()
+            n += 1
+        }
+    }
+    assert n == 297
+}
+
+test "a creature is found by name" {
+    let .Some(a) = creature(" azer forgemaster") else { assert false; return }
+    assert a.size == "Medium" && a.kind == "Elemental" && a.ac == 16 && a.hp == 78 && a.cr.text() == "4" && a.xp == 1_100
+    assert a.vulnerabilities == "cold" && a.immunities == "fire, poison; poisoned"
+    let .Some(b) = a.part("Bonus Actions") else { assert false; return }
+    assert b.deeds.len() == 1 && b.deeds[0].name == "Fire Step"
+    let .Some(d) = creature("Adult River Dragon") else { assert false; return }
+    assert d.save(.Dex) == 9 && d.save(.Str) == 4 && d.part("Legendary Actions") is .Some(_)
+    assert creature("Lich") is .None
+}
+
+test "the license is whole" {
+    assert LICENSE.starts_with("OPEN GAME LICENSE Version 1.0a")
+    assert LICENSE.contains("15. COPYRIGHT NOTICE") && LICENSE.contains("A5E System Reference Document (A5ESRD). Copyright 2023")
+    assert LICENSE.contains("System Reference Document 5.0 Copyright 2016") && LICENSE.ends_with("END OF LICENSE")
+}
