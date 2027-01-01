@@ -1,7 +1,7 @@
 #!/bin/sh
 # Adds each library to an empty project, from the last commit here, and uses it once.
 set -e
-# atlas brings folk from the same place, and srd brings tabletop, which Blood only allows for a local one if asked.
+# atlas brings folk from the same place, and srd and ogl bring tabletop, which Blood only allows for a local one if asked.
 export BLOOD_PKG_ALLOW_LOCAL=1
 here=$(cd "$(dirname "$0")" && pwd)
 rev=$(git -C "$here" rev-parse HEAD)
@@ -24,4 +24,5 @@ try folk 'assert folk.roles("crime").len() == 12'
 try atlas 'assert atlas.draw("town", 42).to_svg("x").starts_with("<svg")'
 try tabletop 'assert tabletop.budget([3, 3, 3, 4], .Moderate) == 1050'
 try srd 'assert srd.names().len() == 330 && srd.creature("Lich") is .Some(_)'
+try ogl 'assert ogl.names().len() == 297 && ogl.creature("Divi") is .Some(_)'
 echo "Every library can be added and used."

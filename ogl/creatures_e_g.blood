@@ -1,0 +1,1243 @@
+/// Open Game Content under the Open Game License 1.0a: stat blocks, E to G. See [[LICENSE]].
+namespace ogl
+
+priv const CREATURES_E_G: Vec<str> = [
+r#"Earth Dragon Wyrmling
+Medium Dragon
+AC 17 Initiative +1 (11)
+HP 58 (9d8 + 18)
+Speed 30 ft., fly 30 ft., burrow 40 ft.
+STR 14 +2 +2  DEX 12 +1 +1  CON 14 +2 +2  INT 12 +1 +1  WIS 14 +2 +2  CHA 10 +0 +0
+Skills Athletics +4, Insight +4, Nature +3, Perception +4
+Resistances damage from nonmagical weapons
+Immunities petrified
+Senses darkvision 120 ft., tremorsense 30 ft., passive Perception 14
+Languages Draconic, Terran
+CR 3 (XP 700; PB +2)
+Traits
+Earth Glide. The dragon can burrow through nonmagical, unworked earth and stone without disturbing it.
+False Appearance. While the dragon remains motionless within its linked area, it is indistinguishable from a natural rocky outcropping.
+Essence Link. The essence dragon is spiritually linked to a specific area or landmark. The dragon gains no benefit from a long rest when more than 1 mile away from its linked area. If the dragon dies, the area it is linked to loses its vital essence until it forms a new essence dragon, which can take centuries. When a creature first enters an area that has lost its vital essence in this way, they gain a level of fatigue and a level of strife. This fatigue and strife can be removed only by completing a long rest outside the area.
+Actions
+Bite. Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d10 + 2) piercing damage.
+Scouring Breath (Recharge 5-6). The dragon breathes scouring sand and stones in a 15-foot cone. Each creature in that area makes a DC 12 Dexterity saving throw, taking 10 (3d6) slashing damage on a failed save or half damage on a success."#,
+r#"Efreeti Noble
+Large Elemental
+AC 17 Initiative +4 (14)
+HP 344 (30d10 + 180)
+Speed 40 ft., fly 60 ft.
+STR 22 +6 +6  DEX 18 +4 +8  CON 22 +6 +6  INT 14 +2 +6  WIS 16 +3 +7  CHA 16 +3 +7
+Skills Athletics +10, Intimidation +7, Perception +7
+Immunities fire
+Senses darkvision 120 ft., passive Perception 17
+Languages Ignan
+CR 11 (XP 7,200; PB +4)
+Traits
+Innate Spellcasting. The efreeti's innate spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components:
+  At will: alter self (can assume Medium or Large form), detect magic
+  3/day each: creation, gaseous form, major image, tongues
+  1/day each: conjure elemental (fire elemental only), plane shift (to Elemental Plane of Fire only)
+Elemental Demise. When a genie dies, its body becomes a mote of elemental energy. This mote might take the form of a glowing chunk of earth, a shard of crystallized air, or an ever-burning ember.
+Elite Recovery. At the end of each of its turns while bloodied, the efreeti noble ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Magic Resistance. While bloodied, the efreeti noble has advantage on saving throws against spells and magical effects.
+Wish. Three times per year, the efreeti noble can cast wish for a mortal, using no material components.
+Actions
+Multiattack. The efreeti makes two brass sword attacks or hurls flame twice. The efreeti can replace one attack with a kick.
+Brass Sword. Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) slashing damage plus 7 (2d6) fire damage.
+Kick. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 11 (2d4 + 6) bludgeoning damage, and the target is pushed 10 feet away from the efreet.
+Hurl Flame. Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 21 (6d6) fire damage.
+Bonus Actions
+Fiery Wall (1/Day). An opaque wall of magical flame rises from the ground within 60 feet. The wall is 6 inches thick and can be up to 20 feet high and 30 feet long. Each creature within the wall when it appears makes a DC 15 Dexterity saving throw, taking 18 (4d8) fire damage on a failed save or half damage on a success. A creature also takes 18 (4d8) fire damage when it enters the wall for the first time on a turn or ends its turn there. The wall disappears when the efreet is killed or incapacitated, or when it uses an action to dismiss it.
+  The efreeti noble has the following additional bonus actions, which it can use only while bloodied:
+Ball of Fire. Fire streaks from the efreeti to a point within 120 feet and explodes in a 20-foot-radius sphere, spreading around corners. Each creature in the area makes DC 15 Dexterity saving throw, taking 35 (10d6) fire damage on a failed save or half damage on a success. Unattended flammable objects in the area catch on fire.
+Flame's Curse (1/Day). The efreeti targets a creature within 60 feet that can hear the efreeti. The target magically gains a flickering aura of flame. If the target does not have immunity or resistance to fire, it gains vulnerability to fire. If the target is immune or resistant to fire, the efreeti's fire damage ignores that immunity or resistance. This effect lasts for 1 minute or until the target is reduced to 0 hit points."#,
+r#"Elder Black Pudding
+Huge Ooze
+AC 7 Initiative -3 (7)
+HP 171 (18d12 + 54)
+Speed 20 ft., climb 20 ft., swim 20 ft.
+STR 16 +3 +3  DEX 4 -3 -3  CON 16 +3 +3  INT 1 -5 -5  WIS 6 -2 -2  CHA 1 -5 -5
+Immunities acid, cold, lightning, slashing; blinded, charmed, deafened, fatigue, frightened, prone
+Senses blindsight 60 ft. (blind beyond this radius), passive Perception 8
+CR 8 (XP 3,900; PB +3)
+Traits
+Amorphous. The pudding can pass through an opening as narrow as 1 inch wide without squeezing.
+Corrosive Body. A creature that touches the pudding or hits it with a melee attack while within 5 feet takes 9 (2d8) acid damage. A nonmagical weapon made of metal or wood that hits the black pudding corrodes after dealing damage, taking a permanent -1 penalty to damage rolls per hit. If this penalty reaches -5, the weapon is destroyed. Wooden or metal nonmagical ammunition is destroyed after dealing damage. Any other metal or organic object that touches it takes 9 (2d8) acid damage.
+Spider Climb. The pudding can use its climb speed even on difficult surfaces and upside down on ceilings.
+Sunlight Sensitivity. While in sunlight, the pudding has disadvantage on attack rolls.
+Ooze Nature. An ooze doesn't require air or sleep.
+Actions
+Pseudopod. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 9 (2d8) acid damage. Nonmagical armor worn by the target corrodes, taking a permanent -1 penalty to its AC protection per hit. If the penalty reduces the armor's AC protection to 10, the armor is destroyed.
+Multiattack. The pudding makes two pseudopod attacks. The pudding can't use Multiattack after it splits for the first time.
+Reactions
+Split. When a Medium or larger pudding with at least 10 hit points is subjected to lightning or slashing damage, it splits into two puddings that are each one size smaller. Each new pudding has half the original's hit points (rounded down)."#,
+r#"Elder Vampire
+Medium Undead
+AC 16 Initiative +4 (14)
+HP 285 (30d8 + 150)
+Speed 40 ft., climb 30 ft.
+STR 20 +5 +5  DEX 18 +4 +8  CON 20 +5 +5  INT 16 +3 +3  WIS 16 +3 +7  CHA 18 +4 +8
+Skills Perception +7, Persuasion +8, Stealth +8
+Resistances necrotic; damage from nonmagical, non-silvered weapons
+Senses darkvision 120 ft., truesight 120 ft., passive Perception 17
+Languages the languages it knew in life
+CR 11 (XP 7,200; PB +4)
+Traits
+Legendary Resistance (3/Day). When the vampire fails a saving throw, it can choose to succeed instead. When it does so, it visibly grows older. Its original appearance is restored when it finishes a long rest.
+Misty Recovery. When the vampire drops to 0 hit points, instead of falling unconscious, it turns into mist as if it had used the Mist Form legendary action. It can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. Once in its resting place, it reverts to vampire form and is paralyzed for 1 hour, at which time it regains 1 hit point. While paralyzed in this way, it can be destroyed by fire damage, radiant damage, damage from a magical weapon, or a wooden stake driven through the heart, but it is otherwise immune to damage.
+Regeneration. The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasn't taken radiant damage since its last turn.
+Spider Climb. The vampire can climb even on difficult surfaces and upside down on ceilings.
+Vampire Weaknesses. Vampires' most common weaknesses are sunlight and running water. When the vampire ends its turn in contact with one of its weaknesses (such as being bathed in sunlight or running water), it takes 20 radiant damage. While in contact with its weakness, it can't use its Regeneration trait or its Mist Form or Shapechange actions.
+Resting Place. Every vampire's lair contains a resting place, usually a coffin or sarcophagus, where the vampire must rest for at least an hour each day to recuperate its powers. This resting place is sprinkled with soil from its mortal homeland. If this soil is scattered or is subjected to a bless, hallow, or similar spell, the vampire is destroyed when reduced to 0 hit points.
+Blood Frenzy. While bloodied, the vampire can take 3 legendary actions instead of 1.
+Actions
+Grab (Vampire Form Only). Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 4 (1d8) necrotic damage. The target is grappled (escape DC 17) and restrained while grappled in this way.
+Charm. The vampire targets a creature within 30 feet, forcing it to make a DC 16 Wisdom saving throw. On a failure, the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampire's bite. The target repeats the saving throw each time it takes damage, ending the effect on itself on a success. If the target's saving throw is successful or the effect ends for it, it is immune to this vampire's Charm for 24 hours.
+Bonus Actions
+Bite. Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampire's presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The target's hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampire's thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.
+Reactions
+Hissing Scuttle (1/Day). When the vampire takes radiant damage, it moves up to its Speed without provoking opportunity attacks.
+Warding Charm (1/Day). When a creature the vampire can see targets it with a melee attack but before the attack is made, the vampire uses Charm on that creature.
+Legendary Actions
+The vampire can take 1 legendary action, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Blood Charm. The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.
+Grab. The vampire makes a grab attack.
+Mist Form. The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything it's carrying transforms with it.
+Shapechange. The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the beast's size and movement modes. It can't use reactions or legendary actions, and can't speak. Otherwise, it uses the vampire's statistics. Anything it's carrying transforms with it.
+  The elder vampire has the following additional legendary actions, which it can use only while bloodied:
+Elite Recovery. The vampire ends one negative effect currently affecting it. It can use this action as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Momentary Transformation (Vampire Form Only). The vampire uses Shapechange or Mist Form, moves up to its Speed without provoking opportunity attacks, and then returns to its true form.
+Create Spawn (1/Day). The vampire magically raises a dead humanoid as a vampire spawn under the vampire's control.
+Bite (Costs 2 Actions). The vampire makes a bite attack. On a hit, the target makes a DC 17 Constitution saving throw, falling asleep for 1 minute on a failure. The target wakes up if it takes damage or a creature uses an action to shake it awake.
+Burning Blood (Costs 2 Actions). The vampire targets a creature within 60 feet, magically causing its blood to boil in its veins. The target makes a DC 16 Constitution saving throw, taking 31 (9d6) fire damage on a failed save or half damage on a success."#,
+r#"Emerald Dragon Wyrmling
+Medium Dragon
+AC 16 Initiative +2 (12)
+HP 45 (7d8 + 14)
+Speed 30 ft., burrow 15 ft., fly 50 ft.
+STR 14 +2 +2  DEX 14 +2 +2  CON 12 +1 +1  INT 14 +2 +2  WIS 10 +0 +0  CHA 12 +1 +1
+Skills Deception +4, History +4, Perception +2, Stealth +4
+Resistances psychic, thunder
+Immunities fatigue
+Senses darkvision 120 ft., passive Perception 12
+Languages Deep Speech, Draconic, Undercommon, telepathy 120 ft.
+CR 2 (XP 450; PB +2)
+Traits
+Far Thoughts. The dragon is aware of any creature that uses a psionic ability or communicates telepathically within 100 miles of it. As an action, the dragon can psionically observe a creature, object, or location it is familiar with within 100 miles. While observing a subject in this way, the dragon can see, hear, and communicate telepathically, but it is blind and deaf in regard to its physical senses and does not require food or water. The dragon can psionically observe a subject indefinitely and can end this effect and return to its own senses as an action.
+Actions
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 13 (2d10 + 2) piercing damage.
+Maddening Breath (Recharge 5-6). The dragon screams, stripping flesh from bone in a 15-foot cone. Each creature in that area makes a DC 11 Constitution saving throw, taking 16 (3d10) thunder damage on a failed save or half damage on a success."#,
+r#"Empyrean
+Gargantuan Celestial
+AC 21 Initiative +7 (17)
+HP 328 (16d20 + 160)
+Speed 60 ft., fly 60 ft.
+STR 30 +10 +17  DEX 24 +7 +7  CON 30 +10 +17  INT 22 +6 +13  WIS 24 +7 +14  CHA 26 +8 +15
+Immunities radiant; damage from nonmagical weapons
+Senses truesight 120 ft., passive Perception 17
+Languages Celestial, Common, six more
+CR 22 (XP 41,000; PB +7)
+Traits
+Divine Grace. If the empyrean makes a saving throw against an effect that deals half damage on a success, it takes no damage on a success and half damage on a failure. Furthermore, while wearing medium armor, the empyrean adds its full Dexterity bonus to its Armor Class (already included).
+Innate Spellcasting. The empyrean's innate spellcasting ability is Charisma (spell save DC 23). It can innately cast the following spells, requiring no material components:
+  At will: charm person, command, telekinesis
+  3/day: flame strike, hold monster, lightning bolt
+  1/day: commune, greater restoration, heroes' feast, plane shift (self only, can't travel to or from the Material Plane)
+Magic Resistance. The empyrean has advantage on saving throws against spells and other magical effects.
+Regeneration. The empyrean regains 10 hit points at the beginning of its turn as long as it has at least 1 hit point.
+Immortal Nature. A titan doesn't require air, sustenance, or sleep.
+Actions
+Maul. Melee Weapon Attack: +17 to hit, reach 10 ft., one target. Hit: 38 (8d6 + 10) bludgeoning damage plus 14 (4d6) radiant damage, and the target makes a DC 25 Strength saving throw. On a failure, the target is pushed up to 30 feet away and knocked prone.
+Lightning Bolt (3rd-Level; V, S). A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw, taking 28 (8d6) lightning damage on a failure or half damage on a success.
+Flame Strike (5th-Level; V, S). A column of divine flame fills a 10-foot-radius, 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw, taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.
+Hold Monster (5th-Level; V, S, Concentration). One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure, the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on a success.
+Bonus Actions
+Immortal Form. The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.
+Legendary Actions
+The empyrean can take 1 legendary action, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Attack. The empyrean makes a weapon attack.
+Cast Spell. The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.
+Fly. The empyrean flies up to half its fly speed.
+Shout (Recharge 5-6). Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyrean's next turn. On a success, a creature takes half damage."#,
+r#"Faerie Dragon
+Tiny Dragon
+AC 15 Initiative +5 (15)
+HP 14 (4d4 + 4)
+Speed 10 ft., fly 60 ft.
+STR 3 -4 -4  DEX 20 +5 +5  CON 12 +1 +1  INT 14 +2 +2  WIS 12 +1 +1  CHA 16 +3 +3
+Skills Arcana +4, Perception +3, Stealth +7
+Senses darkvision 60 ft., passive Perception 13
+Languages Draconic, Sylvan, telepathy 60 ft. (with other dragons only)
+CR 1 (XP 200; PB +2)
+Traits
+Innate Spellcasting. The dragon's innate spellcasting ability is Charisma (spell save DC 13). It can innately cast spells, requiring no material components. The dragon gains additional spells as it ages.
+  5 years old, at will: dancing lights, mage hand, minor illusion
+  10 years old, 1/day: suggestion
+  30 years old, 1/day: major image
+  50 years old, 1/day: hallucinatory terrain
+Magic Resistance. The dragon has advantage on saving throws against spells and magical effects.
+Actions
+Bite. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 1 piercing damage.
+Euphoria Breath (Recharge 5-6). The dragon breathes an intoxicating gas at a creature within 5 feet. The target makes a DC 11 Wisdom saving throw. On a failure, the target is confused for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on a success.
+Prismatic Light (3/Day). The dragon's scales pulse with light. Each creature within 15 feet that can see the dragon makes a DC 13 Wisdom saving throw. On a failure, the creature is magically blinded until the end of its next turn.
+Beast Form (1/Day, 50+ Years Old Only). The dragon targets one creature within 15 feet. The target makes a DC 13 Wisdom saving throw. On a failure, it is magically transformed into a harmless Tiny beast, such as a mouse or a songbird, for 1 minute. While in this form, its statistics are unchanged, except it can't speak or take actions, reactions, or bonus actions. It gains movement modes appropriate to its form, such as a climb or fly speed, of up to 30 feet. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The effect also ends if the target takes damage.
+Bonus Actions
+Invisibility. The dragon and any equipment it wears or carries magically turns invisible. This invisibility ends if the dragon falls unconscious, dismisses the effect, or uses Bite, Euphoria Breath, Prismatic Light, or Beast Form."#,
+r#"Faerie Dragon Familiar
+Tiny Dragon
+AC 15 Initiative +5 (15)
+HP 14 (4d4 + 4)
+Speed 10 ft., fly 60 ft.
+STR 3 -4 -4  DEX 20 +5 +5  CON 12 +1 +1  INT 14 +2 +2  WIS 12 +1 +1  CHA 16 +3 +3
+Skills Arcana +4, Perception +3, Stealth +7
+Senses darkvision 60 ft., passive Perception 13
+Languages Draconic, Sylvan, telepathy 60 ft. (with other dragons only)
+CR 1 (XP 200; PB +2)
+Traits
+Innate Spellcasting. The dragon's innate spellcasting ability is Charisma (spell save DC 13). It can innately cast spells, requiring no material components. The dragon gains additional spells as it ages.
+  5 years old, at will: dancing lights, mage hand, minor illusion
+  10 years old, 1/day: suggestion
+  30 years old, 1/day: major image
+  50 years old, 1/day: hallucinatory terrain
+Magic Resistance. The dragon has advantage on saving throws against spells and magical effects.
+Familiar. The dragon can communicate telepathically with its master while they are within 1 mile of each other. While the dragon is within 10 feet of its master, its master shares its Magic Resistance trait.
+Actions
+Bite. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 1 piercing damage.
+Euphoria Breath (Recharge 5-6). The dragon breathes an intoxicating gas at a creature within 5 feet. The target makes a DC 11 Wisdom saving throw. On a failure, the target is confused for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on a success.
+Prismatic Light (3/Day). The dragon's scales pulse with light. Each creature within 15 feet that can see the dragon makes a DC 13 Wisdom saving throw. On a failure, the creature is magically blinded until the end of its next turn.
+Beast Form (1/Day, 50+ Years Old Only). The dragon targets one creature within 15 feet. The target makes a DC 13 Wisdom saving throw. On a failure, it is magically transformed into a harmless Tiny beast, such as a mouse or a songbird, for 1 minute. While in this form, its statistics are unchanged, except it can't speak or take actions, reactions, or bonus actions. It gains movement modes appropriate to its form, such as a climb or fly speed, of up to 30 feet. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The effect also ends if the target takes damage.
+Bonus Actions
+Invisibility. The dragon and any equipment it wears or carries magically turns invisible. This invisibility ends if the dragon falls unconscious, dismisses the effect, or uses Bite, Euphoria Breath, Prismatic Light, or Beast Form."#,
+r#"Faerie Eater Troll
+Large Giant
+AC 15 Initiative +1 (11)
+HP 84 (8d10 + 40)
+Speed 40 ft.
+STR 18 +4 +4  DEX 12 +1 +1  CON 20 +5 +5  INT 8 -1 -1  WIS 12 +1 +1  CHA 8 -1 -1
+Skills Stealth +4
+Senses darkvision 60 ft., passive Perception 11
+Languages Giant
+CR 6 (XP 2,300; PB +3)
+Traits
+Keen Smell. The troll has advantage on Perception checks that rely on smell.
+Magic Resistance. The troll has advantage on saving throws against spells and other magical effects.
+Regeneration. The troll regains 10 hit points at the start of its turn. If the troll takes acid or fire damage, this trait doesn't function on its next turn. The troll dies only if it starts its turn with 0 hit points and doesn't regenerate.
+Severed Limbs. If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the troll's Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:
+  1-4: Arm. If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.
+  5-6: Head. If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.
+Actions
+Multiattack. The troll attacks with its bite and twice with its claw. When the troll uses Multiattack, it can use Charming Murmur in place of its bite.
+Bite. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage.
+Claw. Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (2d4 + 4) slashing damage.
+Charming Murmur. One creature within 60 feet that can hear the troll makes a DC 12 Charisma saving throw. On a failure, it is charmed for 1 minute. While charmed, its Speed is 0. The creature repeats the saving throw whenever it takes damage."#,
+r#"Faerie Noble
+Medium Fey
+AC 16 Initiative +5 (15)
+HP 165 (22d8 + 66)
+Speed 35 ft., fly 60 ft.
+STR 16 +3 +3  DEX 20 +5 +9  CON 16 +3 +3  INT 16 +3 +3  WIS 20 +5 +9  CHA 20 +5 +9
+Skills Arcana +7, History +7, Insight +9, Nature +7, Perception +9, Persuasion +9
+Immunities charmed, paralyzed, poisoned, unconscious
+Senses truesight 60 ft., passive Perception 19
+Languages Common, Elvish, Sylvan, two more
+CR 12 (XP 8,400; PB +4)
+Traits
+Faerie Form. The noble can magically change its size between Large, Medium, and Tiny as an action. While Tiny, the bludgeoning, piercing, and slashing damage dealt by the noble's attacks is halved. Additionally, it has disadvantage on Strength checks and advantage on Dexterity checks. While Large, the noble has advantage on Strength checks. Its statistics are otherwise unchanged.
+Faerie Light. As a bonus action, the noble can cast dim light for 30 feet, or extinguish its glow.
+Innate Spellcasting. The noble's spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components:
+  At will: animal messenger, detect evil and good, detect magic, disguise self
+  3/day each: charm person, scrying, zone of truth
+  1/day each: dream, geas, heroes' feast, magic circle, polymorph (self only)
+Magic Resistance. The noble has advantage on saving throws against spells and magical effects.
+Actions
+Multiattack. The noble makes two glittering scimitar attacks.
+Glittering Scimitar. Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage plus 10 (3d6) cold, fire, lightning, or psychic damage (its choice).
+Gleaming Longbow. Ranged Weapon Attack: +9 to hit, range 150/600 ft., one target. This attack ignores half or three-quarters cover. Hit: 9 (1d8 + 5) piercing damage plus 14 (4d6) cold, fire, lightning, or psychic damage (its choice).
+Evil Eye (Gaze). The noble targets one creature not under the effect of a faerie's Evil Eye within 60 feet. The target makes a DC 17 Wisdom saving throw. On a failed saving throw, the noble chooses one of the following effects to magically impose on the target. Each effect lasts for 1 minute.
+  The target falls asleep. This effect ends if the target takes damage or another creature uses an action to rouse it.
+  The target is frightened. This effect ends if the target is ever 60 feet or more from the noble.
+  The target is poisoned. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+Bonus Actions
+Faerie Step (Recharge 5-6). The noble magically teleports up to 60 feet to a space it can see.
+Reactions
+Riposte. When the noble is hit by a melee attack made by a creature it can see, it makes a glittering scimitar attack against the attacker.
+Vengeful Eye. When the noble is hit by a ranged attack or targeted with a spell by a creature within 60 feet, it uses Evil Eye on the attacker if they can see each other."#,
+r#"Fallen Deva
+Medium Celestial
+AC 17 Initiative +4 (14)
+HP 153 (18d8 + 72)
+Speed 30 ft., fly 90 ft.
+STR 18 +4 +4  DEX 18 +4 +4  CON 18 +4 +4  INT 18 +4 +4  WIS 20 +5 +9  CHA 20 +5 +9
+Skills Insight +9, Perception +9, Religion +9
+Vulnerabilities radiant
+Resistances radiant; damage from nonmagical weapons
+Immunities charmed, exhaustion, frightened
+Senses truesight 30 ft., passive Perception 19
+Languages all, telepathy 120 ft.
+CR 10 (XP 5,900; PB +4)
+Traits
+Magic Resistance. The deva has advantage on saving throws against spells and magical effects.
+Aligned. An angel radiates a Lawful aura. Most angels also radiate a Good aura, and a few radiate Evil.
+Celestial Dissolution. When an angel dies, its body and equipment dissolve into motes of light.
+Detect Alignment. An angel knows the alignment, if any, of each creature within 30 feet that it can see.
+Immortal Nature. An angel doesn't require air, sustenance, or sleep.
+Actions
+Multiattack. The deva makes two attacks.
+Celestial Hammer (Deva Form Only). Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage plus 17 (5d6) radiant damage. On a hit, the target can't make opportunity attacks against the deva until the beginning of the target's next turn.
+Divine Blast. Ranged Spell Attack: +8 to hit, range 60 ft., one target. Hit: 22 (5d8) radiant damage.
+Radiant Energy (1/Day). The deva touches a creature other than itself. If the target is unwilling, the deva makes an attack roll with a +8 bonus. The deva can choose to magically heal 60 hit points of damage and end any blindness, curse, deafness, disease, or poison on the target. Alternatively, the deva can choose to deal 60 radiant damage to the target.
+Change Form. The deva magically transforms into a beast or humanoid or back into its true form. It retains its deva statistics, including speech and telepathy, except that it has the size, movement modes, and traits of its new form.
+Consume Life Energy (1/Day). The angel feasts on the departing life energy of a humanoid within 5 feet. The target must have been slain within the last hour. The angel magically gains temporary hit points equal to half the dead creature's maximum hit points. These hit points last until depleted. Only a spell cast with a 9th-level slot can raise the corpse from the dead."#,
+r#"Fallen Planetar
+Large Celestial
+AC 19 Initiative +6 (16)
+HP 250 (20d10 + 140)
+Speed 40 ft., fly 120 ft.
+STR 22 +6 +6  DEX 22 +6 +6  CON 24 +7 +7  INT 22 +6 +6  WIS 24 +7 +12  CHA 24 +7 +12
+Skills Athletics +11, Insight +12, Perception +12, Religion +12
+Vulnerabilities radiant
+Resistances radiant; damage from nonmagical weapons
+Immunities necrotic, poison; charmed, exhaustion, frightened, poisoned
+Senses truesight 60 ft., passive Perception 22
+Languages all, telepathy 120 ft.
+CR 16 (XP 15,000; PB +5)
+Traits
+Champion of Truth. The planetar automatically detects lies. Additionally, it cannot lie.
+Innate Spellcasting. The planetar's spellcasting ability is Charisma (spell save DC 20). The planetar can innately cast the following spells, requiring no material components:
+  1/day each: commune, control weather, raise dead
+Magic Resistance. The planetar has advantage on saving throws against spells and magical effects.
+Aligned. An angel radiates a Lawful aura. Most angels also radiate a Good aura, and a few radiate Evil.
+Celestial Dissolution. When an angel dies, its body and equipment dissolve into motes of light.
+Detect Alignment. An angel knows the alignment, if any, of each creature within 30 feet that it can see.
+Immortal Nature. An angel doesn't require air, sustenance, or sleep.
+Actions
+Multiattack. The planetar attacks twice with its flaming sword.
+Flaming Sword. Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 20 (4d6 + 6) slashing damage plus 21 (6d6) ongoing fire or radiant damage (the planetar's choice). A creature can use an action to extinguish this holy flame on itself or a creature within 5 feet.
+Heavenly Bolt. The planetar fires a lightning bolt in a line 100 feet long and 5 feet wide. Each creature in the line makes a Dexterity saving throw, taking 56 (16d6) lightning damage on a failed save, or half damage on a success.
+Heal (2/Day). The planetar touches a creature other than itself, magically healing 60 hit points of damage and ending any blindness, curse, deafness, disease, or poison on the target.
+Consume Life Energy (1/Day). The angel feasts on the departing life energy of a humanoid within 5 feet. The target must have been slain within the last hour. The angel magically gains temporary hit points equal to half the dead creature's maximum hit points. These hit points last until depleted. Only a spell cast with a 9th-level slot can raise the corpse from the dead.
+Bonus Actions
+Awe-Inspiring Gaze (Gaze). The planetar targets a creature within 90 feet. The target makes a DC 20 Wisdom saving throw. On a failure, it is frightened until the end of its next turn. If the target makes its saving throw, it is immune to any angel's Awe-Inspiring Gaze for the next 24 hours.
+Reactions
+Protective Parry. When a creature within 5 feet would be hit with a melee attack, the planetar applies disadvantage to the attack roll."#,
+r#"Fallen Solar
+Large Celestial
+AC 21 Initiative +6 (16)
+HP 319 (22d10 + 198)
+Speed 50 ft., fly 150 ft.
+STR 28 +9 +9  DEX 22 +6 +6  CON 28 +9 +9  INT 28 +9 +9  WIS 30 +10 +17  CHA 30 +10 +17
+Skills Athletics +16, History +16, Insight +17, Perception +17, Religion +17
+Vulnerabilities radiant
+Resistances radiant; damage from nonmagical weapons
+Immunities necrotic, poison; charmed, exhaustion, frightened, poisoned
+Senses truesight 120 ft., passive Perception 27
+Languages all, telepathy 120 ft.
+CR 21 (XP 33,000; PB +7)
+Traits
+Champion of Truth. The solar automatically detects lies. Additionally, it cannot lie.
+Innate Spellcasting. The solar's spellcasting ability is Charisma (spell save DC 25). The solar can innately cast the following spells, requiring no material components:
+  1/day each: commune, control weather, resurrection
+Legendary Resistance (3/Day). When the solar fails a saving throw, it can choose to succeed instead. When it does so, it wards itself with its sword, which dissolves into glowing particles of light. The solar's sword re-forms at the beginning of its next turn. Until then, the solar has no sword and can't use Forceful Parry or attack with its holy sword.
+Magic Resistance. The solar has advantage on saving throws against spells and magical effects.
+Actions
+Multiattack. The solar attacks twice with its holy sword.
+Holy Sword. Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 23 (4d6 + 9) slashing damage plus 21 (6d6) radiant damage.
+Column of Flame. Flame erupts in a 10-foot-radius, 30-foot-tall cylinder centered on a point the solar can see within 60 feet of it. Each creature in the area makes a DC 21 Dexterity saving throw, taking 21 (6d6) fire damage and 21 (6d6) radiant damage of a failure, or half as much damage on a success.
+Consume Life Energy (1/Day). The angel feasts on the departing life energy of a humanoid within 5 feet. The target must have been slain within the last hour. The angel magically gains temporary hit points equal to half the dead creature's maximum hit points. These hit points last until depleted. Only a spell cast with a 9th-level slot can raise the corpse from the dead.
+Reactions
+Forceful Parry (While Bloodied). When a creature misses the solar with a melee attack, the solar's parrying sword sparks with energy. The attacker takes 21 (6d6) lightning damage and makes a DC 24 Constitution saving throw. On a failure, it is pushed 10 feet away and falls prone.
+Legendary Actions
+The solar can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. The solar regains spent legendary actions at the start of its turn.
+Teleport. The solar magically teleports up to 120 feet to an empty space it can see.
+Heal (3/Day). The solar touches a creature other than itself, magically healing 60 hit points of damage and ending any blindness, curse, deafness, disease, or poison on the target.
+Deafening Command (Costs 2 Actions). The solar speaks an echoing command. Each creature of the solar's choice within 30 feet that can hear the solar and understands a language makes a DC 24 Charisma saving throw. Each creature that succeeds on the saving throw takes 21 (6d6) thunder damage. Each creature that fails its saving throw immediately takes a certain action, depending on the solar's command. This is a magical charm effect.
+  Abase yourself! The creature falls prone.
+  Approach! The creature must use its reaction, if available, to move up to its Speed toward the solar by the most direct route that avoids hazards, not avoiding opportunity attacks.
+  Flee! The creature must use its reaction, if available, to move up to its Speed away from the solar, not avoiding opportunity attacks.
+  Surrender! The creature drops anything it is holding."#,
+r#"Fell Nightmare
+Large Fiend
+AC 13 Initiative +2 (12)
+HP 93 (11d10 + 33)
+Speed 60 ft., fly 90 ft.
+STR 18 +4 +4  DEX 14 +2 +2  CON 16 +3 +3  INT 10 +0 +0  WIS 12 +1 +1  CHA 14 +2 +2
+Immunities fire
+Senses passive Perception 11
+Languages understands Abyssal, Common, and Infernal but can't speak
+CR 5 (XP 1,800; PB +3)
+Traits
+Evil. The nightmare radiates an Evil aura.
+Fiery Hooves. The nightmare sheds bright light in a 10-foot radius and dim light for an additional 10 feet. The nightmare leaves charred hoofprints.
+Fire Resistance. The nightmare can grant fire resistance to a rider.
+Fiery Trail. When the nightmare moves along the ground, it can choose to leave behind a trail of fire 10 feet wide and 10 feet tall, which lasts until the beginning of the nightmare's next turn. A creature that begins its turn in the fire or enters it for the first time on a turn takes 10 (3d6) fire damage. The trail ignites flammable objects.
+Telepathy. The nightmare gains telepathy with a range of 120 feet. It can telepathically communicate with the fiend that trained it over any distance as long as they are on the same plane of existence.
+Actions
+Hooves. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage plus 7 (2d6) fire damage. If the horse moves at least 20 feet straight towards the target before the attack, the target makes a DC 14 Strength saving throw, falling prone on a failure. The nightmare can move through the space of a prone creature as long as it does not end its turn there.
+Ethereal Shift (Recharge 5-6). The nightmare and a rider magically pass from the Ethereal Plane to the Material Plane or vice versa."#,
+r#"Fey Knight
+Medium Fey
+AC 16 Initiative +4 (14)
+HP 58 (9d8 + 18)
+Speed 35 ft., fly 60 ft. (maximum elevation 10 feet)
+STR 14 +2 +2  DEX 18 +4 +6  CON 14 +2 +2  INT 12 +1 +1  WIS 16 +3 +5  CHA 16 +3 +5
+Skills Deception +5, Nature +3, Perception +5, Stealth +6, Survival +5
+Immunities charmed, unconscious
+Senses passive Perception 15
+Languages Common, Elvish, Sylvan
+CR 4 (XP 1,100; PB +2)
+Traits
+Faerie Form. The knight can magically change its size between Medium and Tiny as an action. While tiny, the bludgeoning, piercing, and slashing damage dealt by the knight's attacks is halved. Additionally, it has disadvantage on Strength checks and advantage on Dexterity checks. Its statistics are otherwise unchanged.
+Faerie Light. As a bonus action, the knight can cast dim light for 30 feet, or extinguish its glow.
+Actions
+Multiattack. The knight makes two melee attacks.
+Glittering Scimitar. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage plus 7 (2d6) cold, fire, or lightning damage (its choice).
+Longbow. Ranged Weapon Attack: +6 to hit, range 150/600 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 14 (4d6) poison damage. If the poison damage reduces the target to 0 hit points, the target is stable but poisoned for 1 hour, even if it regains hit points, and it is asleep while poisoned in this way.
+Fey Glamour. The knight targets one humanoid within 30 feet. The target makes a DC 13 Wisdom saving throw. On a failure, it is magically charmed by the knight for 1 day. If the knight or one of the knight's allies harms the target, the target repeats the saving throw, ending the effect on itself on a success. If a target's saving throw is successful, or if the effect ends for it, the creature is immune to this knight's Fey Charm for a year and a day.
+Reactions
+Nature's Shield. When the knight would be hit by an attack while the knight is within 5 feet of a tree or other large plant, the knight's AC magically increases by 3 against that attack as the plant interposes branches or vines between the knight and the attacker."#,
+r#"Fire Giant War Priest
+Huge Giant
+AC 18 Initiative +0 (10)
+HP 162 (13d12 + 78)
+Speed 30 ft.
+STR 25 +7 +11  DEX 10 +0 +4  CON 22 +6 +10  INT 10 +0 +0  WIS 14 +2 +2  CHA 12 +1 +5
+Skills Athletics +11, Perception +6, Intimidation +5
+Immunities fire
+Senses passive Perception 16
+Languages Giant
+CR 12 (XP 8,400; PB +4)
+Traits
+Cold Weakness. When the fire giant takes cold damage, its speed is reduced by 10 feet until the end of its next turn.
+Actions
+Multiattack. The giant makes two greatsword attacks.
+Greatsword. Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 28 (6d6 + 7) slashing damage. If the target is a Large or smaller creature, it makes a DC 19 Strength saving throw. On a failure, it is pushed up to 10 feet away from the giant and knocked prone.
+Rock. Ranged Weapon Attack: +11 to hit, range 60/240 ft., one target. Hit: 42 (10d6 + 7) bludgeoning damage. If the target is a Large or smaller creature, it makes a DC 19 Strength saving throw, falling prone on a failure.
+Sword Sweep (1/Day, While Bloodied). The giant makes a greatsword attack against each creature within 10 feet.
+Ignite Blades (1/Day). The greatswords of each fire giant of the giant's choice within 30 feet magically kindle into flame. For the next minute, each of their greatsword attacks deal an extra 7 (2d6) fire damage.
+Pillar of Flame (1/Day). Each creature within a 10-foot-radius, 40-foot-high cylinder centered on a point within 60 feet that the fire giant can see makes a DC 18 Dexterity saving throw, taking 56 (16d6) fire damage on a failed save or half damage on a success. Unattended flammable objects are ignited.
+Reactions
+Kick. When hit by a melee attack by a Medium or smaller creature the giant can see within 10 feet, the giant kicks its attacker. The attacker makes a DC 19 Dexterity saving throw. On a failure, it takes 14 (3d4 + 7) bludgeoning damage, is pushed up to 20 feet from the giant, and falls prone."#,
+r#"Flesh Guardian
+Medium Construct
+AC 9 Initiative -1 (9)
+HP 93 (11d8 + 44)
+Speed 30 ft.
+STR 18 +4 +4  DEX 8 -1 -1  CON 18 +4 +4  INT 6 -2 -2  WIS 10 +0 +0  CHA 5 -3 -3
+Immunities lightning, poison; damage from nonmagical, non-adamantine weapons; charmed, fatigue, frightened, paralyzed, petrified, poisoned
+Senses darkvision 60 ft., passive Perception 10
+Languages understands the languages of its creator but can't speak
+CR 5 (XP 1,800; PB +3)
+Traits
+Berserk. When the guardian starts its turn while bloodied, roll a d6. On a 6, the guardian goes berserk. While berserk, the guardian attacks the nearest creature it can see. If it can't reach a creature, it attacks an object. The guardian stays berserk until it is destroyed or restored to full hit points.
+  If a berserk guardian can see and hear its creator, the creator can use an action to try to calm it by making a DC 15 Persuasion check. On a success, the guardian is no longer berserk.
+Fire Fear. When the guardian takes fire damage, it is rattled until the end of its next turn.
+Immutable Form. The guardian is immune to any effect that would alter its form.
+Lightning Absorption. When the guardian is subjected to lightning damage, it instead regains hit points equal to the lightning damage dealt.
+Magic Resistance. The guardian has advantage on saving throws against spells and magical effects.
+Constructed Nature. Guardians don't require air, sustenance, or sleep.
+Actions
+Multiattack. The guardian attacks twice with its slam.
+Slam. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage.
+Hurl Object. Ranged Weapon Attack: +7 to hit, range 20/60 ft., one target. Hit: 18 (4d6 + 4) bludgeoning damage.
+Lightning Bolt (1/Day, While Bloodied). An 80-foot-long, 5-foot-wide lightning bolt springs from the guardian's chest. Each creature in the area makes a DC 15 Dexterity saving throw, taking 28 (8d6) lightning damage on a failed save or half damage on a success."#,
+r#"Flumph
+Small Aberration
+AC 12 Initiative +2 (12)
+HP 7 (2d6)
+Speed 5 ft., fly 30 ft., swim 30 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 10 +0 +0  INT 14 +2 +2  WIS 14 +2 +2  CHA 10 +0 +0
+Vulnerabilities psychic
+Senses darkvision 60 ft., passive Perception 12
+Languages understands Common and Undercommon but can't speak, telepathy 60 ft.
+CR 1/8 (XP 25; PB +2)
+Traits
+Amphibious. The flumph can breathe air and water.
+Flumph Light. As a bonus action, the flumph can cast dim light for 30 feet, or extinguish its glow. The flumph can change the color of the light it casts at will.
+Telepathic Spy. The flumph can perceive any telepathic messages sent or received within 60 feet, and can't be surprised by creatures with telepathy. The flumph is also immune to divination and to any effect that would sense its emotions or read its thoughts, except for the Telepathic Spy feature of another flumph.
+Tippable. If a flumph is knocked prone, it lands upside down and is incapacitated. At the end of each of its turns, it can make a DC 10 Dexterity saving throw, flipping itself over and ending the incapacitated condition on a success.
+Actions
+Tendrils. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage plus 3 (1d6) acid damage.
+Stench Spray (1/Day). Each creature in a 15-foot cone makes a DC 10 Dexterity saving throw. On a failure, the creature exudes a horrible stench for 1 hour. While a creature exudes this stench, it and any creature within 5 feet of it are poisoned. A creature can remove the stench on itself by bathing during a rest."#,
+r#"Flying Lion
+Large Monstrosity
+AC 12 Initiative +2 (12)
+HP 57 (6d10 + 24)
+Speed 30 ft., fly 80 ft.
+STR 18 +4 +4  DEX 14 +2 +2  CON 18 +4 +4  INT 2 -4 -4  WIS 16 +3 +3  CHA 8 -1 -1
+Skills Perception +5
+Senses passive Perception 15
+CR 3 (XP 700; PB +2)
+Traits
+Keen Smell. The flying lion has advantage on Perception checks that rely on smell.
+Actions
+Multiattack. The griffon attacks once with its beak and once with its talons.
+Bite. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) piercing damage.
+Talons. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage, or 11 (2d6 + 4) slashing damage if the griffon started its turn at least 20 feet above the target, and the target is grappled (escape DC 14). Until this grapple ends, the griffon can't attack a different target with its talons."#,
+r#"Flying Sword
+Small Construct
+AC 17 Initiative +1 (11)
+HP 10 (3d6)
+Speed 0 ft., fly 30 ft.
+STR 12 +1 +1  DEX 12 +1 +1  CON 10 +0 +0  INT 1 -5 -5  WIS 10 +0 +0  CHA 1 -5 -5
+Resistances piercing
+Immunities poison, psychic; blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned
+Senses blindsight 60 ft. (blind beyond this radius), passive Perception 10
+CR 1/4 (XP 50; PB +2)
+Traits
+Spell-created. The DC for dispel magic to destroy this creature is 19.
+False Appearance. While motionless, the sword is indistinguishable from a normal sword.
+Actions
+Longsword. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) slashing damage."#,
+r#"Fomorian
+Huge Fey
+AC 15 Initiative +0 (10)
+HP 138 (12d12 + 60)
+Speed 30 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 20 +5 +5  INT 10 +0 +0  WIS 14 +2 +2  CHA 18 +4 +4
+Skills Persuasion +7
+Immunities psychic; damage from nonmagical, non-silvered weapons
+Senses darkvision 120 ft., passive Perception 12
+Languages Celestial, Common, Giant, Sylvan
+CR 8 (XP 3,900; PB +3)
+Traits
+Eye Vulnerability. A creature can target the fomorian's eye with an attack. This attack is made with disadvantage. If the attack hits and deals at least 10 damage, creatures affected by the fomorian's Charming and Mesmerizing Gaze are freed from those effects.
+Immortal Nature. A titan doesn't require air, sustenance, or sleep.
+Actions
+Multiattack. The fomorian attacks twice with its warhammer.
+Warhammer. Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage.
+Bonus Actions
+Charming Gaze (Gaze). A creature within 60 feet makes a DC 15 Wisdom saving throw. On a failure, the creature is magically charmed by the fomorian. The creature repeats the saving throw every 24 hours and whenever it takes damage. On a successful saving throw or if the effect ends for it, the creature is immune to any fomorian's Charming Gaze for the next 24 hours.
+Mesmerizing Gaze (Gaze, True Form Only). A creature within 60 feet makes a DC 15 Wisdom saving throw. On a failure, the creature is magically restrained. The creature repeats the saving throw at the end of its next turn, ending the effect on itself on a success and becoming paralyzed on a failure. While the fomorian is not in line of sight, a paralyzed creature can repeat the saving throw at the end of each of its turns, ending the effect on a success. On a successful saving throw or if the effect ends for it, the creature is immune to any fomorian's Mesmerizing Gaze for 24 hours.
+Immortal Form. While in its lair, the fomorian magically changes into a specific Medium humanoid resembling a human or back to its true form. Apart from its size, its statistics are unchanged. The fomorian reverts to its true form when it dies, is incapacitated, or leaves its lair."#,
+r#"Forest Gnome Illusionist
+Medium Humanoid
+AC 12 Initiative +2 (12)
+HP 67 (9d8 + 27)
+Speed 30 ft.
+STR 10 +0 +0  DEX 14 +2 +2  CON 16 +3 +3  INT 16 +3 +6  WIS 12 +1 +4  CHA 10 +0 +0
+Skills Arcana +6, History +6, Investigation +6, Perception +4
+Senses passive Perception 14
+Languages any three
+CR 6 (XP 2,300; PB +3)
+Traits
+Forest Ways. The illusionist can communicate with Small and Tiny beasts, and can innately cast blur, disguise self, and major image once each per long rest with no material components.
+Actions
+Dagger. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Fire Bolt (Cantrip; V, S). Ranged Spell Attack: +6 to hit, range 120 ft., one target. Hit: 11 (2d10) fire damage.
+Hypnotic Pattern (3rd-Level; S, M, Concentration). A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 17 Wisdom saving throw. On a failure, the creature is charmed for 1 minute. While charmed, the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.
+Fireball (3rd-Level; V, S, M). Fire streaks from the mage to a point within 120 feet and explodes in a 20-foot radius, spreading around corners. Each creature in the area makes a DC 14 Dexterity saving throw, taking 21 (6d6) fire damage on a failed save or half damage on a success.
+Dimension Door (4th-Level; V). The mage teleports to a location within 500 feet. They can bring along one willing Medium or smaller creature within 5 feet. If a creature would teleport to an occupied space, it takes 14 (4d6) force damage, and the spell fails.
+Greater Invisibility (4th-Level; V, S, Concentration). The mage or a creature they touch is invisible for 1 minute.
+Cone of Cold (5th-Level; V, S, M). Frost blasts from the mage in a 60-foot cone. Each creature in the area makes a DC 17 Constitution saving throw, taking 36 (8d8) cold damage on a failure or half damage on a success.
+Bonus Actions
+Misty Step (2nd-Level; V). The mage teleports to an unoccupied space they can see within 30 feet. The mage can't cast this spell and a 1st-level or higher spell on the same turn.
+Reactions
+Counterspell (3rd-Level; S). When a creature the mage can see within 60 feet casts a spell, the mage attempts to interrupt it. If the creature is casting a 2nd-level spell or lower, the spell fails. If the creature is casting a 3rd-level or higher spell, the mage makes an Intelligence check against a DC of 10 + the spell's level. On a success, the spell fails, and the spellcasting creature can use its reaction to try to cast a second spell with the same casting time so long as it uses a spell slot level equal to or less than half the original spell slot. If the mage casts counterspell with a higher spell slot, the interrupted spell fails if its level is less than that of counterspell.
+Shield (1st-Level; V, S). When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn."#,
+r#"Forest Gnome Scout
+Medium Humanoid
+AC 15 Initiative +3 (13)
+HP 19 (3d8 + 6)
+Speed 30 ft.
+STR 10 +0 +0  DEX 16 +3 +5  CON 14 +2 +2  INT 10 +0 +0  WIS 14 +2 +2  CHA 10 +0 +0
+Skills Nature +2, Perception +4, Stealth +5, Survival +4
+Senses passive Perception 16
+Languages any one
+CR 1/2 (XP 100; PB +2)
+Traits
+Keen Hearing and Sight. The scout has advantage on Perception checks that rely on hearing or sight.
+Forest ways. The scout can communicate with Small and Tiny beasts, and can innately cast blur, disguise self, and major image once each per long rest with no material components.
+Actions
+Shortsword. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.
+Longbow. Ranged Weapon Attack: +5 to hit, range 150/600 ft., one target. Hit: 7 (1d8 + 3) piercing damage."#,
+r#"Forgotten God
+Large Celestial
+AC 17 Initiative +4 (14)
+HP 161 (17d8 + 85)
+Speed 40 ft., fly 40 ft.
+STR 20 +5 +5  DEX 18 +4 +4  CON 20 +5 +9  INT 10 +0 +0  WIS 20 +5 +9  CHA 20 +5 +9
+Skills Arcana +4, History +4, Intimidation +9, Perception +9, Persuasion +9, Religion +9
+Resistances poison, radiant; damage from nonmagical weapons
+Immunities fatigue, frightened, poisoned
+Senses truesight 120 ft., passive Perception 19
+Languages All
+CR 10 (XP 5,900; PB +4)
+Traits
+Aligned. The forgotten god radiates a weak alignment aura, most often Lawful and Good, Chaotic and Good, Lawful and Evil, or Chaotic and Evil. Its behavior may not match its alignment.
+Flawed Spellcasting. The god's innate spellcasting ability is Wisdom (save DC 17).The god can try to cast flame strike or spirit guardians at will with no material component. When the god tries to cast the spell, roll 1d6. On a 1, 2, or 3 on the die, the spell visibly fails and has no effect. The god's action for the turn is not wasted, but it can't be used to cast a spell.
+Legendary Resistance (3/Day). When the god fails a saving throw, it can choose to succeed instead. When it does so, it seems to flicker and shrink, as if it is using up its essence.
+Divine Nature. A forgotten god doesn't require air, sustenance, or sleep.
+Actions
+Divine Weapon. Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 9 (1d8 + 5) damage (damage type based on the form of the weapon or implement) plus 3 (1d6) radiant damage.
+Stunning Gaze (Gaze). The god targets a creature within 60 feet. The target makes a DC 17 Charisma saving throw. On a failure, the target takes 10 (3d6) radiant damage and is stunned until the end of its next turn. On a success, the target is immune to Stunning Gaze for 24 hours.
+Divine Wrath (1/Day, While Bloodied). Each creature of the god's choice within 60 feet makes a DC 17 Constitution saving throw, taking 28 (8d6) radiant damage on a failure or half damage on a success.
+Spirit Guardians (3rd-Level; V, S, Concentration). Spirits of former divine servants surround the god in a 10-foot radius for 10 minutes. The god can choose creatures they can see to be unaffected by the spell. Other creatures treat the area as difficult terrain, and when a creature enters the area for the first time on a turn or starts its turn there, it makes a DC DC 17 Wisdom saving throw, taking 10 (3d6) radiant damage on a failed save or half damage on a success.
+Flame Strike (5th-Level; V, S). A 10-foot-radius, 40-foot-high column of divine flame appears centered on a point the god can see within 60 feet. Each creature in the area makes a DC 17 Dexterity saving throw, taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failed save, or half damage on a success."#,
+r#"Frost Giant Jarl
+Huge Giant
+AC 15 Initiative -1 (9)
+HP 184 (16d12 + 80)
+Speed 40 ft.
+STR 22 +6 +10  DEX 8 -1 -1  CON 20 +5 +9  INT 10 +0 +0  WIS 10 +0 +4  CHA 12 +1 +5
+Skills Athletics +10, Perception +4, Survival +4
+Immunities cold
+Senses passive Perception 14
+Languages Common, Giant
+CR 12 (XP 8,400; PB +4)
+Traits
+Fire Fear. When the giant takes fire damage, it is rattled until the end of its next turn.
+Actions
+Multiattack. The giant makes two melee weapon attacks.
+Battleaxe. Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) slashing damage. If the target is a Large or smaller creature, it makes a DC 18 Strength saving throw, falling prone on a failure.
+Rock. Ranged Weapon Attack: +10 to hit, range 60/240 ft., one target. Hit: 37 (9d6 + 6) bludgeoning damage. If the target is a Large or smaller creature, it makes a DC 18 Strength saving throw, falling prone on a failure. In lieu of a rock, the giant can throw a grappled Medium or smaller creature up to 40 feet. On a hit, the target and the thrown creature both take 19 (4d6 + 5) bludgeoning damage. On a miss, only the thrown creature takes the damage. The thrown creature falls prone in an unoccupied space 5 feet from the target.
+Bonus Actions
+Grab. One creature within 5 feet makes a DC 11 Dexterity saving throw. On a failure, it is grappled (escape DC 18). Until this grapple ends, the giant can't grab another target, and it makes battleaxe attacks with advantage against the grappled target.
+Stomp (1/Day). Melee Weapon Attack: +10 to hit, reach 10 ft., one prone target. Hit: 13 (3d4 + 6) bludgeoning damage.
+Icy Gaze. One creature the giant can see within 60 feet makes a DC 17 Constitution saving throw. On a failure, it takes 21 (6d6) cold damage, and its Speed is halved until the end of its next turn. On a success, it takes half as much damage."#,
+r#"Gear Spider
+Tiny Construct
+AC 13 Initiative +2 (12)
+HP 28 (8d4 + 8)
+Speed 30 ft., climb 20 ft.
+STR 6 -2 -2  DEX 15 +2 +2  CON 12 +1 +1  INT 2 -4 -4  WIS 6 -2 -2  CHA 1 -5 -5
+Skills Perception +0, Stealth +4
+Immunities poison, psychic; blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned
+Senses blindsight 60 ft., passive Perception 10
+CR 1/2 (XP 100; PB +2)
+Traits
+Clockwork Nature. A clockwork doesn't require air, nourishment, or rest, and is immune to disease.
+Immutable Form. The clockwork is immune to any effect that would alter its form.
+Actions
+Claw. Melee Weapon Attack: +0 to hit, reach 5 ft., one target. Hit: 1 slashing damage.
+Needle. Ranged Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Bonus Actions
+Photograph. The gear spider stores a black and white image of what it can see. The gear spider can hold up to 10 images at a time. Retrieving the image storage device inside the gear spider requires 1 minute. Once the device is accessed, viewing a stored image requires a DC 12 Investigation check to make out any details."#,
+r#"Gelatinous Wall
+Huge Ooze
+AC 6 Initiative -4 (6)
+HP 136 (13d12 + 52)
+Speed 30 ft., swim 15 ft.
+STR 16 +3 +3  DEX 2 -4 -4  CON 18 +4 +4  INT 1 -5 -5  WIS 6 -2 -2  CHA 1 -5 -5
+Immunities blinded, charmed, deafened, fatigue, frightened, prone
+Senses blindsight 60 ft. (blind beyond this radius), passive Perception 8
+CR 7 (XP 2,900; PB +3)
+Traits
+Engulfing Body. A creature that enters the cube's space is subjected to the saving throw and consequences of its Engulf attack.
+Sunlight Sensitivity. While in sunlight, the cube has disadvantage on attack rolls.
+Transparent. While the cube is motionless, creatures unaware of its presence must succeed on a DC 15 Perception check to spot it.
+Ooze Nature. An ooze doesn't require air or sleep.
+Actions
+Pseudopod. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (3d6) acid damage plus 9 (2d6 + 2) bludgeoning damage.
+Engulf. The cube moves up to its Speed. While doing so, it can enter Large or smaller creatures' spaces. Whenever the cube enters a creature's space, the creature makes a DC 13 Dexterity saving throw. If the creature is unaware of the cube's presence, it makes its saving throw against Engulf with disadvantage. On a success, the creature may use its reaction, if available, to move up to half its Speed without provoking opportunity attacks. If the creature doesn't move, it is engulfed by the cube.
+  A creature engulfed by the cube takes 10 (3d6) acid damage plus 9 (2d6 + 2) bludgeoning damage, can't breathe, is restrained, and takes 10 (3d6) acid damage plus 9 (2d6 + 2) bludgeoning damage at the start of each of the cube's turns. It can be seen but has total cover. It moves with the cube. The cube can hold as many creatures as fit in its space without squeezing.
+  An engulfed creature can escape by using an action to make a DC 13 Strength check. On a success, the creature moves to a space within 5 feet of the cube. A creature within 5 feet can take the same action to free an engulfed creature, but takes 10 (3d6) acid damage plus 9 (2d6 + 2) bludgeoning damage in the process."#,
+r#"Giant Air Elemental
+Huge Elemental
+AC 14 Initiative +4 (14)
+HP 127 (15d12 + 30)
+Speed 0 ft., fly 90 ft.
+STR 10 +0 +0  DEX 18 +4 +4  CON 14 +2 +2  INT 6 -2 -2  WIS 10 +0 +0  CHA 6 -2 -2
+Resistances lightning, thunder; damage from nonmagical weapons
+Immunities poison; fatigue, grappled, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious
+Senses darkvision 60 ft., passive Perception 10
+Languages Auran
+CR 9 (XP 5,000; PB +4)
+Traits
+Air Form. The elemental can enter and end its turn in other creatures' spaces and pass through an opening as narrow as 1 inch wide without squeezing.
+Elemental Nature. An elemental doesn't require air, sustenance, or sleep.
+Actions
+Multiattack. The elemental makes two slam attacks.
+Slam. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 24 (6d6 + 4) bludgeoning damage.
+Whirlwind (Recharge 5-6). The elemental takes the form of a whirlwind, flies up to half of its fly speed without provoking opportunity attacks, and then resumes its normal form. When a creature shares its space with the whirlwind for the first time during this movement, that creature makes a DC 15 Strength saving throw. On a failure, the creature is carried inside the elemental's space until the whirlwind ends, taking 3 (1d6) bludgeoning damage for each 10 feet it is carried, and falls prone at the end of the movement. The whirlwind can carry one Large creature or up to four Medium or smaller creatures."#,
+r#"Giant Earth Elemental
+Large Elemental
+AC 17 Initiative +0 (10)
+HP 157 (15d12 + 60)
+Speed 30 ft., burrow 30 ft.
+STR 18 +4 +4  DEX 10 +0 +0  CON 18 +4 +4  INT 6 -2 -2  WIS 10 +0 +0  CHA 6 -2 -2
+Vulnerabilities thunder
+Resistances damage from nonmagical weapons
+Immunities poison; fatigue, paralyzed, petrified, poisoned, unconscious
+Senses darkvision 60 ft., passive Perception 10
+Languages Terran
+CR 9 (XP 5,000; PB +4)
+Traits
+Earth Glide. The elemental can burrow through nonmagical, unworked earth and stone without disturbing it.
+Siege Monster. The elemental deals double damage to objects and structures.
+Elemental Nature. An elemental doesn't require air, sustenance, or sleep.
+Actions
+Multiattack. The elemental makes two slam attacks.
+Slam. Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 22 (4d8 + 4) bludgeoning damage.
+Earth's Embrace. Melee Weapon Attack: +7 to hit, reach 5 ft., one Large or smaller creature. Hit: 17 (2d12 + 4) bludgeoning damage, and the target is grappled (escape DC 15). Until this grapple ends, the elemental can't burrow or use Earth's Embrace and its slam attacks are made with advantage against the grappled target.
+Rock. Ranged Weapon Attack: +7 to hit, range 30/90 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage."#,
+r#"Giant Fire Elemental
+Huge Elemental
+AC 14 Initiative +4 (14)
+HP 127 (15d12 + 30)
+Speed 50 ft.
+STR 10 +0 +0  DEX 18 +4 +4  CON 14 +2 +2  INT 6 -2 -2  WIS 10 +0 +0  CHA 6 -2 -2
+Resistances damage from nonmagical weapons
+Immunities fire, poison; fatigue, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious
+Senses darkvision 60 ft., passive Perception 10
+Languages Ignan
+CR 9 (XP 5,000; PB +4)
+Traits
+Fire Form. The elemental can move through a space as narrow as 1 inch wide without squeezing.
+Fiery Aura. A creature that ends its turn within 5 feet of the fire elemental takes 5 (1d10) fire damage. A creature that touches the elemental or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage. The elemental sheds bright light in a 30-foot radius and dim light for an additional 30 feet.
+Water Weakness. The elemental takes 6 (1d12) cold damage if it enters a body of water or starts its turn in a body of water, is splashed with at least 5 gallons of water, or is hit by a water elemental's slam attack.
+Elemental Nature. An elemental doesn't require air, sustenance, or sleep.
+Actions
+Multiattack. The elemental makes two slam attacks.
+Slam. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 24 (4d8 + 4) fire damage, and the target suffers 5 (1d10) ongoing fire damage. A creature can use an action to end the ongoing damage.
+Wildfire (Recharge 4-6). The elemental moves up to half its Speed without provoking opportunity attacks. It can enter the spaces of hostile creatures but not end this movement there. When a creature shares its space with the elemental for the first time during this movement, the creature is subject to the elemental's Fiery Aura and the elemental can make a slam attack against that creature."#,
+r#"Giant Grick
+Medium Monstrosity
+AC 17 Initiative +2 (12)
+HP 90 (12d10 + 24)
+Speed 40 ft., climb 40 ft.
+STR 20 +5 +5  DEX 14 +2 +2  CON 14 +2 +2  INT 2 -4 -4  WIS 14 +2 +2  CHA 5 -3 -3
+Skills Stealth +5
+Resistances damage from nonmagical weapons
+Senses darkvision 60 ft., passive Perception 12
+CR 2 (XP 450; PB +2)
+Traits
+Camouflage. The grick has advantage on Stealth checks made to hide in rocky terrain.
+Spider Climb. The grick can use its climb speed even on difficult surfaces and upside down on ceilings.
+Actions
+Tentacles. Melee Weapon Attack: +8 to hit, reach 20 ft., one or two targets. Hit: 23 (4d8 + 5) bludgeoning damage, and if the target is a creature it makes a DC 16 Strength saving throw. On a failure, the creature is pulled to within 5 feet of the grick and grappled (escape DC 16). Until the grapple ends, the creature is restrained. The grick can grapple up to two Medium or smaller creatures or one Large creature.
+Bonus Actions
+Beak. Melee Weapon Attack: +8 to hit, reach 5 ft., one creature grappled by the grick. Hit: 14 (2d8 + 5) piercing damage."#,
+r#"Giant Lanternfish
+Large Monstrosity
+AC 13 Initiative +3 (13)
+HP 85 (10d10 + 30)
+Speed 30 ft.
+STR 16 +3 +3  DEX 16 +3 +3  CON 16 +3 +3  INT 14 +2 +2  WIS 16 +3 +3  CHA 18 +4 +4
+Skills Deception +6, Perception +5, Stealth +5
+Senses darkvision 60 ft., passive Perception 15
+Languages Abyssal, Common
+CR 4 (XP 1,100; PB +2)
+Traits
+Chaotic Evil. The giant lanternfish radiates a Chaotic and Evil aura.
+Innate Spellcasting. The giant lanternfish's innate spellcasting ability is Charisma (spell save DC 14). It can innately cast the following spells, requiring no material components.
+  At will: charm person, disguise self (humanoid form), major image, misty step
+  1/day each: geas, hallucinatory terrain, hypnotic pattern, scrying
+Actions
+Dizzying Touch. Melee Spell Attack: +6 to hit, reach 5 ft., one creature. Hit: The target is magically charmed for 1 hour or until it takes damage. While charmed in this way, it has disadvantage on Wisdom saving throws and ability checks.
+Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 17 (4d6 + 3) slashing damage.
+Dagger. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage, and the target makes a DC 13 Constitution saving throw. On a failure, the target takes 10 (3d6) poison damage and is poisoned for 1 hour.
+Hypnotic Pattern (3rd-Level; S, Concentration). A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure, the creature is charmed for 1 minute. While charmed, the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.
+Bonus Actions
+Misty Step (2nd-Level; V). The giant lanternfish teleports to an unoccupied space it can see within 30 feet. The giant lanternfish can't cast this spell and a 1st-level or higher spell on the same turn."#,
+r#"Giant Poisonous Snake
+Medium Beast
+AC 13 Initiative +3 (13)
+HP 11 (2d8 + 2)
+Speed 30 ft., swim 30 ft.
+STR 10 +0 +0  DEX 16 +3 +3  CON 12 +1 +1  INT 2 -4 -4  WIS 12 +1 +1  CHA 4 -3 -3
+Senses blindsight 10 ft., passive Perception 11
+CR 1/4 (XP 50; PB +2)
+Actions
+Bite. Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 1 piercing damage and the target makes a DC 11 Constitution saving throw, taking 7 (2d6) poison damage on a failure or half damage on a success."#,
+r#"Giant Water Elemental
+Huge Elemental
+AC 14 Initiative +2 (12)
+HP 157 (15d12 + 60)
+Speed 30 ft., swim 90 ft.
+STR 18 +4 +4  DEX 14 +2 +2  CON 18 +4 +4  INT 6 -2 -2  WIS 10 +0 +0  CHA 6 -2 -2
+Resistances acid; damage from nonmagical weapons
+Immunities poison; fatigue, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious
+Senses darkvision 60 ft., passive Perception 10
+Languages Aquan
+CR 9 (XP 5,000; PB +4)
+Traits
+Conductive. If the elemental takes lightning damage, each creature sharing its space takes the same amount of lightning damage.
+Fluid Form. The elemental can enter and end its turn in other creatures' spaces and move through a space as narrow as 1 inch wide without squeezing.
+Freeze. If the elemental takes cold damage, its speed is reduced by 15 feet until the end of its next turn.
+Actions
+Multiattack. The elemental makes two slam attacks.
+Slam. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) bludgeoning damage.
+Whelm. The elemental targets each Large or smaller creature in its space. Each target makes a DC 15 Strength saving throw. On a failure, the target is grappled (escape DC 15). Until this grapple ends, the target is restrained and unable to breathe air. The elemental can move at full speed while carrying grappled creatures inside its space. It can grapple one Large creature or up to four Medium or smaller creatures."#,
+r#"Gnoll
+Medium Humanoid
+AC 14 Initiative +1 (11)
+HP 22 (5d8)
+Speed 30 ft.
+STR 14 +2 +2  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 8 -1 -1  CHA 10 +0 +0
+Senses darkvision 60 ft., passive Perception 9
+Languages Gnoll
+CR 1/2 (XP 100; PB +2)
+Traits
+Pack Tactics. The gnoll has advantage on attack rolls against a creature if at least one of the gnoll's allies is within 5 feet of the creature and not incapacitated.
+Actions
+Spear. Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage.
+Bonus Actions
+Rampaging Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one bloodied creature. Hit: 4 (1d4 + 2) piercing damage."#,
+r#"Gnoll Demonfang
+Medium Humanoid
+AC 15 Initiative +3 (13)
+HP 65 (10d8 + 20)
+Speed 40 ft.
+STR 16 +3 +3  DEX 16 +3 +3  CON 14 +2 +4  INT 10 +0 +0  WIS 10 +0 +2  CHA 12 +1 +3
+Immunities charmed, frightened
+Senses darkvision 60 ft., passive Perception 10
+Languages Abyssal, Gnoll
+CR 4 (XP 1,100; PB +2)
+Traits
+Aligned. The gnoll radiates a Chaotic and Evil aura.
+Possessed. If the gnoll demonfang is turned or affected by dispel evil and good or a similar effect, it transforms into an ordinary gnoll. Any damage it has taken carries over to its new form. If this damage exceeds its maximum hit points, it dies.
+Actions
+Multiattack. The gnoll attacks three times with its Charging Claw.
+Charging Claw. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage, or 10 (2d6 + 3) slashing damage if this is the gnoll's first attack on this target this turn. The gnoll may then move up to 10 feet without provoking opportunity attacks."#,
+r#"Gnoll Pack Leader
+Medium Humanoid
+AC 14 Initiative +1 (11)
+HP 45 (10d8)
+Speed 40 ft.
+STR 14 +2 +2  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 8 -1 -1  CHA 10 +0 +0
+Senses darkvision 60 ft., passive Perception 9
+Languages Gnoll
+CR 2 (XP 450; PB +2)
+Traits
+Pack Tactics. The gnoll has advantage on attack rolls against a creature if at least one of the gnoll's allies is within 5 feet of the creature and not incapacitated.
+Actions
+Spear. Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage.
+Multiattack. The gnoll attacks twice with its spear.
+Chilling Laughter (Recharge 6). The gnoll's barking laughter drives allies into a frenzy. Each other creature of the gnoll's choice within 30 feet that can hear it and has a Rampaging Bite bonus action can use its reaction to make a Rampaging Bite.
+Bonus Actions
+Rampaging Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one bloodied creature. Hit: 4 (1d4 + 2) piercing damage."#,
+r#"Goblin
+Small Humanoid
+AC 13 Initiative +1 (11)
+HP 10 (3d6)
+Speed 30 ft.
+STR 8 -1 -1  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Stealth +3
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Goblin
+CR 1/4 (XP 50; PB +2)
+Actions
+Shortsword. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Shortbow. Ranged Weapon Attack: +3 to hit, range 80/320 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Bonus Actions
+Nimble Escape. The goblin takes the Disengage or Hide action."#,
+r#"Goblin Alchemist
+Small Humanoid
+AC 13 Initiative +1 (11)
+HP 10 (3d6)
+Speed 30 ft.
+STR 8 -1 -1  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Stealth +3
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Goblin
+CR 1/2 (XP 100; PB +2)
+Actions
+Shortsword. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Shortbow. Ranged Weapon Attack: +3 to hit, range 80/320 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Throw Vial. Ranged Weapon Attack: +3 to hit, range 20/40 ft., one target. Hit: 3 (1d6) ongoing fire damage. A creature can use an action to douse the fire on a target, ending all ongoing damage being dealt by alchemist's fire. (You can substitute acid by altering the damage type.)
+Bonus Actions
+Nimble Escape. The goblin takes the Disengage or Hide action."#,
+r#"Goblin Dreadnought
+Small Humanoid
+AC 17 Initiative +1 (11)
+HP 10 (3d6)
+Speed 30 ft.
+STR 8 -1 -1  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Stealth +3
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Goblin
+CR 1/2 (XP 100; PB +2)
+Actions
+Sabre. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) slashing damage.
+Shortbow. Ranged Weapon Attack: +3 to hit, range 80/320 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Bonus Actions
+Nimble Escape. The goblin takes the Disengage or Hide action."#,
+r#"Goblin Musketeer
+Small Humanoid
+AC 13 Initiative +1 (11)
+HP 10 (3d6)
+Speed 30 ft.
+STR 8 -1 -1  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Stealth +3
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Goblin
+CR 1/2 (XP 100; PB +2)
+Actions
+Shortsword. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+  Two goblin musketeers together can operate a musket. If one uses its action to assist, the other gains the following additional action:
+Musket. Ranged Weapon Attack: +3 to hit, range 60/180 ft., one target. Hit: 10 (2d8 + 1) piercing damage.
+Bonus Actions
+Nimble Escape. The goblin takes the Disengage or Hide action."#,
+r#"Goblin Shieldbearer
+Small Humanoid
+AC 13 Initiative +1 (11)
+HP 10 (3d6)
+Speed 30 ft.
+STR 8 -1 -1  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Stealth +3
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Goblin
+CR 1/2 (XP 100; PB +2)
+Actions
+Shortsword. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Shortbow. Ranged Weapon Attack: +3 to hit, range 80/320 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Shield Wall. The goblin and a goblin within 5 feet of it gain three-quarters cover.
+Bonus Actions
+Nimble Escape. The goblin takes the Disengage or Hide action."#,
+r#"Goblin Skulker
+Small Humanoid
+AC 13 Initiative +1 (11)
+HP 10 (3d6)
+Speed 30 ft.
+STR 8 -1 -1  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Stealth +3
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Goblin
+CR 1/2 (XP 100; PB +2)
+Traits
+Goblin Skulker. The goblin deals an extra 3 (1d6) damage when it attacks with advantage or when one of its allies is within 5 feet of its target and isn't incapacitated.
+Actions
+Shortsword. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Shortbow. Ranged Weapon Attack: +3 to hit, range 80/320 ft., one target. Hit: 4 (1d6 + 1) piercing damage.
+Bonus Actions
+Nimble Escape. The goblin takes the Disengage or Hide action."#,
+r#"Goblin Warlock
+Small Humanoid
+AC 15 Initiative +2 (12)
+HP 21 (6d6)
+Speed 30 ft.
+STR 10 +0 +0  DEX 14 +2 +2  CON 10 +0 +0  INT 12 +1 +1  WIS 12 +1 +1  CHA 14 +2 +2
+Skills Arcana +3, Stealth +4, Intimidation +4
+Senses darkvision 60 ft., passive Perception 11
+Languages Common, Goblin
+CR 1 (XP 200; PB +2)
+Actions
+Dagger. Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Silver Fire. Ranged Spell Attack: +4 to hit, range 60 ft., one target. Hit: 7 (2d6) fire damage and 7 (2d6) ongoing fire damage. A creature can use an action to douse the fire on a target, ending the ongoing damage.
+Clinging Illusion. The warlock creates a magical illusion of an unmoving Medium or smaller object in a space it can see within 30 feet. The illusion can hide a smaller object in the same space. The illusion lasts 24 hours, until a creature touches it, or until the warlock uses Clinging Illusion again. A creature can take an action to make a DC 12 Investigation check to disbelieve the illusion. On a success, the illusion appears transparent to the creature.
+Reactions
+Quick Switch. When the warlock is hit by an attack, it magically teleports, switching places with a goblin ally within 30 feet. The goblin ally is hit by the triggering attack and suffers its effects."#,
+r#"Great Wyrm Black Dragon
+Gargantuan Dragon
+AC 22 Initiative +2 (12)
+HP 735 (42d20 + 294)
+Speed 40 ft., fly 80 ft., swim 40 ft.
+STR 26 +8 +8  DEX 14 +2 +9  CON 24 +7 +14  INT 16 +3 +3  WIS 14 +2 +9  CHA 18 +4 +11
+Skills History +10, Perception +9, Stealth +9
+Immunities acid
+Senses blindsight 60 ft., darkvision 120 ft., passive Perception 22
+Languages Common, Draconic, one more
+CR 23 (XP 50,000; PB +7)
+Traits
+Ambusher. When submerged in water, the dragon has advantage on Stealth checks. If the dragon hits a creature that can't see it with its bite, it can deal piercing damage and grapple the target simultaneously.
+Amphibious. The dragon can breathe air and water.
+Legendary Resistance (3/Day). When the dragon fails a saving throw, it can choose to succeed instead. When it does, it sheds some of its scales, which turn to mud. If it has no more uses of this ability, its Armor Class is reduced to 20 until it finishes a long rest.
+Ruthless (1/Round). After scoring a critical hit on its turn, the dragon can immediately make one claw attack.
+Concentrated Acid (1/Day). When the dragon is first bloodied, it immediately recharges its breath weapon, if it's not already available. For the next minute, the dragon's acid becomes immensely more corrosive, ignoring acid resistance and treating acid immunity as acid resistance.
+Innate Spellcasting. The dragon's spellcasting ability is Charisma (save DC 19). It can innately cast the following spells, requiring no material components.
+  3/day each: fog cloud, pass without trace, legend lore, speak with dead
+  1/day each: create undead, insect plague, time stop
+Actions
+Multiattack. The dragon attacks once with its bite and twice with its claws. In place of its bite attack, it can use Acid Spit.
+Bite. Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) piercing damage plus 9 (2d8) acid damage. Instead of dealing piercing damage, the dragon can grapple the target (escape DC 23), and a Huge or smaller creature grappled in this way is restrained. While grappling a creature, the dragon can't bite or use Acid Spit against another target.
+Claw. Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage.
+Tail. Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 21 (3d8 + 8) bludgeoning damage, and the dragon pushes the target 10 feet away.
+Acid Spit. The dragon targets a creature within 60 feet, forcing it to make a DC 22 Dexterity saving throw. The creature takes 22 (4d10) acid damage on a failure or half damage on a success. A creature that fails the save also takes 11 (2d10) ongoing acid damage. A creature can use an action to end the ongoing damage.
+Acid Breath (Recharge 5-6). The dragon exhales sizzling acid in a 90-foot-long, 10-foot-wide line. Each creature in that area makes a DC 22 Dexterity saving throw, taking 85 (19d8) acid damage on a failed save or half damage on a success. A creature that fails the save is blinded until the end of its next turn.
+Reactions
+Tail Attack. When a creature the dragon can see within 10 feet hits the dragon with a melee attack, the dragon makes a tail attack against it.
+Legendary Actions
+The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Darkness. The dragon creates a 40-foot-radius sphere of magical darkness originating from a point it can see within 120 feet. Darkvision can't penetrate this darkness. The darkness lasts for 1 minute or until the dragon uses this action again.
+Roar. Each creature of the dragon's choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.
+Wing Attack. The dragon beats its wings. Each creature within 15 feet makes a DC 22 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.
+  The dragon has the following additional legendary actions, which it can use only while bloodied:
+Elite Recovery. The dragon ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Mortal Terror (Gaze). A creature within 120 feet makes a saving throw against Roar, even if it has already successfully saved within the past 24 hours.
+Caustic Surge (Costs 2 Actions). The dragon recharges its breath weapon.
+Concentrated Decay (Costs 3 Actions). The dragon spits a highly concentrated blast of acid at one creature it can see within 90 feet. That creature is affected as if caught in the dragon's breath weapon, rolling to save as usual."#,
+r#"Great Wyrm Blue Dragon
+Gargantuan Dragon
+AC 22 Initiative +0 (10)
+HP 814 (44d20 + 352)
+Speed 40 ft., burrow 40 ft., fly 80 ft., swim 40 ft.
+STR 28 +9 +9  DEX 10 +0 +8  CON 26 +8 +16  INT 18 +4 +4  WIS 16 +3 +11  CHA 20 +5 +13
+Skills Perception +11, Stealth +8, Survival +11
+Immunities lightning
+Senses blindsight 60 ft., tremorsense 60 ft., darkvision 120 ft., passive Perception 24
+Languages Common, Draconic, two more
+CR 25 (XP 75,000; PB +8)
+Traits
+Desert Farer. The dragon ignores difficult terrain or obscurement caused by sand or gravel, even while flying. Additionally, it ignores the effects of extreme heat.
+Dune Splitter. The dragon can remain submerged in sand and gravel for up to 4 hours. It has advantage on Stealth checks made to hide in this way, and Large or smaller creatures within 20 feet of its hiding place when it emerges must succeed on a DC 24 Dexterity saving throw or be blinded until the end of its next turn.
+Legendary Resistance (3/Day). When the dragon fails a saving throw, it can choose to succeed instead. When it does, it sheds some of its scales, which turn to sand. If it has no more uses of this ability, its Armor Class is reduced to 20 until it finishes a long rest.
+High Voltage (1/Day). When the dragon is first bloodied, it immediately recharges its breath weapon, if it's not already available. After doing so, the air around it becomes electrically charged. A creature that starts its turn within 15 feet of the dragon or moves within 15 feet of it for the first time on a turn makes a DC 24 Dexterity saving throw. On a failure, it takes 11 (2d10) lightning damage and can't take reactions until the start of its next turn. Creatures in metal armor or wielding metal weapons have disadvantage on this saving throw.
+Innate Spellcasting. The dragon's spellcasting ability is Charisma (save DC 21). It can innately cast the following spells, requiring no material components.
+  3/day each: blur, silent image, blight, hypnotic pattern
+  1/day each: control water, mirage arcane, antipathy/sympathy
+Actions
+Multiattack. The dragon attacks once with its bite and twice with its claws. In place of its bite attack, it can use Arc Lightning.
+Bite. Melee Weapon Attack: +17 to hit, reach 15 ft., one target. Hit: 31 (4d10 + 9) piercing damage plus 9 (2d8) lightning damage.
+Claw. Melee Weapon Attack: +17 to hit, reach 10 ft., one target. Hit: 22 (3d8 + 9) slashing damage.
+Tail. Melee Weapon Attack: +17 to hit, reach 20 ft., one target. Hit: 22 (3d8 + 9) bludgeoning damage, and the dragon pushes the target 10 feet away.
+Arc Lightning. The dragon targets a creature within 60 feet, forcing it to make a DC 24 Dexterity saving throw. The creature takes 22 (4d10) lightning damage on a failure or half damage on a success. Also on a failure, the lightning jumps. Choose a creature within 30 feet of the target that hasn't been hit by this ability on this turn, and repeat the effect against it, possibly causing the lightning to jump again.
+Lightning Breath (Recharge 5-6). The dragon exhales a 120-foot-long, 10-foot-wide line of lightning. Each creature in that area makes a DC 24 Dexterity saving throw, taking 94 (17d10) lightning damage on a failed save or half damage on a success. A creature that fails the save can't take reactions until the end of its next turn.
+Quake. While touching natural ground, the dragon sends pulses of thunder rippling through it. Creatures within 30 feet make a DC 24 Strength saving throw, taking 22 (4d10) bludgeoning damage and falling prone on a failure. If a Large or smaller creature that fails the save is standing on sand, it also sinks partially, becoming restrained as well. A creature restrained in this way can spend half its movement to escape.
+Reactions
+Tail Attack. When a creature the dragon can see within 10 feet hits the dragon with a melee attack, the dragon makes a tail attack against it.
+Legendary Actions
+The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Roar. Each creature of the dragon's choice within 120 feet that can hear it makes a DC 21 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.
+Wing Attack. The dragon beats its wings. Each creature within 15 feet makes a DC 24 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.
+Quake (Costs 2 Actions). The dragon uses its Quake action.
+  The dragon has the following additional legendary actions, which it can use only while bloodied:
+Elite Recovery. The dragon ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Mortal Terror (Gaze). A creature within 120 feet makes a saving throw against Roar, even if it has already successfully saved within the past 24 hours.
+Storm Surge (Costs 2 Actions). The dragon recharges its breath weapon.
+Thunderstrike (Costs 3 Actions). The dragon strikes a creature within 120 feet with a blast of electricity. The creature is affected as if caught in the dragon's breath weapon, rolling to save as normal."#,
+r#"Great Wyrm Gold Dragon
+Gargantuan Dragon
+AC 22 Initiative +2 (12)
+HP 975 (50d20 + 450)
+Speed 40 ft., fly 80 ft., swim 40 ft.
+STR 30 +10 +10  DEX 14 +2 +10  CON 28 +9 +17  INT 18 +4 +4  WIS 16 +3 +11  CHA 28 +9 +17
+Skills Insight +11, Perception +11, Persuasion +17, Stealth +10
+Immunities fire
+Senses blindsight 60 ft., darkvision 120 ft., passive Perception 24
+Languages Common, Draconic, two more
+CR 26 (XP 90,000; PB +8)
+Traits
+Gleaming Brilliance (1/Day). When the dragon is first bloodied, it immediately recharges its breath weapon, if it's not already available. After doing so, the dragon's golden scales melt, coating its body in a layer of molten gold. A creature that touches the dragon or hits it with a melee attack for the first time on a turn takes 10 (3d6) fire damage.
+Legendary Resistance (3/Day). When the dragon fails a saving throw, it can choose to succeed instead. When it does, some of its scales fall away, forming pools of molten gold. If it has no more uses of this ability, its Armor Class is reduced to 20 until it finishes a long rest.
+Valor. Creatures of the dragon's choice within 30 feet gain a +3 bonus to saving throws and are immune to the charmed and frightened conditions.
+Innate Spellcasting. The dragon's spellcasting ability is Charisma (save DC 25). It can innately cast the following spells, requiring no material components.
+  3/day each: bless, healing word, banishment, greater restoration
+  1/day each: divine word, hallow, holy aura
+Actions
+Multiattack. The dragon attacks with its bite and twice with its claws.
+Bite. Melee Weapon Attack: +18 to hit, reach 15 ft., one target. Hit: 32 (4d10 + 10) piercing damage plus 9 (2d8) fire damage.
+Claws. Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 28 (4d8 + 10) slashing damage.
+Tail. Melee Weapon Attack: +18 to hit, reach 20 ft., one target. Hit: 23 (3d8 + 10) bludgeoning damage, and the dragon pushes the target 10 feet away.
+Greatsword (Humanoid Form Only). Melee Weapon Attack: +18 to hit, reach 5 ft., one target. Hit: 17 (2d6 + 10) slashing damage.
+Molten Spit. The dragon targets one creature within 60 feet, forcing it to make a DC 25 Dexterity saving throw. The creature takes 27 (5d10) fire damage on a failure or half on a success. Liquid gold pools in a 5-foot-square occupied by the creature and remains hot for 1 minute. A creature that ends its turn in the gold or enters it for the first time on a turn takes 22 (4d10) fire damage.
+Breath Weapons (Recharge 5-6). The dragon uses one of the following breath weapons:
+Molten Breath. The dragon exhales molten gold in a 90-foot cone. Each creature in the area makes a DC 25 Dexterity saving throw, taking 88 (16d10) fire damage on a failed save or half damage on a success. A creature that fails the saving throw is covered in a shell of rapidly cooling gold, reducing its Speed to 0. A creature can use an action to break the shell, ending the effect.
+Weakening Breath. The dragon exhales weakening gas in a 90-foot cone. Each creature in the area must succeed on a DC 25 Constitution saving throw or suffer disadvantage on weapon attack rolls for 1 minute. A weakened creature repeats the saving throw at the end of each of its turns, ending the effect on a success.
+Change Shape. The dragon magically takes the shape of a humanoid or beast, or changes back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (dragon's choice). In the new form, the dragon's stats are unchanged except for its size. It can't use Molten Spit, Breath Weapons, Tail Attack, or Wing Attack except in dragon form. In beast form, it can attack only with its bite and claws, if appropriate to its form. If the beast form is Large or smaller, the reach of these attacks is reduced to 5 feet. In humanoid form, it can attack only with its greatsword.
+Reactions
+Tail Attack. When a creature the dragon can see within 10 feet hits the dragon with a melee attack, the dragon makes a tail attack against it.
+Vanguard. When another creature the dragon can see within 20 feet is hit by an attack, the dragon deflects the attack, turning the hit into a miss.
+Legendary Actions
+The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Roar. Each creature of the dragon's choice within 120 feet that can hear it makes a DC 25 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.
+Wing Attack. The dragon beats its wings. Each creature within 15 feet makes a DC 26 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.
+Fiery Reprisal (Costs 2 Actions). The dragon uses Molten Spit against the last creature to deal damage to it.
+  The dragon has the following additional legendary actions, which it can only use while bloodied:
+Elite Recovery. The dragon ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Mortal Terror (Gaze). A creature within 120 feet makes a saving throw against Roar, even if it has already successfully saved within the past 24 hours.
+Dragon Breath (Costs 2 Actions). The dragon uses its breath weapon.
+Inner Crucible (Costs 2 Actions). The dragon recharges its breath weapon."#,
+r#"Great Wyrm Green Dragon
+Gargantuan Dragon
+AC 21 Initiative +1 (11)
+HP 840 (48d20 + 336)
+Speed 40 ft., fly 80 ft., swim 40 ft.
+STR 26 +8 +8  DEX 12 +1 +8  CON 24 +7 +14  INT 20 +5 +5  WIS 16 +3 +10  CHA 28 +9 +11
+Skills Deception +11, Insight +10, Perception +10, Persuasion +11, Stealth +8
+Immunities poison; poisoned
+Senses blindsight 60 ft., darkvision 120 ft., passive Perception 23
+Languages Common, Draconic, three more
+CR 24 (XP 62,000; PB +7)
+Traits
+Amphibious. The dragon can breathe air and water.
+Legendary Resistance (3/Day). When the dragon fails a saving throw, it can choose to succeed instead. When it does, it sheds some of its scales, which turn into dry leaves and blow away. If it has no more uses of this ability, its Armor Class is reduced to 19 until it finishes a long rest.
+Woodland Stalker. When in a forested area, the dragon has advantage on Stealth checks. Additionally, when it speaks in such a place, it can project its voice such that it seems to come from all around, allowing it to remain hidden while speaking.
+Blood Toxicity (While Bloodied). The first time each turn a creature hits the dragon with a melee attack while within 10 feet of it, that creature makes a DC 22 Dexterity saving throw, taking 10 (3d6) poison damage on a failure.
+Venomous Resurgence (1/Day). When the dragon is first bloodied, it immediately recharges its breath weapon, if it's not already available. After doing so, it emanates a green gas that extends in a 15-foot radius around it. When a creature enters this area for the first time on a turn or starts its turn there, it makes a DC 22 Constitution saving throw. On a failure, a creature with resistance to poison damage loses it, and a creature without resistance or immunity to poison damage becomes vulnerable to poison damage instead. Either effect lasts until the start of the creature's next turn.
+Innate Spellcasting. The dragon's spellcasting ability is Charisma (save DC 19). It can innately cast the following spells, requiring no material components.
+  3/day each: animal messenger, tongues, modify memory, scrying
+  1/day: mass suggestion, telepathic bond, glibness
+Actions
+Multiattack. The dragon attacks once with its bite and twice with its claws. In place of its bite attack, it can Spit Poison.
+Bite. Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) piercing damage plus 9 (2d8) poison damage.
+Claw. Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage.
+Tail. Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 21 (3d8 + 8) bludgeoning damage, and the dragon pushes the target 10 feet away.
+Spit Poison. The dragon targets a creature within 60 feet, forcing it to make a DC 22 Dexterity saving throw. The creature takes 22 (4d10) poison damage on a failure or half damage on a success. A creature that fails the save is also poisoned for 1 minute. The creature repeats the saving throw at the end of each of its turns, taking 11 (2d10) poison damage on a failure and ending the effect on a success.
+Poison Breath (Recharge 5-6). The dragon exhales poisonous gas in a 90-foot cone. Each creature in that area makes a DC 22 Constitution saving throw, taking 80 (23d6) poison damage on a failed save or half damage on a success. A creature with immunity to poison damage that fails the save takes no damage, but its poison immunity is reduced to resistance for the next hour.
+Honeyed Words. The dragon's words sow doubt in the minds of those who hear them. One creature within 60 feet who can hear and understand the dragon makes a DC 19 Wisdom saving throw. On a failure, the creature must use its reaction, if available, to make one attack against a creature of the dragon's choice with whatever weapon it has to do so, moving up to its speed as part of the reaction if necessary. It need not use any special class features (such as Sneak Attack or Divine Smite) when making this attack. If it can't get in a position to attack the creature, it moves as far as it can toward the target before regaining its senses. A creature immune to being charmed is immune to this ability.
+Reactions
+Tail Attack. When a creature the dragon can see within 10 feet hits the dragon with a melee attack, the dragon makes a tail attack against it.
+Legendary Actions
+The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Honeyed Words. The dragon uses Honeyed Words.
+Roar. Each creature of the dragon's choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.
+Wing Attack. The dragon beats its wings. Each creature within 15 feet makes a DC 22 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.
+  The dragon has the following additional legendary actions, which it can use only while bloodied:
+Elite Recovery. The dragon ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Mortal Terror (Gaze). A creature within 120 feet makes a saving throw against Roar, even if it has already successfully saved within the past 24 hours.
+Toxic Surge (Costs 2 Actions). The dragon recharges its breath weapon.
+Concentrated Blast (Costs 3 Actions). The dragon spits a congealed gob of venom at a creature it can see within 90 feet. The creature is affected as if caught in the dragon's breath weapon, rolling to save as usual."#,
+r#"Great Wyrm Red Dragon
+Gargantuan Dragon
+AC 22 Initiative +0 (10)
+HP 897 (46d20 + 414)
+Speed 40 ft., climb 40 ft., fly 80 ft.
+STR 30 +10 +10  DEX 10 +0 +8  CON 28 +9 +17  INT 18 +4 +4  WIS 16 +3 +11  CHA 22 +6 +14
+Skills Intimidation +14, Perception +11, Stealth +8
+Immunities fire
+Senses blindsight 60 ft., darkvision 120 ft., passive Perception 24
+Languages Common, Draconic, two more
+CR 26 (XP 90,000; PB +8)
+Traits
+Legendary Resistance (3/Day). When the dragon fails a saving throw, it can choose to succeed instead. When it does, it sheds some of its scales, which turn to charcoal. If it has no more uses of this ability, its Armor Class is reduced to 20 until it finishes a long rest.
+Searing Heat. A creature that touches the dragon or hits it with a melee attack for the first time on a turn takes 14 (4d6) fire damage.
+Volcanic Tyrant. The dragon is immune to the effects of poisonous gases caused by volcanic environments. It also ignores difficult terrain caused by lava.
+Seething Rage. When the dragon is first bloodied, it immediately recharges its breath weapon, if it's not already available. Its inner flame erupts, burning brightly in its eyes and mouth. After taking damage from its Searing Heat ability, a creature with resistance to fire damage loses it, and a creature with immunity to fire damage reduces it to resistance. Either effect lasts until the start of the creature's next turn.
+Innate Spellcasting. The dragon's spellcasting ability is Charisma (save DC 22). It can innately cast the following spells, requiring no material components.
+  3/day each: command, hold person, glyph of warding, wall of fire
+  1/day each: antimagic field, dominate monster, storm of vengeance
+Actions
+Multiattack. The dragon attacks once with its bite and twice with its claws. In place of its bite attack, it can Spit Fire.
+Bite. Melee Weapon Attack: +18 to hit, reach 15 ft., one target. Hit: 32 (4d10 + 10) piercing damage plus 9 (2d8) fire damage.
+Claw. Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 28 (4d8 + 10) slashing damage.
+Tail. Melee Weapon Attack: +18 to hit, reach 20 ft., one target. Hit: 23 (3d8 + 10) bludgeoning damage, and the dragon pushes the target 10 feet away.
+Cruel Tyranny. The dragon snarls and threatens its minions, driving them to immediate action. The dragon chooses one creature it can see and that can hear the dragon. The creature uses its reaction to make one weapon attack with advantage. If the dragon is bloodied, it can use this ability on three minions at once.
+Spit Fire. The dragon targets a creature within 60 feet, forcing it to make a DC 22 Dexterity saving throw. The creature takes 22 (4d10) fire damage on a failure or half damage on a success. A creature that fails the save also takes 11 (2d10) ongoing fire damage. A creature can use an action to end the ongoing damage.
+Fire Breath (Recharge 5-6). The dragon exhales a blast of fire in a 90-foot cone. Each creature in that area makes a DC 25 Dexterity saving throw, taking 98 (28d6) fire damage on a failed save or half damage on a success. A creature that fails the saving throw also takes 11 (2d10) ongoing fire damage. While affected by this ongoing damage, it is frightened of the dragon. A creature can use an action to end the ongoing damage.
+Reactions
+Tail Attack. When a creature the dragon can see within 10 feet hits the dragon with a melee attack, the dragon makes a tail attack against it.
+Taskmaster. When a creature within 60 feet fails an ability check or saving throw, the dragon roars a command to it. The creature can roll a d10 and add it to the result of the roll, possibly turning the failure into a success.
+Legendary Actions
+The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Cruel Tyranny. The dragon uses its Cruel Tyranny action.
+Roar. Each creature of the dragon's choice within 120 feet that can hear it makes a DC 22 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.
+Wing Attack. The dragon beats its wings. Each creature within 15 feet makes a DC 25 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.
+  The dragon has the following additional legendary actions, which it can use only while bloodied:
+Elite Recovery. The dragon ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Mortal Terror (Gaze). A creature within 120 feet makes a saving throw against Roar, even if it has already successfully saved within the past 24 hours.
+Backdraft (Costs 2 Actions). The dragon recharges its breath weapon.
+Plasma Blast (Costs 3 Actions). The dragon spits a ball of white-hot fire at a creature it can see within 90 feet. The creature is affected as if caught in the dragon's breath weapon, rolling to save as usual."#,
+r#"Great Wyrm White Dragon
+Gargantuan Dragon
+AC 20 Initiative +1 (11)
+HP 740 (40d20 + 320)
+Speed 40 ft., burrow 40 ft., fly 80 ft., swim 40 ft.
+STR 26 +8 +8  DEX 12 +1 +8  CON 26 +8 +15  INT 10 +0 +0  WIS 16 +3 +10  CHA 16 +3 +10
+Skills Intimidation +10, Perception +10, Stealth +8
+Immunities cold
+Senses blindsight 60 ft., darkvision 120 ft., passive Perception 23
+Languages Common, Draconic
+CR 22 (XP 41,000; PB +7)
+Traits
+Cold Mastery. The dragon's movement and vision is not hindered by cold, icy surfaces, snow, wind, or storms. Additionally, the dragon can choose to burrow through snow and ice without leaving a trace.
+Legendary Resistance (3/Day). When the dragon fails a saving throw, it can choose to succeed instead. When it does, it sheds some of its scales, which turn to ice. If it has no more uses of this ability, its Armor Class is reduced to 18 until it finishes a long rest.
+Heart of Winter. When the dragon is first bloodied, it immediately recharges its breath weapon, if it's not already available. Additionally, the damage from the dragon's Raging Storm is doubled.
+Innate Spellcasting. The dragon's spellcasting ability is Charisma (save DC 18). It can innately cast the following spells, requiring no material components.
+  3/day each: dominate beast, fire shield, animal friendship, sleet storm
+  1/day each: control weather, wall of ice, reverse gravity
+Actions
+Multiattack. The dragon attacks once with its bite and twice with its claws. In place of its bite attack, it can Spit Ice.
+Bite. Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) piercing damage plus 9 (2d8) cold damage.
+Claw. Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage.
+Tail. Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 21 (3d8 + 8) bludgeoning damage, and the dragon pushes the target 10 feet away.
+Spit Ice. The dragon targets a creature within 60 feet, forcing it to make a DC 23 Dexterity saving throw. On a failure, the target takes 22 (4d10) cold damage, and its speed is reduced to 0 until the end of its next turn. On a success, it takes half damage.
+Cold Breath (Recharge 5-6). The dragon exhales a 90-foot cone of frost. Each creature in the area makes a DC 23 Constitution saving throw. On a failure, it takes 66 (19d6) cold damage, and its speed is reduced to 0 until the end of its next turn. On a success, it takes half damage.
+Reactions
+Tail Attack. When a creature the dragon can see within 10 feet hits the dragon with a melee attack, the dragon makes a tail attack against it.
+Legendary Actions
+The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Roar. Each creature of the dragon's choice within 120 feet that can hear it makes a DC 18 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turn, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.
+Wing Attack. The dragon beats its wings. Each creature within 15 feet makes a DC 23 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.
+Raging Storm (1/Day, Bloodied Only). For 1 minute, gusts of sleet emanate from the dragon in a 40-foot-radius sphere, spreading around corners. The area is lightly obscured, the ground is difficult terrain, and nonmagical flames are extinguished. The first time a creature other than the dragon moves on its turn while in the area, it must succeed on a DC 18 Dexterity saving throw or take 11 (2d10) cold damage and fall prone (or fall if it is flying).
+  The dragon has the following additional legendary actions, which it can use only while bloodied:
+Elite Recovery. The dragon ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Mortal Terror (Gaze). A creature within 120 feet makes a saving throw against Roar, even if it has already successfully saved within the past 24 hours.
+Gathering Storm (Costs 2 Actions). The dragon recharges its breath weapon.
+Snowball (Costs 3 Actions). The dragon spits a snowball at a creature it can see within 90 feet. That creature is affected as if caught in the dragon's breath weapon, rolling to save as usual."#,
+r#"Greater Sphinx
+Huge Monstrosity
+AC 20 Initiative +2 (12)
+HP 220 (21d12 + 84)
+Speed 40 ft., fly 60 ft.
+STR 22 +6 +6  DEX 14 +2 +6  CON 18 +4 +8  INT 18 +4 +8  WIS 22 +6 +10  CHA 20 +5 +5
+Skills Arcana +8, History +8, Perception +10, Religion +8
+Immunities psychic; damage from nonmagical weapons; charmed, frightened, paralyzed, stunned
+Senses truesight 120 ft., passive Perception 20
+Languages Celestial, Common, telepathy 120 ft.
+CR 17 (XP 18,000; PB +6)
+Traits
+Inscrutable. The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinx's intentions are made with disadvantage.
+Legendary Resistance (1/Day). Each greater sphinx wears a piece of jewelry, such as a crown, headdress, or armlet. When the greater sphinx fails a saving throw, it can choose to succeed instead. When it does so, its jewelry shatters. The sphinx can create a new piece of jewelry when it finishes a long rest.
+Innate Spellcasting. The sphinx's spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components:
+  At will: detect evil and good, detect magic, minor illusion, spare the dying
+  3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth
+  1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes' feast
+Actions
+Multiattack. The sphinx attacks twice with its claw.
+Claw. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.
+Dispel Magic (3rd-Level; V, S). The sphinx scours the magic from one creature, object, or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot, the sphinx makes a Wisdom ability check (DC 10 + the spell's level) for each one, ending the effect on a success.
+Flame Strike (5th-Level; V, S). A column of divine flame fills a 10-foot-radius, 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw, taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.
+Roar (3/Day). The sphinx unleashes a magical roar. Each time it roars before taking a long rest, its roar becomes more powerful. Each creature within 300 feet of the sphinx that can hear it makes a DC 18 Constitution saving throw with the following consequences:
+  First Roar: A creature that fails the saving throw is frightened for 1 minute. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+  Second Roar: A creature that fails the saving throw takes 22 (4d10) thunder damage and is frightened for 1 minute. On a success, the creature takes half damage. While frightened by this roar, the creature is paralyzed. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+  Third Roar: A creature that fails the saving throw takes 44 (8d10) thunder damage and is knocked prone. On a success, the creature takes half damage.
+Bonus Actions
+Speed Time (1/Day, While Bloodied). For 1 minute, the sphinx's Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.
+Planar Jaunt (1/Day). The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:
+Different Location or Plane of Existence. The creatures appear in empty spaces of the sphinx's choice anywhere on the Material Plane or on a different plane altogether.
+Demiplane. The creatures appear in empty spaces of the sphinx's choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinx's choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinx's Challenge Rating.
+Time. The creatures appear in empty spaces of the sphinx's choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrator's discretion, changes made in the past may alter the present."#,
+r#"Grimalkin
+Medium Monstrosity
+AC 13 Initiative +3 (13)
+HP 22 (4d8 + 4)
+Speed 50 ft., climb 40 ft.
+STR 14 +2 +2  DEX 16 +3 +3  CON 12 +1 +1  INT 6 -2 -2  WIS 14 +2 +2  CHA 10 +0 +0
+Skills Perception +4, Stealth +5
+Senses darkvision 60 ft., passive Perception 14
+CR 1/2 (XP 100; PB +2)
+Traits
+Keen Smell. The grimalkin has advantage on Perception checks that rely on smell.
+Actions
+Claws (True Form Only). Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) slashing damage. If the grimalkin moves at least 20 feet straight towards the target before the attack, the target makes a DC 12 Strength saving throw, falling prone on a failure.
+Bite. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4+3) piercing damage.
+Bonus Actions
+Opportune Bite (True Form Only). The grimalkin makes a bite attack against a prone creature.
+Shapeshift. The grimalkin changes its form to a Tiny cat or into its true form, which resembles a panther. While shapeshifted, its statistics are unchanged except for its size. It reverts to its true form if it dies."#,
+r#"Grimlock Technical
+Medium Humanoid
+AC 12 Initiative +2 (12)
+HP 13 (2d8 + 4)
+Speed 30 ft.
+STR 14 +2 +2  DEX 14 +2 +2  CON 14 +2 +2  INT 14 +2 +2  WIS 10 +0 +0  CHA 8 -1 -1
+Skills Athletics +4, Engineering +4, Perception +2, Stealth +4
+Immunities blinded
+Senses blindsight 30 ft., or 10 ft. while deafened (blind beyond this radius), passive Perception 14
+Languages Undercommon
+CR 1/2 (XP 100; PB +2)
+Traits
+Camouflage. The grimlock has advantage on Stealth checks made to hide in rocky terrain.
+Keen Hearing and Smell. The grimlock has advantage on Perception checks that rely on hearing or smell.
+Actions
+Lightning Stick. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 3 (1d6) lightning damage.
+Throttle. Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) bludgeoning damage, and the target is grappled (escape DC 12) and can't breathe. Until this grapple ends, the grimlock can't use any attack other than throttle and only against the grappled target, and it makes this attack with advantage.
+Sling. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage.
+Silenced Blunderbuss. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 11 (2d8 + 2) piercing damage. The blunderbuss fires with a cloud of smoke and a quiet pop that can be heard from 30 feet away. It requires an action to reload the blunderbuss.
+Smoke Bomb (3/Day). The grimlock throws a vial at a point up to 20 feet away. The area within 30 feet of that point is heavily obscured for 1 minute or until cleared by a strong wind."#,
+r#"Guard Squad
+Large Humanoid
+AC 15 Initiative +1 (11)
+HP 55 (10d8 + 10)
+Speed 30 ft.
+STR 10 +0 +0  DEX 12 +1 +1  CON 12 +1 +1  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Perception +2
+Senses passive Perception 12
+Languages any one
+CR 3 (XP 700; PB +2)
+Traits
+Area Vulnerability. The squad takes double damage from any effect that targets an area.
+Squad Dispersal. When the squad is reduced to 0 hit points, it turns into 2 (1d4) guards with 5 hit points each.
+Squad. The squad is composed of 5 or more guards. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The squad can move through any opening large enough for one Medium creature without squeezing.
+Actions
+Spears. Melee or Ranged Weapon Attack: +2 to hit, reach 5 ft. or range 20/60 feet, one target. Hit: 17 (5d6) piercing damage, or half damage if the squad is bloodied."#,
+]

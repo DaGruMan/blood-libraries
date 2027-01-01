@@ -1,0 +1,1106 @@
+/// Open Game Content under the Open Game License 1.0a: stat blocks, H to M. See [[LICENSE]].
+namespace ogl
+
+priv const CREATURES_H_M: Vec<str> = [
+r#"Half-Red Dragon Veteran
+Medium Humanoid
+AC 16 Initiative +1 (11)
+HP 58 (9d8 + 18)
+Speed 30 ft.
+STR 16 +3 +5  DEX 12 +1 +3  CON 14 +2 +4  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Athletics +5, Intimidation +2, Perception +2, Survival +2
+Resistances fire
+Senses blindsight 10 ft., darkvision 60 ft., passive Perception 12
+Languages Draconic plus any two
+CR 3 (XP 700; PB +2)
+Actions
+Multiattack. The veteran makes two melee attacks.
+Longsword. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage.
+Shortsword. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.
+Heavy Crossbow. Ranged Weapon Attack: +3 to hit, range 100/400 ft., one target. Hit: 6 (1d10 + 1) piercing damage.
+Fire Breath (Recharge 5-6). The veteran exhales a blast of fire that fills a 15-foot cone. Each creature in that area makes a DC 15 Dexterity saving throw, taking 24 (7d6) fire damage on a failed save or half damage on a success. A creature who fails the saving throw also suffers 5 (1d10) ongoing fire damage. At the end of each of its turns, it can repeat the saving throw, ending the ongoing damage on a success. This fire can also be put out in typical ways, such as immersion in water, and a creature who uses an action to drop prone can put out the fire with a DC 10 Dexterity saving throw.
+Bonus Actions
+Tactical Movement. Until the end of the veteran's turn, its Speed is halved and its movement doesn't provoke opportunity attacks.
+Reactions
+Off-Hand Counter. When the veteran is missed by a melee attack by an attacker it can see within 5 feet, the veteran makes a shortsword attack against the attacker."#,
+r#"Half-Shadow Dragon Assassin
+Medium Humanoid
+AC 16 Initiative +3 (13)
+HP 97 (15d8 + 30)
+Speed 35 ft.
+STR 10 +0 +0  DEX 16 +3 +6  CON 14 +2 +2  INT 12 +1 +4  WIS 12 +1 +4  CHA 12 +1 +1
+Skills Acrobatics +6, Deception +4, Perception +4, Stealth +6
+Resistances necrotic
+Senses blindsight 10 ft., darkvision 60 ft., passive Perception 14
+Languages Draconic plus any two
+CR 7 (XP 2,900; PB +3)
+Traits
+Assassinate. During the first turn of combat, the assassin has advantage on attack rolls against any creature that hasn't acted. On a successful hit, each creature of the assassin's choice that can see the assassin's attack is rattled until the end of the assassin's next turn.
+Dangerous Poison. As part of making an attack, the assassin can apply a dangerous poison to their weapon (included below). The assassin carries 3 doses of this poison. A single dose can coat one melee weapon or up to 5 pieces of ammunition.
+Evasion. When the assassin makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.
+Sneak Attack (1/Turn). The assassin deals an extra 21 (6d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the assassin's target is within 5 feet of an ally of the assassin while the assassin doesn't have disadvantage on the attack.
+Actions
+Shortsword. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 10 (3d6) poison damage.
+Hand Crossbow. Ranged Weapon Attack: +6 to hit, range 30/120 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 10 (3d6) poison damage.
+Anguished Breath (Recharge 5-6). The assassin exhales a shadowy maelstrom of anguish in a 15-foot cone. Each creature in that area makes a DC 12 Wisdom saving throw, taking 22 (4d8) necrotic damage on a failed save or half damage on a success.
+Bonus Actions
+Cunning Action. The assassin takes the Dash, Disengage, Hide, or Use an Object action.
+Rapid Attack. The assassin attacks with their shortsword."#,
+r#"High Elf Noble
+Medium Humanoid
+AC 15 Initiative +1 (11)
+HP 13 (3d8)
+Speed 30 ft.
+STR 10 +0 +0  DEX 12 +1 +1  CON 10 +0 +0  INT 10 +0 +0  WIS 12 +1 +1  CHA 14 +2 +2
+Skills Deception +4, History +2, Insight +3, Intimidation +4, Performance +4, Persuasion +4
+Senses passive Perception 11
+Languages any two
+CR 1/4 (XP 50; PB +2)
+Actions
+Rapier. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) piercing damage.
+Ray of Frost (Cantrip; V, S). Ranged Spell Attack: +4 to hit, range 60 ft., one creature. Hit: 4 (1d8) cold damage, and the target's Speed is reduced by 10 feet until the start of the noble's next turn.
+Reactions
+Parry. If the noble is wielding a melee weapon and can see their attacker, they add 2 to their AC against one melee attack that would hit them."#,
+r#"High Priest
+Medium Humanoid
+AC 18 Initiative +0 (10)
+HP 82 (11d8 + 33)
+Speed 30 ft.
+STR 14 +2 +2  DEX 10 +0 +0  CON 16 +3 +3  INT 12 +1 +4  WIS 18 +4 +7  CHA 16 +3 +6
+Skills Medicine +7, Insight +7, Persuasion +6, Religion +4
+Senses passive Perception 14
+Languages any three
+CR 6 (XP 2,300; PB +3)
+Actions
+Mace. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage. On a hit, the priest can expend a spell slot to deal 7 (2d6) radiant damage, plus an extra 3 (1d6) radiant damage for each level of the spell slot expended above 1st.
+Sacred Flame (Cantrip; V, S). One creature the priest can see within 60 feet makes a DC 15 Dexterity saving throw, taking 13 (3d8) radiant damage on a failure. This spell ignores cover.
+Hold Person (2nd-Level; V, S, M, Concentration). One humanoid the priest can see within 60 feet makes a DC 15 Wisdom saving throw. On a failure, the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on a success.
+Guardian of Faith (4th-Level; V). A Large, indistinct spectral guardian appears in an unoccupied space within 30 feet and remains for 8 hours. Creatures of the priest's choice that move to a space within 10 feet of the guardian for the first time on a turn make a DC 15 Dexterity saving throw, taking 20 radiant or necrotic damage (high priest's choice) on a failed save or half damage on a success. The spell ends when the guardian has dealt 60 total damage.
+Flame Strike (5th-Level; V, S, M). A column of divine flame fills a 10-foot-radius, 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 15 Dexterity saving throw, taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.
+Bonus Actions
+Healing Word (1st-Level; V). The priest or a living creature within 60 feet regains 6 (1d4 + 4) hit points. The priest can't cast this spell and a 1st-level or higher spell on the same turn."#,
+r#"Hill Dwarf Wrestler
+Medium Humanoid
+AC 14 Initiative +2 (12)
+HP 75 (10d8 + 30)
+Speed 40 ft.
+STR 16 +3 +5  DEX 14 +2 +4  CON 16 +3 +3  INT 10 +0 +0  WIS 14 +2 +2  CHA 10 +0 +0
+Skills Athletics +5, Intimidation +2
+Senses passive Perception 12
+Languages any one
+CR 4 (XP 1,100; PB +2)
+Traits
+Unarmored Defense. The pugilist's AC equals 10 + their Dexterity modifier + their Wisdom modifier.
+Actions
+Multiattack. The pugilist attacks three times with their fists.
+Fists. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.
+Grab. Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 13 (3d6 + 3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the pugilist can't grapple a different target.
+Pin. Melee Weapon Attack: +5 to hit, reach 5 ft., one grappled creature. Hit: 13 (3d6 + 3) bludgeoning damage, and the target is restrained until the grapple ends.
+Body Slam. Melee Weapon Attack: +5 to hit, reach 5 ft., one grappled creature. Hit: 20 (5d6 + 3) bludgeoning damage, and the grapple ends.
+Bonus Actions
+Haymaker (1/Day). The pugilist attacks with their fists. On a hit, the attack deals an extra 7 (2d6) damage.
+Head Shot (1/Day). The pugilist attacks with their fists. On a hit, the target makes a DC 13 Constitution saving throw. On a failure, it is stunned until the end of the pugilist's next turn.
+Reactions
+Opportune Jab. If a creature attempts to grapple the pugilist, the pugilist attacks that creature with their fists."#,
+r#"Hill Giant Chief
+Huge Giant
+AC 13 Initiative -1 (9)
+HP 126 (12d12 + 48)
+Speed 40 ft.
+STR 20 +5 +8  DEX 8 -1 -1  CON 18 +4 +7  INT 6 -2 -2  WIS 10 +0 +0  CHA 6 -2 -2
+Senses passive Perception 10
+Languages Giant
+CR 8 (XP 3,900; PB +3)
+Traits
+Gullible. The giant makes Insight checks with disadvantage.
+Actions
+Multiattack. The giant attacks twice with its greatclub.
+Greatclub. Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage. If the target is a Medium or smaller creature, it makes a DC 16 Strength saving throw, falling prone on a failure.
+Rock. Ranged Weapon Attack: +8 to hit, range 60/240 ft., one target. Hit: 26 (6d6 + 5) bludgeoning damage. If the target is a Medium or smaller creature, it makes a DC 16 Strength saving throw, falling prone on a failure. In lieu of a rock, the giant can throw a grappled Medium or smaller creature up to 30 feet. On a hit, the target and the thrown creature both take 15 (3d6 + 5) bludgeoning damage. On a miss, only the thrown creature takes the damage. The thrown creature falls prone in an unoccupied space 5 feet from the target.
+Greatclub Sweep (1/Day, While Bloodied). Each creature within 10 feet makes a DC 16 Dexterity saving throw. On a failure, a creature takes 18 (3d8 + 5) bludgeoning damage, is pushed 10 feet away from the giant, and falls prone.
+Bonus Actions
+Grab. One creature within 5 feet makes a DC 10 Dexterity saving throw. On a failure, it is grappled (escape DC 16). Until this grapple ends, the giant can't grab another target, and it makes greatclub attacks with advantage against the grappled target.
+Body Slam (1/Day). The giant jumps up to 15 feet horizontally without provoking opportunity attacks and falls prone in a space containing one or more creatures. Each creature in its space when it lands makes a DC 15 Dexterity saving throw, taking 19 (3d8 + 6) bludgeoning damage and falling prone on a failure. On a success, the creature takes half damage and is pushed 5 feet to an unoccupied space of its choice. If that space is occupied, the creature falls prone.
+Muddy Ground (1/Day). Areas of unworked earth within 60 feet magically become swampy mud for 1 minute or until the giant dies. These areas become difficult terrain. Prone creatures in the area when the mud appears or that fall prone in the area make a DC 15 Strength saving throw. On a failure, the creature's Speed drops to 0 as it becomes stuck in the mud. A creature can use its action to make a DC 15 Strength check, freeing itself on a success.
+Stomp (1/Day). The giant stamps its foot, causing the ground to tremble. Each creature within 60 feet makes a DC 15 Dexterity saving throw. On a failure, it falls prone."#,
+r#"Hobgoblin
+Medium Humanoid
+AC 16 Initiative +1 (11)
+HP 19 (3d8 + 6)
+Speed 30 ft.
+STR 13 +1 +1  DEX 12 +1 +1  CON 14 +2 +2  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Perception +2, Survival +2
+Senses darkvision 60 ft., passive Perception 12
+Languages Common, Goblin
+CR 1/2 (XP 100; PB +2)
+Traits
+Formation Movement. If the hobgoblin begins its turn within 5 feet of an ally that is not incapacitated, its movement doesn't provoke opportunity attacks.
+Actions
+Longsword. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) slashing damage, or 10 (2d8 + 1) slashing damage if within 5 feet of an ally that is not incapacitated.
+Longbow. Ranged Weapon Attack: +3 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage."#,
+r#"Hobgoblin Warlord
+Medium Humanoid
+AC 18 Initiative +2 (12)
+HP 104 (16d8 + 32)
+Speed 30 ft.
+STR 16 +3 +5  DEX 14 +2 +2  CON 14 +2 +2  INT 14 +2 +2  WIS 12 +1 +3  CHA 14 +2 +2
+Skills Athletics +5, Engineering +4, Intimidation +4, Perception +3
+Senses darkvision 60 ft., passive Perception 13
+Languages Common, Goblin
+CR 3 (XP 700; PB +2)
+Traits
+Formation Movement. If the hobgoblin begins its turn within 5 feet of an ally that is not incapacitated, its movement doesn't provoke opportunity attacks.
+Bloodied Rage. While bloodied, the warlord can attack four times with its greatsword or twice with its javelin when it uses Multiattack but no longer gains the benefit of its Military Training trait.
+Elite Recovery. At the end of each of its turns, while bloodied, the hobgoblin can end one condition or effect on itself. It can do this even when unconscious or incapacitated.
+Military Training. The hobgoblin has advantage on ability checks to make a tactical, strategic, or political decision.
+Actions
+Multiattack. The hobgoblin attacks twice with its greatsword.
+Greatsword. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.
+Javelin. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 6 (1d6 + 3) piercing damage.
+Officer's Command (1/Day). The hobgoblin inspires creatures of its choice within 30 feet that can hear and understand it and that have a Challenge Rating of 2 or lower. For the next minute, inspired creatures gain an expertise die on attack rolls and saving throws. A creature can benefit from only one Officer's Command at a time."#,
+r#"Holy Knight
+Medium Humanoid
+AC 18 Initiative +1 (11)
+HP 93 (11d8 + 44)
+Speed 30 ft.
+STR 18 +4 +7  DEX 12 +1 +1  CON 18 +4 +7  INT 12 +1 +1  WIS 14 +2 +5  CHA 14 +2 +5
+Skills Athletics +7, Insight +5, Perception +5, Religion +4
+Immunities frightened
+Senses passive Perception 15
+Languages any two
+CR 6 (XP 2,300; PB +3)
+Traits
+Aura of Courage. While the knight is conscious, allies within 10 feet are immune to being frightened.
+Actions
+Multiattack. The knight attacks twice with their greatsword.
+Greatsword. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 5 (2d8) radiant damage.
+Lance (Mounted Only). Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage. If the knight moves at least 20 feet straight towards the target before the attack, they deal an extra 13 (2d12) piercing damage, and the target makes a DC 14 Strength saving throw, falling prone on a failure. This attack is made at disadvantage against targets within 5 feet.
+Lay On Hands (1/Day). The knight touches a willing creature or themself and restores 30 hit points.
+Knightly Inspiration (1/Day). The knight inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute, inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time, and the knight cannot target themselves."#,
+r#"Horde Demon
+Medium Fiend
+AC 13 Initiative +1 (11)
+HP 52 (8d8 + 16)
+Speed 40 ft.
+STR 16 +3 +3  DEX 12 +1 +1  CON 14 +2 +2  INT 8 -1 -1  WIS 8 -1 -1  CHA 8 -1 -1
+Resistances cold, fire, lightning; damage from nonmagical weapons
+Immunities poison; poisoned
+Senses darkvision 120 ft., passive Perception 11
+Languages Abyssal
+CR 3 (XP 700; PB +2)
+Traits
+Chaotic Evil. The demon radiates a Chaotic and Evil aura.
+Radiant Weakness. If the demon takes radiant damage while it is bloodied, it is frightened for 1 minute.
+Varied Shapes. Each horde demon has a unique combination of attacks and powers. Roll 1d10 once or twice, rerolling duplicates, or choose one or two features from the following table. A horde demon's features determine the attacks it can make.
+  1 Bat Head. The demon emits a 15-foot cone of cacophonous sound. Each creature in the area makes a DC 12 Constitution saving throw, taking 7 (2d6) thunder damage on a failed save or half damage on a success.
+  2 Bulging Eyes (Gaze). A creature within 60 feet makes a DC 12 Wisdom saving throw. On a failure, it takes 7 (2d6) psychic damage and is frightened until the end of its next turn.
+  3 Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.
+  4 Fangs. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage.
+  5 Goat Horns. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage and the target makes a DC 13 Strength saving throw, falling prone on a failure.
+  6 Lamprey Mouth. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage, and the target is grappled (escape DC 13). Until this grapple ends, the lamprey mouth attack can be used only on this target and automatically hits.
+  7 Porcupine Quills. Ranged Weapon Attack: +5 to hit, range 30/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage.
+  8 Scorpion Tail. Melee Weapon Attack: +5 to hit, reach 5 ft, one target. Hit: 7 (1d8 + 3) piercing damage plus 7 (2d6) poison damage.
+  9 Tentacle Arms. Melee Weapon Attack: +5 to hit, reach 15 ft, one target. Hit: 8 (2d4 + 3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the tentacle arms attack can only be used on this target.
+  10 Whispering Mouth. The demon targets a creature within 30 feet that can hear it. The target makes a DC 12 Wisdom saving throw. On a failure, it takes 7 (1d8 + 3) psychic damage and is magically cursed until the start of the demon's next turn. While cursed, the demon's attacks against the target are made with advantage, and the target has disadvantage on saving throws against the demon's Whispering Mouth.
+Actions
+Multiattack. The demon makes two attacks, using any attack granted by its Varied Shapes trait."#,
+r#"Horde Demon Band
+Large Fiend
+AC 13 Initiative +1 (11)
+HP 260 (40d8 + 80)
+Speed 30 ft.
+STR 16 +3 +3  DEX 12 +1 +1  CON 14 +2 +2  INT 8 -1 -1  WIS 8 -1 -1  CHA 8 -1 -1
+Resistances cold, fire, lightning; damage from nonmagical weapons
+Immunities poison; poisoned
+Senses darkvision 120 ft., passive Perception 11
+Languages Abyssal
+CR 13 (XP 10,000; PB +5)
+Traits
+Area Vulnerability. The band takes double damage from any effect that targets an area.
+Chaotic Evil. The band radiates a Chaotic and Evil aura.
+Band. The band is composed of 5 or more horde demons. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The band can move through any opening large enough for one Medium creature without squeezing.
+Band Dispersal. When the band is reduced to 0 hit points, it turns into 2 (1d4) horde demons with 26 hit points each.
+Actions
+Multiattack. The band attacks twice.
+Mob Attack. Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 50 (10d6 + 15) slashing damage, or half damage if the band is bloodied."#,
+r#"Horde of Shadows
+Large Undead
+AC 12 Initiative +2 (12)
+HP 90 (20d8)
+Speed 40 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 10 +0 +0  INT 8 -1 -1  WIS 10 +0 +0  CHA 14 +2 +2
+Skills Stealth +4
+Vulnerabilities radiant
+Resistances acid, cold, fire, lightning, thunder; damage from nonmagical weapons
+Immunities necrotic, poison; charmed, fatigue, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained
+Senses darkvision 120 ft., passive Perception 10
+CR 4 (XP 1,100; PB +2)
+Traits
+Amorphous. The horde can pass through an opening as narrow as 1 inch wide without squeezing.
+Area Vulnerability. The horde takes double damage from any effect that targets an area.
+Horde Dispersal. When the horde is reduced to 0 hit points, it turns into 2 (1d4) shadows, each of which are bloodied.
+Horde. The horde is composed of 5 or more shadows. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects.
+Sunlight Weakness. While in sunlight, the horde has disadvantage on attack rolls, ability checks, and saving throws.
+Undead Nature. The horde doesn't require air, sustenance, or sleep.
+Actions
+Multiattack. The horde makes up to three claw attacks, but no more than one against each target.
+Claw. Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 16 (4d6 + 2) necrotic damage, and the target makes a DC 12 Constitution saving throw. On a failure, the target is cursed until it finishes a short or long rest or is the subject of remove curse or a similar spell. While cursed, the target makes attack rolls, Strength checks, and Strength saving throws with disadvantage. If the target dies while cursed, a new undead shadow rises from the corpse in 1d4 hours, the corpse no longer casts a natural shadow, and the target can't be raised from the dead until the new shadow is destroyed.
+Bonus Actions
+Shadow Sneak. The horde takes the Hide action even if obscured only by dim light or darkness."#,
+r#"Horned Tauric
+Large Fey
+AC 13 Initiative +3 (13)
+HP 45 (6d10 + 12)
+Speed 50 ft.
+STR 16 +3 +3  DEX 16 +3 +3  CON 14 +2 +2  INT 10 +0 +0  WIS 16 +3 +3  CHA 10 +0 +0
+Skills Nature +5, Perception +5, Survival +5
+Senses passive Perception 17
+Languages Common, Elvish, Sylvan
+CR 2 (XP 450; PB +2)
+Actions
+Multiattack. The centaur attacks with its pike and its hooves.
+Gore. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage, or 10 (2d6 + 3) damage if the centaur moved at least 30 feet towards the target before the attack.
+Hooves. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage. If this attack deals damage, the centaur's movement doesn't provoke opportunity attacks from the target for the rest of the centaur's turn.
+Shortbow. Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 10 (2d6 + 3) piercing damage.
+Deadeye Shot (1/Day). The centaur makes a shortbow attack with advantage."#,
+r#"Hound Guardian
+Medium Construct
+AC 15 Initiative +0 (10)
+HP 32 (5d8 + 10)
+Speed 50 ft.
+STR 16 +3 +3  DEX 10 +0 +0  CON 14 +2 +2  INT 2 -4 -4  WIS 12 +1 +1  CHA 6 -2 -2
+Skills Perception +3
+Immunities poison; damage from nonmagical, non-adamantine weapons; charmed, fatigue, frightened, paralyzed, petrified, poisoned
+Senses darkvision 60 ft., passive Perception 13
+Languages understands the languages of its creator but can't speak
+CR 1 (XP 200; PB +2)
+Traits
+Immutable Form. The guardian is immune to any effect that would alter its form.
+Keen Hearing and Smell. The guardian has advantage on Perception checks that rely on hearing or smell.
+Magic Resistance. The guardian has advantage on saving throws against spells and magical effects.
+Constructed Nature. Guardians don't require air, sustenance, or sleep.
+Actions
+Bite. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage. If the target is a creature, it makes a DC 13 Strength saving throw, falling prone on a failure.
+Reactions
+Protective Bite. When a creature within 5 feet hits the guardian's owner with a melee attack, the guardian bites the attacker."#,
+r#"Ice Worm
+Gargantuan Monstrosity
+AC 18 Initiative -1 (9)
+HP 247 (15d20 + 90)
+Speed 50 ft., burrow 20 ft.
+STR 28 +9 +14  DEX 8 -1 -1  CON 22 +6 +11  INT 2 -4 +1  WIS 10 +0 +5  CHA 4 -3 +2
+Senses blindsight 30 ft., tremorsense 60 ft., passive Perception 15
+CR 15 (XP 13,000; PB +5)
+Traits
+Tunneler. The worm can tunnel through earth and solid rock, leaving behind a 10-foot-diameter tunnel.
+Sense Heat. The worm senses warm-blooded creatures and warm objects within 60 feet.
+Actions
+Multiattack. The worm attacks two different targets with its bite and its tail stinger.
+Bite. Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature, it makes a DC 19 Dexterity saving throw. On a failure, the target is swallowed. A swallowed creature is blinded and restrained, it has total cover from attacks from outside the worm, and it takes 24 (7d6) acid damage at the start of each of the worm's turns.
+  If a swallowed creature deals 35 or more damage to the worm in a single turn, or if the worm dies, the worm vomits up all swallowed creatures.
+Tail Stinger. Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage, and the target makes a DC 19 Constitution saving throw, taking 42 (12d6) poison damage on a failed save or half damage on a success.
+Reactions
+Fighting Retreat. When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger."#,
+r#"Imp Familiar
+Tiny Fiend
+AC 13 Initiative +3 (13)
+HP 14 (4d4 + 4)
+Speed 20 ft., fly 40 ft.
+STR 6 -2 -2  DEX 16 +3 +3  CON 12 +1 +1  INT 10 +0 +0  WIS 12 +1 +1  CHA 14 +2 +2
+Skills Deception +4, Insight +3, Perception +3, Persuasion +4, Stealth +5
+Resistances cold; damage from nonmagical, non-silvered weapons
+Immunities fire, poison; poisoned
+Senses darkvision 120 ft., passive Perception 13
+Languages Infernal, telepathy 120 ft.
+CR 1/2 (XP 100; PB +2)
+Traits
+Devil's Sight. The imp's darkvision penetrates magical darkness.
+Ventriloquism. The imp can perfectly imitate any voice it has heard. It can make its voice appear to originate from any point within 30 feet.
+Lawful Evil. The imp radiates a Lawful and Evil aura.
+Magic Resistance. The imp has advantage on saving throws against spells and magical effects.
+Familiar. The imp can communicate telepathically with its master while they are within 1 mile of each other. When the imp is within 10 feet of its master, its master shares its Magic Resistance trait.
+Actions
+Sting (Bite While Shapeshifted). Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 3 (1d6) poison damage.
+Shapeshift. The imp magically changes its form into a rat (speed 20 ft.), raven (20 ft., fly 60 ft.), or spider (20 ft., climb 20 ft.) or back into its true form. Its statistics are the same in each form except for its movement speeds. Equipment it carries is not transformed. It reverts to its true form if it dies.
+Bonus Actions
+Invisibility. The imp magically turns invisible, along with any equipment carried. This invisibility ends if the imp makes an attack, falls unconscious, or dismisses the effect."#,
+r#"Intellect Devourer
+Tiny Aberration
+AC 14 Initiative +3 (13)
+HP 36 (8d4 + 16)
+Speed 40 ft.
+STR 6 -2 -2  DEX 16 +3 +3  CON 14 +2 +2  INT 16 +3 +5  WIS 14 +2 +4  CHA 14 +2 +4
+Skills Deception +4, Insight +4, Stealth +5
+Senses blindsight 60 ft. (blind beyond this radius), passive Perception 12
+Languages understands Deep Speech but can't speak, telepathy 120 ft.
+CR 3 (XP 700; PB +2)
+Actions
+Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.
+Ego Whip. The intellect devourer targets a creature with a brain within 60 feet. The target makes a DC 13 Intelligence saving throw. On a failure, it takes 14 (4d6) psychic damage and is rattled for 1 minute. If it is already rattled by Ego Whip, it is also stunned. The target repeats the saving throw at the end of each of its turns, ending both effects on a success.
+Body Thief. The intellect devourer enters the nose and mouth of an incapacitated humanoid within 5 feet. The target must be Small or larger, have a brain, and have an Intelligence of 4 or higher. The intellect devourer eats the target's brain and takes control of the target. The intellect devourer leaves the body if the target is reduced to 0 hit points, if the target is affected by dispel evil and good or another effect that ends possession, or voluntarily as a bonus action. A creature killed by the intellect devourer can be restored to life by resurrection or similar magic.
+  While the intellect devourer is in control of the target, the intellect devourer retains its own Intelligence, Wisdom, and Charisma, its telepathy, and its knowledge of Deep Speech. It otherwise uses the target's statistics, including proficiencies, languages, class features, and spells. It has vague knowledge about the target's life but must make a DC 15 Intelligence check to recall specific facts."#,
+r#"Iron Guardian
+Large Construct
+AC 20 Initiative +1 (11)
+HP 210 (20d10 + 100)
+Speed 30 ft.
+STR 24 +7 +7  DEX 12 +1 +1  CON 20 +5 +5  INT 3 -4 -4  WIS 12 +1 +1  CHA 1 -5 -5
+Immunities fire, poison, psychic; damage from nonmagical, non-adamantine weapons; charmed, fatigue, frightened, paralyzed, petrified, poisoned
+Senses darkvision 120 ft., passive Perception 11
+Languages understands the languages of its creator but can't speak
+CR 14 (XP 11,500; PB +5)
+Traits
+Fire Absorption. When the guardian is subjected to fire damage, it instead regains hit points equal to the fire damage dealt.
+Immutable Form. The guardian is immune to any effect that would alter its form.
+Magic Resistance. The guardian has advantage on saving throws against spells and magical effects.
+Constructed Nature. Guardians don't require air, sustenance, or sleep.
+Actions
+Multiattack. The guardian makes two sword attacks.
+Sword. Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 29 (4d10 + 7) slashing damage.
+Poison Breath (Recharge 5-6). The guardian exhales poisonous gas in a 15-foot cone. Each creature in the area makes a DC 18 Constitution saving throw, taking 45 (10d8) poison damage on a failure or half damage on a success.
+Reactions
+Deflection. When missed by a ranged attack by a creature the guardian can see, the guardian redirects the attack against a creature within 60 feet that it can see. The original attacker must reroll the attack against the new target."#,
+r#"Jackalope
+Tiny Beast
+AC 14 Initiative +4 (14)
+HP 55 (10d4 + 30)
+Speed 50 ft.
+STR 11 +0 +2  DEX 19 +4 +6  CON 16 +3 +5  INT 6 -2 -2  WIS 17 +3 +3  CHA 14 +2 +2
+Skills Athletics +2, Deception +4, Perception +5, Stealth +6, Survival +5
+Resistances lightning
+Immunities stunned
+Senses passive Perception 17
+Languages understands Common but cannot speak
+CR 3 (XP 700; PB +2)
+Traits
+Evasion. If the jackalope is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, the jackalope instead takes no damage if it succeeds on the saving throw, and only half damage if it fails.
+Keen Hearing. The jackalope has advantage on Perception checks that rely on hearing.
+Mimicry. The jackalope can imitate sounds it hears frequently, such as a simple phrase or an animal noise. Recognizing the sounds as imitation requires a DC 14 Insight check.
+Actions
+Gore. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8+4) piercing damage. If the jackalope moves at least 20 feet straight towards the target before the attack, the attack deals an extra 7 (2d6) piercing damage.
+Bonus Actions
+Nimble Escape. The jackalope takes the Disengage or Hide action.
+Reactions
+Uncanny Dodge. When an attacker the jackalope can see hits it with an attack, the jackalope halves the attack's damage against it."#,
+r#"Jackalwere
+Medium Fiend
+AC 12 Initiative +2 (12)
+HP 18 (4d8)
+Speed 40 ft.
+STR 10 +0 +0  DEX 14 +2 +2  CON 10 +0 +0  INT 12 +1 +1  WIS 10 +0 +0  CHA 14 +2 +2
+Skills Deception +4, Perception +2, Stealth +4
+Resistances damage from nonmagical, non-silvered weapons
+Senses darkvision 60 ft., passive Perception 12
+Languages Common (can't speak in jackal form)
+CR 1/2 (XP 100; PB +2)
+Traits
+Chaotic Evil. The jackalwere radiates a Chaotic and Evil aura.
+Keen Hearing and Smell. The jackalwere has advantage on Perception checks that rely on hearing and smell.
+Pack Tactics. The jackalwere has advantage on attack rolls against a creature if at least one of the jackalwere's allies is within 5 feet of the creature and not incapacitated.
+Truth Aversion. The jackalwere must succeed on a DC 14 Wisdom saving throw to make a true statement. On a failure, it tells an unpremeditated lie.
+Actions
+Bite (Jackal or Hybrid Form Only). Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Scimitar (Human or Hybrid Form Only). Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.
+Sleep Gaze (Gaze, Hybrid Form Only). One creature within 30 feet of the jackalwere makes a DC 10 Wisdom saving throw. On a failed save, the target is magically charmed. At the beginning of the jackalwere's next turn, the target repeats the saving throw. On a success, the effect ends. On a failure, the creature falls unconscious for 10 minutes. Both the charmed and unconscious conditions end if the target takes damage or a creature within reach of the target uses an action to shake the target back to its senses. If the target successfully saves against Sleep Gaze, it is immune to Sleep Gaze for 24 hours. Undead and creatures immune to charm aren't affected by it.
+Bonus Actions
+Shapeshift. The jackalwere magically changes its form, along with its equipment, to that of a specific Medium humanoid or a jackal-human hybrid or its true form, which is a Small jackal. While shapeshifted, its statistics are otherwise unchanged. It reverts to its true form if it dies."#,
+r#"Jackalwere Pack Leader
+Medium Fiend
+AC 12 Initiative +2 (12)
+HP 36 (8d8)
+Speed 40 ft.
+STR 10 +0 +0  DEX 14 +2 +2  CON 10 +0 +0  INT 12 +1 +1  WIS 10 +0 +0  CHA 14 +2 +2
+Skills Deception +4, Perception +2, Stealth +4
+Resistances damage from nonmagical, non-silvered weapons
+Senses darkvision 60 ft., passive Perception 12
+Languages Common (can't speak in jackal form)
+CR 2 (XP 450; PB +2)
+Traits
+Chaotic Evil. The jackalwere radiates a Chaotic and Evil aura.
+Keen Hearing and Smell. The jackalwere has advantage on Perception checks that rely on hearing and smell.
+Pack Tactics. The jackalwere has advantage on attack rolls against a creature if at least one of the jackalwere's allies is within 5 feet of the creature and not incapacitated.
+Truth Aversion. The jackalwere must succeed on a DC 14 Wisdom saving throw to make a true statement. On a failure, it tells an unpremeditated lie.
+Actions
+Bite (Jackal or Hybrid Form Only). Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Scimitar (Human or Hybrid Form Only). Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.
+Sleep Gaze (Gaze, Hybrid Form Only). One creature within 30 feet of the jackalwere makes a DC 10 Wisdom saving throw. On a failed save, the target is magically charmed. At the beginning of the jackalwere's next turn, the target repeats the saving throw. On a success, the effect ends. On a failure, the creature falls unconscious for 10 minutes. Both the charmed and unconscious conditions end if the target takes damage or a creature within reach of the target uses an action to shake the target back to its senses. If the target successfully saves against Sleep Gaze, it is immune to Sleep Gaze for 24 hours. Undead and creatures immune to charm aren't affected by it.
+Multiattack. The jackalwere makes two scimitar attacks or makes one scimitar attack and uses Sleep Gaze.
+Bonus Actions
+Shapeshift. The jackalwere magically changes its form, along with its equipment, to that of a specific Medium humanoid or a jackal-human hybrid or its true form, which is a Small jackal. While shapeshifted, its statistics are otherwise unchanged. It reverts to its true form if it dies."#,
+r#"Kech
+Medium Humanoid
+AC 12 Initiative +2 (12)
+HP 30 (5d8 + 8)
+Speed 30 ft.; climb 40 ft
+STR 14 +2 +2  DEX 14 +2 +2  CON 14 +2 +2  INT 10 +0 +0  WIS 12 +1 +1  CHA 10 +0 +0
+Skills Athletics +4, Stealth +4, Perception +3, Survival +3
+Senses darkvision 60 ft., passive Perception 15
+Languages Common, Goblin
+CR 1 (XP 200; PB +2)
+Actions
+Strangle. Melee Weapon Attack: +4 to hit, reach 10 ft., one Medium or smaller creature that is surprised, grappled by the kech, or that can't see the kech. Hit: 9 (2d6 + 2) bludgeoning damage, and the target is pulled 5 feet towards the kech and grappled (escape DC 12). Until this grapple ends, the kech automatically hits with the Strangle attack and the target can't breathe.
+Claw. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage.
+Stealthy Sneak. The kech moves up to half its Speed without provoking opportunity attacks. It can then attempt to hide."#,
+r#"Khalkos
+Medium Aberration
+AC 16 Initiative +3 (13)
+HP 130 (20d8 + 40)
+Speed 30 ft., fly 30 ft.
+STR 12 +1 +1  DEX 16 +3 +3  CON 14 +2 +2  INT 18 +4 +8  WIS 16 +3 +7  CHA 16 +3 +7
+Skills Deception +7, Insight +7, Perception +7, Persuasion +7, Religion +8
+Resistances fire, psychic, radiant
+Immunities charmed
+Senses darkvision 60 ft., passive Perception 17
+Languages Abyssal, Celestial, Infernal, telepathy 120 ft.
+CR 9 (XP 5,000; PB +4)
+Traits
+Detect Alignment. The khalkos can detect the presence of creatures within 30 feet that have an alignment trait, and knows the alignment of such creatures.
+Magic Resistance. The khalkos has advantage on saving throws against spells and magical effects.
+Psionic Spellcasting. The khalkos's spellcasting ability is Intelligence (spell save DC 16). It can innately cast the following spells, requiring no components:
+  1/day each: alter self, plane shift (self only), telekinesis, teleportation circle
+Actions
+Claw. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) slashing damage plus 10 (3d6) poison damage.
+Chaos Pheromones. The khalkos emits a cloud of pheromones in a 20-foot radius. The cloud spreads around corners. Each non-khalkos creature in the area makes a DC 14 Intelligence saving throw. Creatures with an alignment trait make this save with disadvantage. On a failure, the creature is confused for 1 minute. It repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If the creature makes its saving throw or the condition ends for it, it is immune to Chaos Pheromones for the next 24 hours.
+Psionic Sting. The khalkos targets a creature within 30 feet, forcing it to make a DC 16 Intelligence saving throw. On a failure, the target takes 28 (8d6) psychic damage and is stunned until the end of its next turn.
+Bonus Actions
+Brain Jab. Melee Weapon Attack: +7 to hit, reach 5 ft., one incapacitated creature with a brain and an Intelligence of 6 or higher. Hit: 5 (1d4 + 3) piercing damage, and the target becomes diseased with brain larvae. Once the khalkos has used this attack successfully, it can't use it again for 24 hours.
+Reactions
+Telekinetic Shield. When the khalkos is hit by an attack made by a creature that it can see or sense with its Detect Alignment trait, it gains a +4 bonus to AC against the triggering attack."#,
+r#"Khalkos Spawn
+Tiny Aberration
+AC 16 Initiative +3 (13)
+HP 27 (6d4 + 12)
+Speed 30 ft., fly 30 ft.
+STR 6 -2 -2  DEX 16 +3 +3  CON 14 +2 +2  INT 18 +4 +5  WIS 14 +2 +4  CHA 12 +1 +3
+Resistances fire, psychic, radiant
+Immunities charmed
+Senses darkvision 60 ft., passive Perception 12
+Languages telepathy 120 ft.
+CR 2 (XP 450; PB +2)
+Traits
+Detect Alignment. The khalkos can detect the presence of creatures within 30 feet that have an alignment trait, and knows the alignment of such creatures.
+Actions
+Chaos Pheromones. The khalkos emits a cloud of pheromones into the air in a 10-foot radius. The cloud spreads around corners. Each non-khalkos creature in the area makes a DC 12 Intelligence saving throw. On a failure, the creature is confused for 1 minute. It repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If the creature makes its saving throw or the condition ends for it, it is immune to the chaos pheromones of khalkos spawn for the next 24 hours.
+Sting. Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 5 (1d4 + 3) piercing damage plus 3 (1d6) poison damage."#,
+r#"Knight Captain
+Medium Humanoid
+AC 20 Initiative +1 (11)
+HP 171 (18d8 + 90)
+Speed 30 ft.
+STR 20 +5 +5  DEX 12 +1 +1  CON 20 +5 +10  INT 12 +1 +1  WIS 12 +1 +6  CHA 16 +3 +3
+Skills Athletics +10, History +6, Perception +6
+Immunities frightened
+Senses passive Perception 18
+Languages any two
+CR 14 (XP 11,500; PB +5)
+Traits
+Magic Resistance. The knight captain has advantage on saving throws against spells and magical effects.
+Superior Heavy Armor Master. While wearing heavy armor, the knight captain reduces bludgeoning, piercing, or slashing damage they take from nonmagical weapons by 5.
+Actions
+Multiattack. The knight captain attacks four times.
+Longsword. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 11 (1d8 + 7) slashing damage.
+Composite Longbow. Ranged Weapon Attack: +10 to hit, range 150/600 ft., one target. Hit: 9 (1d8 + 5) piercing damage.
+Command the Attack (1/Day). The knight captain issues a command to all nonhostile creatures within 30 feet. Creatures who can see or hear the knight captain can use their reaction to make a single weapon attack with advantage.
+Knightly Inspiration (1/Day). The knight captain inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute, inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time, and the knight captain cannot target themselves."#,
+r#"Kobold
+Small Humanoid
+AC 12 Initiative +2 (12)
+HP 7 (3d6 - 3)
+Speed 30 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 8 -1 -1  INT 10 +0 +0  WIS 8 -1 -1  CHA 10 +0 +0
+Senses darkvision 60 ft., passive Perception 9
+Languages Common, Draconic
+CR 1/8 (XP 25; PB +2)
+Traits
+Pack Tactics. The kobold has advantage on attack rolls against a creature if at least one of the kobold's allies is within 5 feet of the creature and not incapacitated.
+Sunlight Sensitivity. While in sunlight, the kobold has disadvantage on attack rolls, as well as on Perception checks that rely on sight.
+Actions
+Shiv. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 3 (1d3 + 2) piercing damage.
+Sling. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage."#,
+r#"Kobold Broodguard
+Small Humanoid
+AC 16 Initiative +2 (12)
+HP 44 (8d6 + 16)
+Speed 25 ft.
+STR 14 +2 +2  DEX 14 +2 +2  CON 14 +2 +2  INT 10 +0 +0  WIS 10 +0 +0  CHA 12 +1 +1
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Draconic
+CR 2 (XP 450; PB +2)
+Traits
+Pack Tactics. The kobold has advantage on attack rolls against a creature if at least one of the kobold's allies is within 5 feet of the creature and not incapacitated.
+Sunlight Sensitivity. While in sunlight, the kobold has disadvantage on attack rolls, as well as on Perception checks that rely on sight.
+Actions
+Multiattack. The kobold makes a bill hook attack and a spiked shield attack.
+Bill Hook. Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 5 (1d6 + 2) slashing damage, and if the target is a Medium or smaller creature, it makes a DC 12 Strength saving throw, falling prone on a failure.
+Spiked Shield. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.
+Sling. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage.
+Reactions
+Rally! (1/Day, While Bloodied). When the kobold takes damage, it shouts a rallying cry. All kobolds within 30 feet that can hear it gain immunity to the frightened condition for 1 minute, and their next attack roll made before this effect ends deals an extra 1d4 damage."#,
+r#"Kobold Broodguard Dragon Servitor
+Small Humanoid
+AC 16 Initiative +2 (12)
+HP 44 (8d6 + 16)
+Speed 25 ft.
+STR 14 +2 +2  DEX 14 +2 +2  CON 14 +2 +2  INT 10 +0 +0  WIS 10 +0 +0  CHA 12 +1 +1
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Draconic
+CR 2 (XP 450; PB +2)
+Traits
+Pack Tactics. The kobold has advantage on attack rolls against a creature if at least one of the kobold's allies is within 5 feet of the creature and not incapacitated.
+Sunlight Sensitivity. While in sunlight, the kobold has disadvantage on attack rolls, as well as on Perception checks that rely on sight.
+Dragon's Blood. The kobold gains resistance to the damage type of its master's breath weapon.
+Ominous Shadow. The kobold loses its Sunlight Sensitivity trait while within 60 feet of its master.
+Draconic Smite. If the broodguard has advantage on a melee weapon attack, the attack deals an extra 1d4 damage. This bonus damage is the same type as its master's breath weapon.
+Actions
+Multiattack. The kobold makes a bill hook attack and a spiked shield attack.
+Bill Hook. Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 5 (1d6 + 2) slashing damage, and if the target is a Medium or smaller creature, it makes a DC 12 Strength saving throw, falling prone on a failure.
+Spiked Shield. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.
+Sling. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage.
+Reactions
+Rally! (1/Day, While Bloodied). When the kobold takes damage, it shouts a rallying cry. All kobolds within 30 feet that can hear it gain immunity to the frightened condition for 1 minute, and their next attack roll made before this effect ends deals an extra 1d4 damage."#,
+r#"Kobold Dragon Servitor
+Small Humanoid
+AC 12 Initiative +2 (12)
+HP 7 (3d6 - 3)
+Speed 30 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 8 -1 -1  INT 10 +0 +0  WIS 8 -1 -1  CHA 10 +0 +0
+Senses darkvision 60 ft., passive Perception 9
+Languages Common, Draconic
+CR 1 (XP 200; PB +2)
+Traits
+Pack Tactics. The kobold has advantage on attack rolls against a creature if at least one of the kobold's allies is within 5 feet of the creature and not incapacitated.
+Sunlight Sensitivity. While in sunlight, the kobold has disadvantage on attack rolls, as well as on Perception checks that rely on sight.
+Dragon's Blood. The kobold gains resistance to the damage type of its master's breath weapon.
+Ominous Shadow. The kobold loses its Sunlight Sensitivity trait while within 60 feet of its master.
+Actions
+Shiv. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 3 (1d3 + 2) piercing damage.
+Sling. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage."#,
+r#"Kobold Sorcerer
+Small Humanoid
+AC 12 Initiative +2 (12)
+HP 27 (5d6 + 10)
+Speed 30 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 14 +2 +2  INT 10 +0 +0  WIS 10 +0 +0  CHA 14 +2 +2
+Skills Arcana +2, Intimidation +4
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Draconic
+CR 1 (XP 200; PB +2)
+Traits
+Innate Spellcasting. The kobold's innate spellcasting ability is Charisma (save DC 12). It can innately cast the following spells, requiring no material components:
+  At will: mage hand, mending
+  1/day each: charm person, expeditious retreat, mage armor
+Pack Tactics. The kobold has advantage on attack rolls against a creature if at least one of the kobold's allies is within 5 feet of the creature and not incapacitated.
+Sunlight Sensitivity. While in sunlight, the kobold has disadvantage on attack rolls, as well as on Perception checks that rely on sight.
+Actions
+Multiattack (2/day). The kobold sorcerer makes three flame bolt attacks.
+Flame Bolt. Ranged Spell Attack: +4 to hit, range 120 ft., one target. Hit: 5 (1d10) fire damage.
+Shiv. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Bonus Actions
+Expeditious Retreat (1st-Level; V, S, Concentration). When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action."#,
+r#"Kobold Sorcerer Dragon Servitor
+Small Humanoid
+AC 12 Initiative +2 (12)
+HP 27 (5d6 + 10)
+Speed 30 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 14 +2 +2  INT 10 +0 +0  WIS 10 +0 +0  CHA 14 +2 +2
+Skills Arcana +2, Intimidation +4
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Draconic
+CR 2 (XP 450; PB +2)
+Traits
+Innate Spellcasting. The kobold's innate spellcasting ability is Charisma (save DC 12). It can innately cast the following spells, requiring no material components:
+  At will: mage hand, mending
+  1/day each: charm person, expeditious retreat, mage armor
+Pack Tactics. The kobold has advantage on attack rolls against a creature if at least one of the kobold's allies is within 5 feet of the creature and not incapacitated.
+Sunlight Sensitivity. While in sunlight, the kobold has disadvantage on attack rolls, as well as on Perception checks that rely on sight.
+Dragon's Blood. The kobold gains resistance to the damage type of its master's breath weapon.
+Ominous Shadow. The kobold loses its Sunlight Sensitivity trait while within 60 feet of its master.
+Actions
+Multiattack (2/day). The kobold sorcerer makes three flame bolt attacks.
+Flame Bolt. Ranged Spell Attack: +4 to hit, range 120 ft., one target. Hit: 7 (1d10+2) fire damage. The damage type of the sorcerer's flame bolt attack changes to match the damage type of its master's breath weapon.
+Shiv. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Bonus Actions
+Expeditious Retreat (1st-Level; V, S, Concentration). When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action."#,
+r#"Lacedon
+Medium Undead
+AC 12 Initiative +2 (12)
+HP 22 (5d8)
+Speed 30 ft., swim 30 ft.
+STR 12 +1 +1  DEX 14 +2 +2  CON 10 +0 +0  INT 6 -2 -2  WIS 10 +0 +0  CHA 6 -2 -2
+Resistances necrotic
+Immunities poison; charmed, fatigue, paralyzed, poisoned
+Senses darkvision 60 ft., passive Perception 10
+Languages Common
+CR 1 (XP 200; PB +2)
+Traits
+Radiant Sensitivity. When the ghoul takes radiant damage, it has disadvantage on attack rolls and on Perception checks that rely on sight until the end of its next turn.
+Undead Nature. Ghouls and ghasts don't require air, sustenance, or sleep.
+Actions
+Paralyzing Claw. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage. If the target is a living creature other than an elf, it makes a DC 10 Constitution saving throw. On a failure, the target is paralyzed for 1 minute. The target repeats the saving throw at the end of its turns, ending the effect on itself on a success. If the target's saving throw is successful or the effect ends for it, it is immune to any Paralyzing Claw for 24 hours.
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one incapacitated creature. Hit: 6 (1d8 + 2) piercing damage."#,
+r#"Lemure Band
+Large Fiend
+AC 7 Initiative -3 (7)
+HP 67 (15d8)
+Speed 15 ft.
+STR 10 +0 +0  DEX 4 -3 -3  CON 10 +0 +0  INT 1 -5 -5  WIS 10 +0 +0  CHA 2 -4 -4
+Resistances cold
+Immunities fire, poison; poisoned
+Senses darkvision 120 ft., passive Perception 10
+Languages understands Infernal but can't speak
+CR 2 (XP 450; PB +2)
+Traits
+Area Vulnerability. The band takes double damage from any effect that targets an area.
+Band Dispersal. When the band is reduced to 0 hit points, it turns into 2 (1d4) lemures with 6 hit points each.
+Band. The band is composed of 5 or more lemures. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The band can move through any opening large enough for one Medium creature without squeezing.
+Devil's Sight. The band's darkvision penetrates magical darkness.
+Eerie Groan. While the band can see a non-devil within 100 feet, it emits a groan that is audible within 300 feet.
+Lawful Evil. The band radiates a Lawful and Evil aura.
+Actions
+Fists. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 12 (5d4) bludgeoning damage."#,
+r#"Lizardfolk
+Medium Humanoid
+AC 14 Initiative +1 (11)
+HP 22 (4d8 + 4)
+Speed 30 ft., swim 30 ft.
+STR 14 +2 +2  DEX 12 +1 +1  CON 12 +1 +1  INT 10 +0 +0  WIS 10 +0 +0  CHA 8 -1 -1
+Skills Perception +2, Stealth +3, Survival +2
+Senses passive Perception 12
+Languages Draconic
+CR 1/2 (XP 100; PB +2)
+Traits
+Hold Breath. The lizardfolk can hold its breath for 15 minutes.
+Actions
+Multiattack. The lizardfolk attacks with its club and shield.
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage, or 9 (2d6 + 2) piercing damage if the attack is made with advantage.
+Club. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage.
+Shield. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage.
+Javelin. Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 5 (1d6 + 2) piercing damage."#,
+r#"Lizardfolk Chosen One
+Medium Humanoid
+AC 15 Initiative +1 (11)
+HP 75 (10d8 + 30)
+Speed 30 ft., swim 30 ft.
+STR 16 +3 +3  DEX 12 +1 +1  CON 16 +3 +5  INT 10 +0 +0  WIS 12 +1 +3  CHA 14 +2 +2
+Skills Perception +3, Stealth +3, Survival +3
+Senses passive Perception 15
+Languages Draconic
+CR 4 (XP 1,100; PB +2)
+Traits
+Aligned. The lizardfolk radiates either an Evil or Good aura.
+Hold Breath. The lizardfolk can hold its breath for 15 minutes.
+Actions
+Multiattack. The lizardfolk attacks once with its shield and twice with its trident.
+Shield. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage, and the target makes a DC 13 Strength check. On a failure, it is knocked prone.
+Trident. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage, and the lizardfolk gains temporary hit points equal to half the damage dealt.
+Reactions
+Supernatural Rebuke (1/Day). When the lizardfolk is dealt damage by a creature it can see within 60 feet, its attacker makes a DC 13 Dexterity saving throw. On a failure, the attacker takes 11 (2d10) fire or radiant damage (the lizardfolk's choice)."#,
+r#"Malcubus
+Medium Fiend
+AC 14 Initiative +3 (13)
+HP 78 (12d8 + 24)
+Speed 30 ft., fly 60 ft. (true form only)
+STR 10 +0 +0  DEX 16 +3 +3  CON 14 +2 +2  INT 14 +2 +2  WIS 16 +3 +3  CHA 20 +5 +5
+Skills Deception +7, Insight +5, Perception +5, Persuasion +7, Stealth +5
+Resistances cold, fire, lightning, poison; damage from nonmagical weapons
+Senses darkvision 60 ft., passive Perception 15
+Languages Abyssal, Common, Infernal, telepathy 60 ft.
+CR 4 (XP 1,100; PB +2)
+Traits
+Cloaked Mind. When subjected to a divination effect that detects fiends or alignment, the malcubus makes a DC 15 Charisma saving throw. On a success, the malcubus's nature is not detected.
+Evil. The malcubus radiates an Evil aura.
+Telepathic Bond. The malcubus can communicate telepathically with a charmed creature over any distance, even on a different plane of existence.
+Actions
+Claw (Malcubus Form Only). Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage plus 7 (2d6) necrotic damage.
+Charm. The malcubus targets one humanoid on the same plane of existence within 30 feet, forcing it to make a DC 15 Wisdom saving throw. On a failure, the target is magically charmed for 1 day or until the malcubus charms another creature. The charmed creature obeys the malcubus's commands. The creature repeats the saving throw whenever it takes damage or if it receives a suicidal command. If a creature's saving throw is successful or the effect ends for it, it is immune to any malcubus's Charm for 24 hours.
+Draining Kiss. The malcubus kisses a willing or charmed creature. The target makes a DC 15 Constitution saving throw, taking 22 (4d10) psychic damage on a failed save or half damage on a success. The target's hit point maximum is reduced by the same amount until it finishes a long rest, and the malcubus regains hit points equal to the same amount. If the target is charmed by the malcubus, the charm ends.
+Etherealness. The malcubus magically travels to the Ethereal Plane. While on the Ethereal Plane, the malcubus can see and hear into the Material Plane and can choose to make itself audible and hazily visible to creatures on the Material Plane. If a humanoid on the Material Plane invites the malcubus to do so, the malcubus can use an action to magically travel from the Ethereal Plane to the Material Plane.
+Dream (1/Day). While on the Ethereal Plane, the malcubus magically touches a sleeping humanoid that is not protected by a magic circle or protection from evil and good spell or similar magic. While the touch persists, the malcubus appears in the creature's dreams. The creature can end the dream at any time. If the dream lasts for 1 hour, the target gains no benefit from the rest, and the malcubus can use Charm on the creature even if it's on a different plane of existence.
+Bonus Actions
+Shapeshift. The malcubus magically changes its form to a Medium or Small humanoid or into its true form. It can fly only in its true form. While shapeshifted, its statistics are unchanged except for its size and speed. Its equipment is not transformed. It reverts to its true form if it dies.
+Reactions
+Living Shield. When a creature the malcubus can see hits it with an attack, the malcubus can give an order to a creature charmed by it within 5 feet. The charmed creature uses its reaction, if available, to swap places with the malcubus. The attack hits the charmed creature instead of the malcubus."#,
+r#"Marid
+Large Elemental
+AC 17 Initiative +3 (13)
+HP 172 (15d10 + 90)
+Speed 30 ft., fly 60 ft., swim 90 ft.
+STR 22 +6 +6  DEX 16 +3 +3  CON 22 +6 +10  INT 16 +3 +7  WIS 14 +2 +6  CHA 16 +3 +7
+Skills Perception +6, Persuasion +7
+Resistances acid, cold, lightning
+Senses blindsight 30 ft., darkvision 120 ft., passive Perception 16
+Languages Aquan
+CR 11 (XP 7,200; PB +4)
+Traits
+Amphibious. The marid can breathe air and water.
+Innate Spellcasting. The marid's innate spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components:
+  At will: alter self (can assume Medium or Large form), create or destroy water, detect magic, purify food and drink
+  3/day each: control water, creation, tongues, water breathing, water walk
+  1/day each: conjure elemental (water elemental only), plane shift (to Elemental Plane of Water only)
+Elemental Demise. When a genie dies, its body becomes a mote of elemental energy. This mote might take the form of a glowing chunk of earth, a shard of crystallized air, or an ever-burning ember.
+Actions
+Multiattack. The marid makes two trident attacks. One of these can be replaced with a net attack.
+Trident. Melee or Ranged Weapon Attack: +10 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 13 (2d6 + 6) piercing damage plus 5 (1d10) lightning damage. If thrown, the trident returns to the marid's hand.
+Net. Ranged Weapon Attack: +10 to hit, range 5/15 ft., one target. Hit: A Large, Medium, or Small target is restrained until it is freed. A creature can use its action to make a DC 18 Strength check, freeing itself or another creature within its reach on a success. The net is an object with AC 10, 20 hit points, vulnerability to slashing damage, and immunity to bludgeoning, poison, and psychic damage.
+Bonus Actions
+Fog Cloud (1/Day). The marid magically creates a heavily obscured area of fog (or, if underwater, inky water) in a 30-foot radius around a point it can see within 60 feet. The fog spreads around corners and can be dispersed by a moderate wind or current (at least 10 miles per hour). Otherwise, it disperses after 10 minutes. The marid can see through this fog.
+Water Jet (While Bloodied). The marid shoots water in a 5-foot-wide, 60-foot-long jet. Each creature in the area makes a DC 18 Dexterity saving throw. On a failure, a target takes 21 (6d6) bludgeoning damage and is pushed 20 feet away from the marid, to a maximum of 60 feet away, and knocked prone. On a success, a target takes half damage."#,
+r#"Marid Noble
+Large Elemental
+AC 17 Initiative +3 (13)
+HP 344 (30d10 + 180)
+Speed 30 ft., fly 60 ft., swim 90 ft.
+STR 22 +6 +6  DEX 16 +3 +3  CON 22 +6 +10  INT 16 +3 +7  WIS 14 +2 +6  CHA 16 +3 +7
+Skills Perception +6, Persuasion +7
+Resistances acid, cold, lightning
+Senses blindsight 30 ft., darkvision 120 ft., passive Perception 16
+Languages Aquan
+CR 11 (XP 7,200; PB +4)
+Traits
+Amphibious. The marid can breathe air and water.
+Innate Spellcasting. The marid's innate spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components:
+  At will: alter self (can assume Medium or Large form), create or destroy water, detect magic, purify food and drink
+  3/day each: control water, creation, tongues, water breathing, water walk
+  1/day each: conjure elemental (water elemental only), plane shift (to Elemental Plane of Water only)
+Elemental Demise. When a genie dies, its body becomes a mote of elemental energy. This mote might take the form of a glowing chunk of earth, a shard of crystallized air, or an ever-burning ember.
+Elite Recovery. At the end of each of its turns while bloodied, the marid noble ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Magic Resistance. While bloodied, the marid noble has advantage on saving throws against spells and magical effects.
+Reactive. The marid may take a reaction on each creature's turn.
+Wish. Three times per year, the marid can cast wish for a mortal, using no material components.
+Actions
+Multiattack. The marid makes two trident attacks. One of these can be replaced with a net attack.
+Trident. Melee or Ranged Weapon Attack: +10 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 13 (2d6 + 6) piercing damage plus 5 (1d10) lightning damage. If thrown, the trident returns to the marid's hand.
+Net. Ranged Weapon Attack: +10 to hit, range 5/15 ft., one target. Hit: A Large, Medium, or Small target is restrained until it is freed. A creature can use its action to make a DC 18 Strength check, freeing itself or another creature within its reach on a success. The net is an object with AC 10, 20 hit points, vulnerability to slashing damage, and immunity to bludgeoning, poison, and psychic damage.
+Bonus Actions
+Fog Cloud (1/Day). The marid magically creates a heavily obscured area of fog (or, if underwater, inky water) in a 30-foot radius around a point it can see within 60 feet. The fog spreads around corners and can be dispersed by a moderate wind or current (at least 10 miles per hour). Otherwise, it disperses after 10 minutes. The marid can see through this fog.
+Water Jet (While Bloodied). The marid shoots water in a 5-foot-wide, 60-foot-long jet. Each creature in the area makes a DC 18 Dexterity saving throw. On a failure, a target takes 21 (6d6) bludgeoning damage and is pushed 20 feet away from the marid, to a maximum of 60 feet away, and knocked prone. On a success, a target takes half damage.
+Reactions
+The marid noble has the following additional reaction, which it can use only while bloodied:
+Water Jet. When the marid takes damage, it uses Water Jet if it can include the attacker in the area."#,
+r#"Master Assassin
+Medium Humanoid
+AC 18 Initiative +5 (15)
+HP 143 (22d8 + 44)
+Speed 30 ft.
+STR 20 +5 +5  DEX 20 +5 +11  CON 14 +2 +2  INT 15 +2 +8  WIS 12 +1 +7  CHA 12 +1 +1
+Skills Acrobatics +11, Deception +7, Perception +7, Sleight of Hand +11, Stealth +11
+Senses blindsight 20 ft., darkvision 60 ft., passive Perception 17
+Languages any three
+CR 17 (XP 18,000; PB +6)
+Traits
+Crossbow Expert. The master assassin ignores the loading quality of light crossbows, and being within 5 feet of a hostile creature doesn't impose disadvantage on the master assassin's ranged attack rolls.
+Deadly Poison. As part of making an attack, the master assassin can apply a deadly poison to their weapons (included below). The master assassin carries 3 doses of this poison. A single dose can coat two melee weapons or up to 10 pieces of ammunition.
+Death Strike (1/Turn). When the master assassin scores a critical hit against a living creature that is surprised, that creature makes a DC 18 Constitution saving throw. On a failure, it is reduced to 0 hit points. The creature dies if it fails two death saves before it stabilizes.
+Epic Assassinate. During the first turn of combat, the master assassin has advantage on attack rolls against any creature that hasn't acted. Any hit the master assassin scores against a surprised creature is a critical hit, and every creature that can see the master assassin's attack is rattled until the end of the master assassin's next turn.
+Evasion. When the master assassin makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.
+Sneak Attack (1/Turn). The master assassin deals an extra 28 (8d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the master assassin's target is within 5 feet of an ally of the master assassin while the master assassin doesn't have disadvantage on the attack.
+Actions
+Multiattack. The master assassin attacks twice.
+Shortsword. Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage. The target makes a DC 19 Constitution saving throw, taking 17 (5d6) poison damage on a failure, or half as much damage on a success.
+Light Crossbow. Ranged Weapon Attack: +11 to hit, range 80/320 ft., one target. Hit: 9 (1d8 + 5) piercing damage. The target makes a DC 19 Constitution saving throw, taking 17 (5d6) poison damage on a failure, or half as much damage on a success.
+Bonus Actions
+Cunning Action. The assassin takes the Dash, Disengage, Hide, or Use an Object action.
+Rapid Attack. The assassin attacks with their shortsword."#,
+r#"Master Thief
+Medium Humanoid
+AC 18 Initiative +5 (15)
+HP 143 (22d8 + 44)
+Speed 30 ft.
+STR 20 +5 +5  DEX 20 +5 +11  CON 14 +2 +2  INT 15 +2 +8  WIS 12 +1 +7  CHA 12 +1 +1
+Skills Acrobatics +11, Deception +7, Perception +7, Sleight of Hand +11, Stealth +11
+Senses blindsight 20 ft., darkvision 60 ft., passive Perception 17
+Languages any three
+CR 17 (XP 18,000; PB +6)
+Traits
+Crossbow Expert. The master assassin ignores the loading quality of light crossbows, and being within 5 feet of a hostile creature doesn't impose disadvantage on the master assassin's ranged attack rolls.
+Deadly Poison. As part of making an attack, the master thief can apply a deadly poison to their weapons (included below). The master thief carries 3 doses of this poison. A single dose can coat two melee weapons or up to 10 pieces of ammunition. A creature reduced to 0 hit points by their poison damage is stable but unconscious for 1 hour
+Evasion. When the master assassin makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.
+Sneak Attack (1/Turn). The master assassin deals an extra 28 (8d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the master assassin's target is within 5 feet of an ally of the master assassin while the master assassin doesn't have disadvantage on the attack.
+Cunning Celerity. The master thief takes two bonus actions on each of their turns.
+Actions
+Multiattack. The master assassin attacks twice.
+Shortsword. Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage. The target makes a DC 19 Constitution saving throw, taking 17 (5d6) poison damage on a failure, or half as much damage on a success.
+Light Crossbow. Ranged Weapon Attack: +11 to hit, range 80/320 ft., one target. Hit: 9 (1d8 + 5) piercing damage. The target makes a DC 19 Constitution saving throw, taking 17 (5d6) poison damage on a failure, or half as much damage on a success.
+Bonus Actions
+Cunning Action. The assassin takes the Dash, Disengage, Hide, or Use an Object action.
+Rapid Attack. The assassin attacks with their shortsword."#,
+r#"Medusa Queen
+Medium Monstrosity
+AC 14 Initiative +4 (14)
+HP 153 (18d10 + 54)
+Speed 30 ft.
+STR 12 +1 +1  DEX 18 +4 +4  CON 16 +3 +3  INT 12 +1 +1  WIS 14 +2 +2  CHA 14 +2 +2
+Skills Deception +5, Insight +5, Perception +5, Stealth +7
+Senses darkvision 60 ft., passive Perception 15
+Languages Common
+CR 11 (XP 7,200; PB +4)
+Traits
+Petrifying Gaze. When a creature starts its turn within 60 feet of the medusa and can see the medusa's eyes, it can choose to shut its eyes until the beginning of its next turn unless it is surprised or incapacitated. Otherwise, the medusa uses its petrifying gaze on the creature. If the medusa sees its own reflection and doesn't shut its eyes, it is subject to its own gaze.
+  A creature subject to the medusa's petrifying gaze makes a DC 14 Constitution saving throw. If it rolls a natural 1 on the save, it is petrified instantly. If it otherwise fails the save, it is restrained as it begins to be petrified. The creature repeats the saving throw at the end of its turn, ending the effect on itself on a success and becoming petrified on a failure. The petrification can be removed with greater restoration or similar powerful magic.
+Actions
+Multiattack. The medusa makes any combination of two attacks with its snake hair and longbow.
+Snake Hair. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 7 (2d6) poison damage, plus an additional 3 (1d6) piercing damage if the target is a creature that is surprised or that can't see the medusa.
+Longbow. Ranged Weapon Attack: +7 to hit, range 150/600 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 7 (2d6) poison damage.
+Legendary Actions
+The medusa queen has one legendary action it can take at the end of another creature's turn, choosing from the options below. The medusa queen regains the spent legendary action at the start of its turn.
+Hide. The medusa moves up to half its Speed and hides.
+Snake Hair. The medusa uses Snake Hair.
+Frenzy of Snakes (1/Day, When Bloodied). The medusa uses Snake Hair on each creature within 5 feet.
+Imperious Command. A creature with averted or covered eyes within 60 feet that can hear the medusa makes a DC 13 Wisdom saving throw. On a failure, it looks at the medusa, making itself the target of Petrifying Gaze if it and the medusa can see each other. On a success, the creature is immune to Imperious Command for 24 hours. This is a charm effect."#,
+r#"Merclops
+Huge Giant
+AC 13 Initiative +0 (10)
+HP 126 (11d12 + 55)
+Speed swim 60 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 20 +5 +5  INT 8 -1 -1  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Animal Handling +3, Survival +3
+Senses passive Perception 10
+Languages Giant
+CR 7 (XP 2,900; PB +3)
+Traits
+Panicked Rage. While a merclops is frightened and the source of its fear is in sight, it makes attack rolls with advantage instead of disadvantage.
+Poor Depth Perception. The merclops makes all ranged attacks with disadvantage.
+Aquatic. The merclops can breathe underwater.
+Actions
+Multiattack. The merclops makes two melee attacks.
+Club. Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage.
+Harpoon. Melee or Ranged Weapon Attack: +8 to hit, reach 10 ft. or range 90 ft. (see Poor Depth Perception), one target. Hit: 27 (4d10 + 5) piercing damage. The target makes a DC 16 Strength saving throw. On a failure, the merclops pulls the target up to 30 feet toward the merclops.
+Bonus Actions
+Thick Skulled (1/Day). The merclops can end one condition on itself that was imposed through a failed Wisdom saving throw.
+Reactions
+Big Windup. When a creature hits the merclops with a melee attack, the merclops readies a powerful strike against its attacker. The merclops has advantage on the next club attack it makes against the attacker before the end of its next turn."#,
+r#"Merfolk
+Medium Humanoid
+AC 11 Initiative +1 (11)
+HP 11 (2d8 + 2)
+Speed 10 ft., swim 40 ft.
+STR 10 +0 +0  DEX 12 +1 +1  CON 12 +1 +1  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Perception +2
+Senses darkvision 30 ft., passive Perception 12
+Languages Aquan, Common
+CR 1/8 (XP 25; PB +2)
+Traits
+Amphibious. The merfolk can breathe air and water.
+Actions
+Trident. Melee or Ranged Weapon Attack: +2 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d8) piercing damage if used with two hands to make a melee attack, or 3 (1d6) piercing damage if thrown."#,
+r#"Merfolk Knight
+Medium Humanoid
+AC 15 Initiative +1 (11)
+HP 52 (8d8 + 16)
+Speed 10 ft., swim 40 ft.
+STR 16 +3 +5  DEX 12 +1 +1  CON 14 +2 +4  INT 10 +0 +0  WIS 10 +0 +2  CHA 14 +2 +2
+Skills Athletics +5, Perception +2
+Senses darkvision 30 ft., passive Perception 12
+Languages Aquan, Common
+CR 3 (XP 700; PB +2)
+Traits
+Amphibious. The knight can breathe air and water.
+Brave. The knight has advantage on saving throws against being frightened.
+Actions
+Multiattack. The knight makes two trident attacks.
+Trident. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack, or 6 (1d6 + 3) piercing damage if thrown.
+Lance (Mounted Only). Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage. If the knight moves at least 20 feet straight towards the target before the attack, it deals an extra 6 (1d12) piercing damage, and the target makes a DC 13 Strength saving throw, falling prone on a failure. This attack is made at disadvantage against targets within 5 feet of the knight.
+Knightly Inspiration (1/Day). The knight inspires creatures of its choice within 30 feet that can hear and understand it. For the next minute, inspired creatures gain an expertise die on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time, and the knight cannot target itself.
+Bonus Actions
+Trident. The knight makes a trident attack."#,
+r#"Merrow Mage
+Large Monstrosity
+AC 13 Initiative +0 (10)
+HP 45 (6d10 + 12)
+Speed 10 ft., swim 40 ft.
+STR 18 +4 +4  DEX 10 +0 +0  CON 14 +2 +2  INT 10 +0 +0  WIS 12 +1 +1  CHA 14 +2 +2
+Senses darkvision 60 ft., passive Perception 11
+Languages Abyssal, Aquan, Giant, Primordial
+CR 4 (XP 1,100; PB +2)
+Traits
+Amphibious. The merrow can breathe air and water.
+Regeneration. The merrow regains 10 hit points at the beginning of each of its turns as long as it has at least 1 hit point.
+Innate Spellcasting. The mage's innate spellcasting ability is Charisma (spell save DC 12). It can innately cast the following spells, requiring no material components:
+  At will: darkness, invisibility
+  1/day: charm person
+Actions
+Claws. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage, and the target is grappled (escape DC 14). Until this grapple ends, the merrow can't attack a different creature with its claws.
+Harpoon. Melee or Ranged Weapon Attack: +6 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 11 (2d6 + 4) piercing damage. The target makes a DC 14 Strength saving throw. On a failure, the merrow pulls the target up to 20 feet toward the merrow.
+Bonus Actions
+Bite. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage, or 9 (2d4 + 4) piercing damage if the target is grappled.
+Mage Bolt (3/Day). The mage targets a creature within 30 feet. The target makes a DC 12 Dexterity saving throw, taking 21 (6d6) lightning damage on a failed save or half damage on a success.
+Shapeshift. The mage changes its form to that of a Medium merfolk or back into its true form. While shapeshifted, it can't use its Bite attack but its statistics are otherwise unchanged except for its size. It reverts to its true form if it dies.
+Darkness (2nd-Level; V, S, Concentration). Magical darkness spreads from a point within 60 feet of the mage, filling a 15-foot-radius sphere and spreading around corners. It remains for 1 minute. A creature with darkvision can't see through this darkness, and nonmagical light can't illuminate it.
+Invisibility (2nd-Level; V, S, Concentration). The mage is invisible for 1 hour or until it attacks, uses Mage Bolt, or casts a spell."#,
+r#"Minotaur
+Large Monstrosity
+AC 14 Initiative +0 (10)
+HP 76 (9d10 + 27)
+Speed 40 ft.
+STR 18 +4 +4  DEX 10 +0 +0  CON 16 +3 +3  INT 10 +0 +0  WIS 16 +3 +3  CHA 10 +0 +0
+Skills Perception +5
+Senses darkvision 60 ft., passive Perception 18
+Languages Abyssal, Undercommon
+CR 4 (XP 1,100; PB +2)
+Traits
+Labyrinthine Recall. The minotaur can perfectly recall any route it has traveled.
+Actions
+Greataxe. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 17 (2d12 + 4) slashing damage. The minotaur can choose to make the attack with advantage. If it does so, attacks against it have advantage until the start of its next turn.
+Gore. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage. If the minotaur moves at least 10 feet straight towards the target before the attack, the attack deals an extra 9 (2d8) damage, and the target makes a DC 16 Strength saving throw, being pushed up to 10 feet away and falling prone on a failure.
+Bonus Actions
+Roar of Triumph. If the minotaur reduced a living creature to 0 hit points since the end of its last turn, it roars and gains 10 (3d6) temporary hit points."#,
+r#"Minotaur Champion
+Huge Monstrosity
+AC 19 Initiative +0 (10)
+HP 262 (21d12 + 126)
+Speed 50 ft.
+STR 22 +6 +11  DEX 10 +0 +5  CON 22 +6 +11  INT 10 +0 +0  WIS 16 +3 +8  CHA 14 +2 +2
+Skills Perception +8
+Senses darkvision 120 ft., passive Perception 21
+Languages Abyssal, Undercommon
+CR 16 (XP 15,000; PB +5)
+Traits
+Labyrinthine Recall. The minotaur can perfectly recall any route it has traveled.
+Magic Resistance. The minotaur has advantage on saving throws against spells and magical effects.
+Actions
+Multiattack. The minotaur gores once and attacks twice with its greataxe.
+Gore. Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) piercing damage, and the target makes a DC 19 Strength saving throw, being pushed up to 5 feet away and falling prone on a failure. If the minotaur moves at least 10 feet straight towards the target before the attack, the attack deals an extra 13 (3d8) damage.
+Greataxe. Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 25 (3d12 + 6) slashing damage.
+Fire Breath (Recharge 5-6). The minotaur exhales fire in a 30-foot cone. Each creature in the area makes a DC 19 Dexterity saving throw, taking 55 (10d10) fire damage on a failed save or half damage on a success.
+Bonus Actions
+Roar of Triumph. If the minotaur reduced a living creature to 0 hit points since the end of its last turn, it roars and gains 35 (10d6) temporary hit points."#,
+r#"Minstrel
+Medium Humanoid
+AC 15 Initiative +3 (13)
+HP 32 (5d8 + 10)
+Speed 30 ft.
+STR 10 +0 +0  DEX 16 +3 +5  CON 14 +2 +2  INT 12 +1 +1  WIS 12 +1 +1  CHA 16 +3 +5
+Skills Deception +5, Performance +5, Persuasion +5
+Senses passive Perception 11
+Languages any three
+CR 2 (XP 450; PB +2)
+Actions
+Rapier. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.
+Vicious Mockery (Cantrip; V). A creature within 60 feet that can hear the minstrel makes a DC 14 Wisdom saving throw. On a failure, it takes 7 (2d6) psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn.
+Invisibility (2nd-Level; V, S, M, Concentration). The minstrel or a creature they touch is invisible for 1 hour. The spell ends if the invisible creature attacks or casts a spell.
+Shatter (2nd-Level; V, S, M). An ear-splitting ringing sound fills a 10-foot-radius sphere emanating from a point the minstrel can see within 60 feet. Creatures in the area make a DC 14 Constitution saving throw, taking 13 (3d8) thunder damage on a failed save or half damage on a success. A creature made of stone, metal, or other inorganic material has disadvantage on its saving throw. Unattended objects in the area also take the damage.
+Hypnotic Pattern (3rd-Level; S, M, Concentration). A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure, the creature is charmed for 1 minute. While charmed, the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.
+Bonus Actions
+Martial Encouragement. Until the beginning of the minstrel's next turn, one creature within 30 feet that can hear the minstrel deals an extra 3 (1d6) damage whenever it deals weapon damage.
+Healing Word (1st-Level; V). The minstrel or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The minstrel can't cast this spell and a 1st-level or higher spell on the same turn."#,
+r#"Mirage Monster
+Huge Monstrosity
+AC 12 Initiative +2 (12)
+HP 76 (9d12 + 18)
+Speed 30 ft. (15 ft. in object form)
+STR 18 +4 +4  DEX 14 +2 +2  CON 14 +2 +2  INT 6 -2 -2  WIS 14 +2 +2  CHA 8 -1 -1
+Skills Stealth +4
+Immunities grappled, prone
+Senses darkvision 60 ft., passive Perception 12
+CR 4 (XP 1,100; PB +2)
+Traits
+False Appearance. While the mimic is motionless, it is indistinguishable from an inanimate object.
+Sticky. A creature, object, or weapon that touches the mimic is stuck to the mimic. A creature can use an action to make a DC 14 Strength check, freeing itself or an object or creature within reach on a success. The effect also ends when the mimic chooses to end it or when the mimic dies.
+Telepathic Sense. A mimic telepathically senses the presence of humanoids within 120 feet and gains a mental image of any inanimate object desired by any of the creatures it senses. This ability is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of common metal, or a thin sheet of lead.
+Water Soluble. If the mimic is splashed with at least 1 gallon of water, it assumes its true form and the DC to escape its Sticky trait is reduced to 10 until the end of its next turn.
+Legendary Resistance (1/Day). If the mirage monster fails a saving throw, it can choose to succeed instead. When it does so, it immediately shapeshifts into its true form if it has not already done so.
+Actions
+Multiattack. The mimic makes a bite attack and a pseudopod attack.
+Pseudopod. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) bludgeoning damage, and the target is subjected to the mimic's Sticky trait.
+Bite. Melee Weapon Attack: +6 to hit, reach 5 ft., one creature stuck to the mimic. Hit: 9 (2d4 + 4) piercing damage, and the target is restrained until it is no longer stuck to the mimic. While a creature is restrained by the mimic, the mimic can't bite a different creature.
+Swallow. The mimic makes a bite attack against a Medium or smaller creature restrained by it. If the attack hits and the mimic has not swallowed another creature, the target is swallowed and no longer stuck to the mimic. A swallowed creature has total cover from attacks from outside the mimic, is blinded and restrained, and takes 5 (2d4) acid damage at the start of each of the mimic's turns.
+  If a swallowed creature deals 10 or more damage to the mimic in a single turn, or if the mimic dies, the target falls prone in an unoccupied space of its choice within 5 feet of the mimic and is no longer swallowed.
+Bonus Actions
+Shapeshift. The mimic changes its form to resemble an inanimate object of its approximate size or changes into its true form, which is an amorphous blob. Objects it is carrying or stuck to are not transformed. While shapeshifted, its statistics are unchanged. It reverts to its true form if it dies.
+Legendary Actions
+The mirage monster can take 2 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.
+Grasping Pseudopod. The mirage monster makes a pseudopod attack with a range of 15 feet. On a hit, the target makes a DC 14 Strength saving throw. On a failure, the target is pulled up to 15 feet towards the mirage monster.
+Bite (Costs 2 Actions). The mirage monster attacks with its bite."#,
+r#"Miremuck Goblin King
+Medium Humanoid
+AC 15 Initiative +3 (13)
+HP 62 (8d8 + 16)
+Speed 30 ft.
+STR 12 +1 +1  DEX 16 +3 +3  CON 10 +0 +0  INT 12 +1 +1  WIS 8 -1 -1  CHA 18 +4 +4
+Skills Stealth +7, Persuasion +8, Deception +8
+Senses darkvision 60 ft., passive Perception 9
+Languages Common, Goblin
+CR 3 (XP 700; PB +2)
+Traits
+Death Transformation. When a goblin king is slain,whichever goblin killed them will suddenly transforminto a new goblin king (or queen), their stats replacedwith the goblin king's stats. All surrounding goblinsare inclined thereafter to obey the new goblin king.If a goblin king is slain by a non-goblinoid creature,whichever goblin volunteers for the position first isthe one transformed. Goblins are extremely hesitantto do such a thing, as responsibility and stewardshipare such hard work.
+Actions
+Rapier. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 1) piercing damage.
+Charm Person (1/day). Once per day the goblin king can castcharm personas a 3rd-level spell, allowing him tocharm three creatures within 60 feet. The goblinking's spell save DC is 14.
+Reactions
+Parry. The goblin king adds 2 to his AC against onemelee attack that would hit him. To do this the goblinking must see the attacker and be wielding a meleeweapon."#,
+r#"Mountain Dwarf Defender
+Medium Humanoid
+AC 20 Initiative +1 (11)
+HP 52 (8d8 + 16)
+Speed 30 ft.
+STR 16 +3 +5  DEX 12 +1 +1  CON 14 +2 +4  INT 10 +0 +0  WIS 10 +0 +2  CHA 14 +2 +2
+Skills Athletics +5, History +0, Perception +2
+Senses passive Perception 12
+Languages any two
+CR 3 (XP 700; PB +2)
+Traits
+Brave. The knight has advantage on saving throws against being frightened.
+Steadfast. When a defender would be pushed, pulled, or knocked prone, they are not knocked prone, and the distance of any push or pull is reduced by 10 feet.
+Actions
+Multiattack. The defender attacks twice with their warhammer.
+Warhammer. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage.
+Lance (Mounted Only). Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage. If the knight moves at least 20 feet straight towards the target before the attack, they deal an extra 6 (1d12) piercing damage, and the target makes a DC 13 Strength saving throw, falling prone on a failure. This attack is made at disadvantage against targets within 5 feet.
+Heavy Crossbow. Ranged Weapon Attack: +3 to hit, range 100/400 ft., one target. Hit: 6 (1d10 + 1) piercing damage.
+Knightly Inspiration (1/Day). The knight inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute, inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time, and the knight cannot target themselves."#,
+r#"Mountain Dwarf Lord
+Medium Humanoid
+AC 20 Initiative +1 (11)
+HP 171 (18d8 + 90)
+Speed 30 ft.
+STR 20 +5 +5  DEX 12 +1 +1  CON 20 +5 +10  INT 12 +1 +1  WIS 12 +1 +6  CHA 16 +3 +3
+Skills Athletics +10, History +6, Perception +6
+Immunities frightened
+Senses passive Perception 18
+Languages any two
+CR 14 (XP 11,500; PB +5)
+Traits
+Magic Resistance. The knight captain has advantage on saving throws against spells and magical effects.
+Superior Heavy Armor Master. While wearing heavy armor, the knight captain reduces bludgeoning, piercing, or slashing damage they take from nonmagical weapons by 5.
+Actions
+Multiattack. The mountain dwarf lord attacks four times with their battleaxe.
+Battleaxe. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 11 (1d8 + 7) slashing damage.
+Composite Longbow. Ranged Weapon Attack: +10 to hit, range 150/600 ft., one target. Hit: 9 (1d8 + 5) piercing damage.
+Command the Attack (1/Day). The knight captain issues a command to all nonhostile creatures within 30 feet. Creatures who can see or hear the knight captain can use their reaction to make a single weapon attack with advantage.
+Knightly Inspiration (1/Day). The knight captain inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute, inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time, and the knight captain cannot target themselves.
+Reactions
+Shield Block. When a creature attacks the mountain dwarf lord or a target within 5 feet, the mountain dwarf lord imposes disadvantage on that attack. To do so, the mountain dwarf lord must see the attacker and be wielding a shield."#,
+r#"Mountain Dwarf Soldier
+Medium Humanoid
+AC 16 Initiative +1 (11)
+HP 19 (3d8 + 6)
+Speed 30 ft.
+STR 14 +2 +4  DEX 12 +1 +1  CON 14 +2 +4  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Perception +2, Survival +2
+Senses passive Perception 12
+Languages any one
+CR 1/2 (XP 100; PB +2)
+Actions
+Handaxe. Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) slashing damage, or 9 (2d6 + 2) slashing damage if within 5 feet of an ally that is not incapacitated.
+Heavy Crossbow. Ranged Weapon Attack: +3 to hit, range 100/400 ft., one target. Hit: 6 (1d10 + 1) piercing damage.
+Bonus Actions
+Tactical Movement. Until the end of the soldier's turn, their Speed is halved and their movement doesn't provoke opportunity attacks."#,
+r#"Murmuring Worm
+Huge Aberration
+AC 16 Initiative +1 (11)
+HP 195 (17d12 + 85)
+Speed 40 ft., burrow 20 ft., climb 40 ft., swim 40 ft.
+STR 20 +5 +5  DEX 12 +1 +1  CON 20 +5 +5  INT 8 -1 -1  WIS 14 +2 +2  CHA 18 +4 +4
+Immunities psychic; prone
+Senses darkvision 60 ft., tremorsense 60 ft., passive Perception 12
+CR 12 (XP 8,400; PB +4)
+Traits
+Amphibious. The worm can breathe air and water.
+Locate Mind. The worm is aware of the location and relative intelligence of all creatures with Intelligence scores greater than 3 within 500 feet.
+Maddening Murmurs. The worm babbles constantly. A non-aberrant creature that starts its turn within 30 feet and can hear its murmurs makes a DC 14 Intelligence saving throw. On a failure, the creature takes 10 (3d6) psychic damage and is confused until the start of its next turn.
+Actions
+Multiattack. The worm constricts once and attacks once with its bite.
+Constrict. Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 21 (3d10 + 5) bludgeoning damage. The target is grappled (escape DC 17) and restrained while grappled.
+Bite. Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 21 (3d10 + 5) piercing damage. If the target is killed by this attack, the worm eats its head.
+Bonus Actions
+Mental Summons. One creature with an Intelligence score greater than 3 within 120 feet makes a DC 16 Wisdom saving throw. On a failure, it uses its reaction to move up to its Speed towards the worm by the shortest route possible, avoiding hazards but not opportunity attacks. This is a magical charm effect."#,
+]

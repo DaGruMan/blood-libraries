@@ -1,0 +1,889 @@
+/// Open Game Content under the Open Game License 1.0a: stat blocks, C to D. See [[LICENSE]].
+namespace ogl
+
+priv const CREATURES_C_D: Vec<str> = [
+r#"Cambion
+Medium Fiend
+AC 16 Initiative +4 (14)
+HP 93 (11d8 + 44)
+Speed 30 ft., fly 60 ft.
+STR 18 +4 +4  DEX 18 +4 +4  CON 18 +4 +7  INT 16 +3 +6  WIS 14 +2 +5  CHA 18 +4 +7
+Skills Deception +7, Intimidation +7, Perception +5, Stealth +7
+Resistances cold, fire, poison; damage from nonmagical weapons
+Senses darkvision 60 ft., passive Perception 15
+Languages Abyssal, Common, Infernal
+CR 5 (XP 1,800; PB +3)
+Actions
+Multiattack. The cambion makes two melee attacks or two ranged attacks.
+Black Iron Blade. Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) slashing damage, and the target takes a wound that deals 5 (1d10) ongoing slashing damage. A creature can end the ongoing damage by staunching the wound as an action or by giving the target magical healing.
+Fire Blast. Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 13 (3d8) fire damage.
+Fiery Escape (1/Day). The cambion magically creates a fiery portal to the realm of its fiendish parent. The portal appears in an empty space within 5 feet. The portal lasts until the end of the cambion's next turn or until it passes through the portal. No one but the cambion can pass through the portal; anyone else that enters its space takes 14 (4d6) fire damage.
+Bonus Actions
+Fell Charm. The cambion targets one creature within 30 feet. The target makes a DC 15 Wisdom saving throw. On a failure, it is magically charmed by the cambion for 1 day. The effect ends if the cambion or a cambion's ally harms the target, or if the cambion commands it to take a suicidal action. While charmed, the target regards the cambion as a trusted friend and is an ally of the cambion. If the target makes a successful saving throw or the effect ends, the target is immune to this cambion's Fell Charm for 24 hours.
+Command. The cambion gives an order to an ally within 60 feet that can hear it. If the ally has a reaction available, it can use it to follow the cambion's order, either taking an action or moving up to its Speed.
+Shapeshift. The cambion magically changes its form to that of any humanoid creature it has seen before, or back into its true form. While shapeshifted, its statistics are unchanged except that it has no armor or equipment, can't use its black iron blade, and can fly only if it is in a form with wings. It reverts to its true form if it dies."#,
+r#"Cave Bear
+Large Beast
+AC 12 Initiative +0 (10)
+HP 42 (5d10 + 15)
+Speed 40 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 16 +3 +3  INT 2 -4 -4  WIS 12 +1 +1  CHA 4 -3 -3
+Skills Perception +3
+Senses passive Perception 13, darkvision 90 ft.
+CR 2 (XP 450; PB +2)
+Traits
+Keen Smell. The bear has advantage on Perception checks that rely on smell.
+Actions
+Multiattack. The bear makes two melee attacks.
+Bite. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 9 (1d8+5) piercing damage.
+Claws. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until this grapple ends, the bear can't attack a different target with its claws."#,
+r#"Cave Ogre
+Large Giant
+AC 12 Initiative -1 (9)
+HP 119 (14d10 + 42)
+Speed 40 ft.
+STR 19 +4 +4  DEX 8 -1 -1  CON 16 +3 +3  INT 10 +0 +0  WIS 10 +0 +0  CHA 8 -1 -1
+Senses darkvision 60 ft., passive Perception 10
+Languages Common, Giant
+CR 2 (XP 450; PB +2)
+Traits
+Elite Recovery. At the end of each of its turns while bloodied, the ogre can end one condition or effect on itself. It can do this even when unconscious or incapacitated.
+Actions
+Greatclub. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage, and if the target is a Medium or smaller creature, it makes a DC 14 Strength saving throw, falling prone on a failure.
+Sweeping Strike. Melee Weapon Attack: +6 to hit, reach 5 ft., all creatures within 5 feet. Hit: 8 (1d8 + 4) bludgeoning damage, and if the target is a Medium or smaller creature, it makes a DC 14 Strength saving throw. On a failure, it is pushed 10 feet away from the ogre.
+Javelin. Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 11 (2d6 + 4) piercing damage.
+  The cave ogre has the following additional action, which it can use only while bloodied:
+Rock. Ranged Weapon Attack: +6 to hit, range 30/120 ft., one target. Hit: 14 (3d6 + 4) bludgeoning damage, and if the target is a Medium or smaller creature, it makes a DC 14 Strength saving throw, falling prone on a failure.
+Reactions
+The ogre has the following reactions, which it can use only while bloodied:
+Reflexive Swat. When a creature the ogre can see within 5 feet hits it with a melee attack, the ogre makes a greatclub attack against it.
+Furious Smash (1/Day). When it takes damage or is targeted by a spell, the cave ogre roars and smashes the ground, a tree, or another object, sending debris flying in a 30-foot radius around the ogre. Each creature in the area makes a DC 14 Dexterity saving throw, taking 10 (3d6) bludgeoning damage on a failed save or half damage on a success. Until the debris is cleared, the area becomes difficult terrain, which the cave ogre ignores."#,
+r#"Cave Troll
+Large Giant
+AC 18 Initiative +1 (11)
+HP 84 (8d10 + 40)
+Speed 40 ft.
+STR 18 +4 +4  DEX 12 +1 +1  CON 20 +5 +5  INT 8 -1 -1  WIS 12 +1 +1  CHA 8 -1 -1
+Skills Stealth +4
+Senses blindsight 120 ft., passive Perception 11
+Languages Giant
+CR 6 (XP 2,300; PB +3)
+Traits
+Keen Smell. The troll has advantage on Perception checks that rely on smell.
+Regeneration. The troll regains 10 hit points at the start of its turn. If the troll takes radiant damage or is exposed to sunlight, this trait doesn't function on its next turn. The troll is petrified if it starts its turn with 0 hit points and doesn't regenerate.
+Severed Limbs. If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the troll's Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:
+  1-4: Arm. If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.
+  5-6: Head. If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.
+Actions
+Multiattack. The troll attacks with its bite and twice with its claw. When the troll uses Multiattack, it can make a rock attack in place of one claw attack.
+Bite. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage.
+Claw. Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (2d4 + 4) slashing damage.
+Rock. Ranged Weapon Attack: +7 to hit, range 20/60 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage."#,
+r#"Centaur
+Large Fey
+AC 13 Initiative +3 (13)
+HP 45 (6d10 + 12)
+Speed 50 ft.
+STR 16 +3 +3  DEX 16 +3 +3  CON 14 +2 +2  INT 10 +0 +0  WIS 16 +3 +3  CHA 10 +0 +0
+Skills Nature +5, Perception +5, Survival +5
+Senses passive Perception 17
+Languages Common, Elvish, Sylvan
+CR 2 (XP 450; PB +2)
+Actions
+Multiattack. The centaur attacks with its pike and its hooves.
+Pike. Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) piercing damage.
+Hooves. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage. If this attack deals damage, the centaur's movement doesn't provoke opportunity attacks from the target for the rest of the centaur's turn.
+Shortbow. Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 10 (2d6 + 3) piercing damage.
+Deadeye Shot (1/Day). The centaur makes a shortbow attack with advantage."#,
+r#"Champion Warrior
+Medium Humanoid
+AC 16 Initiative +4 (14)
+HP 90 (12d8 + 36)
+Speed 40 ft.
+STR 18 +4 +7  DEX 18 +4 +7  CON 16 +3 +6  INT 10 +0 +0  WIS 12 +1 +4  CHA 14 +2 +2
+Skills Athletics +7, Intimidation +5, Perception +4, Stealth +7, Survival +4
+Senses passive Perception 14
+Languages any one
+CR 5 (XP 1,800; PB +3)
+Actions
+Multiattack. The warrior attacks twice.
+Greataxe. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (1d12 + 4) slashing damage. If the warrior has moved this turn, this attack is made with advantage."#,
+r#"Clay Guardian
+Large Construct
+AC 14 Initiative +0 (10)
+HP 133 (14d10 + 56)
+Speed 25 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 18 +4 +4  INT 3 -4 -4  WIS 10 +0 +0  CHA 1 -5 -5
+Immunities acid, poison, psychic; damage from nonmagical, non-adamantine weapons; charmed, fatigue, frightened, paralyzed, petrified, poisoned
+Senses darkvision 60 ft., passive Perception 10
+Languages understands the languages of its creator but can't speak
+CR 9 (XP 5,000; PB +4)
+Traits
+Constructed Nature. Guardians don't require air, sustenance, or sleep.
+Actions
+Multiattack. The guardian attacks twice with its slam.
+Slam. Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage. If the target is a creature, it makes a DC 15 Constitution saving throw. On a failure, its hit point maximum is reduced by an amount equal to the damage dealt. The target dies if its hit point maximum is reduced to 0. A greater restoration spell or similar magic removes the reduction."#,
+r#"Clockwork Sentinel
+Medium Construct
+AC 18 Initiative +1 (11)
+HP 60 (8d8 + 24)
+Speed 35 ft.
+STR 16 +3 +3  DEX 12 +1 +1  CON 16 +3 +3  INT 1 -5 -5  WIS 6 -2 -2  CHA 1 -5 -5
+Skills Athletics +5, Perception +0, Survival +0
+Immunities poison, psychic; blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned
+Senses blindsight 120 ft. (blind beyond that range), passive Perception 12
+CR 4 (XP 1,100; PB +2)
+Traits
+False Appearance. While motionless, the sentinel is indistinguishable from normal armor.
+Clockwork Nature. A clockwork doesn't require air, nourishment, or rest, and is immune to disease.
+Immutable Form. The clockwork is immune to any effect that would alter its form.
+Actions
+Multiattack. The sentinel attacks three times.
+Halberd. Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) slashing damage.
+Calculated Sweep. The sentinel makes a melee attack against each creature of its choice within 10 feet. On a critical hit, the target makes a DC 13 Strength saving throw, falling prone on a failure.
+Bonus Actions
+Overclock (Recharge 5-6). The sentinel takes the Dash action.
+Reactions
+Parry. The sentinel adds 2 to its AC against one melee attack that would hit it."#,
+r#"Cloud Giant Noble
+Huge Giant
+AC 14 Initiative +0 (10)
+HP 187 (15d12 + 90)
+Speed 40 ft.
+STR 27 +8 +12  DEX 10 +0 +0  CON 22 +6 +10  INT 12 +1 +1  WIS 16 +3 +7  CHA 16 +3 +7
+Skills Insight +7, Perception +7, Persuasion +7
+Resistances lightning, thunder
+Senses passive Perception 17
+Languages Common, Giant
+CR 12 (XP 8,400; PB +4)
+Traits
+Cloud Sight. Clouds and fog do not impair the giant's vision.
+Innate Spellcasting. The giant's spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components:
+  At will: detect magic, fog cloud, light
+  3/day each: feather fall, fly, misty step, telekinesis
+  1/day each: control weather, gaseous form
+Keen Smell. The giant has advantage on Perception checks that rely on smell.
+Actions
+Multiattack. The giant attacks twice with its glaive.
+Glaive. Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 24 (3d10 + 8) slashing damage. If the target is a Large or smaller creature, it makes a DC 20 Strength saving throw. On a failure, it is pushed up to 10 feet away from the giant and knocked prone.
+Rock. Ranged Weapon Attack: +12 to hit, range 60/240 ft., one target. Hit: 39 (9d6 + 8) bludgeoning damage. If the target is a Large or smaller creature, it makes a DC 20 Strength saving throw, falling prone on a failure.
+Fog Cloud (1st-Level; V, S, Concentration). The giant creates a 20-foot-radius, heavily obscured sphere of fog centered on a point it can see within 120 feet. The fog spreads around corners and can be dispersed by a moderate wind (at least 10 miles per hour). It lasts for 1 hour.
+Arc Lightning (1/Day). Up to three creatures within 60 feet that the giant can see make DC 15 Dexterity saving throws, taking 42 (12d6) lightning damage on a failure or half damage on a success.
+Blinking Blades (1/Day). The giant magically teleports multiple times within a few seconds. The giant may make one glaive attack against each creature of its choice within 30 feet, up to a maximum of 6 attacks.
+Reverse Gravity (1/Day). Each creature of the giant's choice within 30 feet is magically hurled 60 feet in the air. If a creature hits an obstacle, it takes 21 (6d6) bludgeoning damage. The creatures then fall, taking falling damage as normal.
+Silver Tongue (1/Day). One creature that can hear the giant within 30 feet makes a DC 15 Wisdom saving throw. On a failure, it is magically charmed by the giant for 1 hour. This effect ends if the giant or its allies harm the creature.
+Bonus Actions
+Gust. One creature within 10 feet makes a DC 15 Strength saving throw. On a failure, it is pushed up to 30 feet away from the giant.
+Misty Step (2nd-Level; V). The giant teleports to an unoccupied space it can see within 30 feet. The giant can't cast this spell and a 1st-level or higher spell on the same turn."#,
+r#"Commoner Mob
+Huge Humanoid
+AC 10 Initiative +0 (10)
+HP 45 (10d8)
+Speed 30 ft.
+STR 10 +0 +0  DEX 10 +0 +0  CON 10 +0 +0  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Senses passive Perception 10
+Languages any one
+CR 0 (XP 10; PB +2)
+Traits
+Area Vulnerability. The mob takes double damage from any effect that targets an area.
+Mob Dispersal. When the mob is reduced to 0 hit points, it turns into 5 (1d6 + 2) commoners with 2 hit points.
+Mob. The mob is composed of 10 or more commoners. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The mob can move through any opening large enough for one Medium creature.
+Actions
+Clubs. Melee Weapon Attack: +2 to hit, reach 5 ft., up to two targets. Hit: 10 (4d4) bludgeoning damage, or half damage if the mob is bloodied.
+Stones. Ranged Weapon Attack: +2 to hit, range 10/30 ft., up to two targets. Hit: 10 (4d4) bludgeoning damage, or half damage if the mob is bloodied."#,
+r#"Coralfish
+Small Monstrosity
+AC 12 Initiative +2 (12)
+HP 27 (6d6 + 6)
+Speed 20 ft., swim 40 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 12 +1 +1  INT 2 -4 -4  WIS 12 +1 +1  CHA 5 -3 -3
+Senses darkvision 60 ft., passive Perception 11
+CR 1/2 (XP 100; PB +2)
+Traits
+Aquatic. The coralfish can only breathe underwater.
+Actions
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage, and the target makes a DC 11 Constitution saving throw against being petrified. On a failure, the target is restrained as it begins to turn to a brightly colored statue. A lesser restoration spell ends this effect. If still restrained, the creature must repeat the saving throw at the end of its next turn. On a success, the effect ends. On a failure, the creature is petrified for 24 hours.
+Reactions
+Frenzy (1/Day). When attacked by a creature it can see within 20 feet, the cockatrice moves up to half its Speed and makes a bite attack against that creature."#,
+r#"Corrupted Unicorn
+Large Celestial
+AC 14 Initiative +4 (14)
+HP 85 (9d10 + 36)
+Speed 80 ft.
+STR 20 +5 +5  DEX 18 +4 +4  CON 18 +4 +4  INT 16 +3 +3  WIS 20 +5 +5  CHA 20 +5 +5
+Immunities poison; charmed, paralyzed, poisoned
+Senses darkvision 60 ft., passive Perception 15
+Languages Celestial, Elvish, Sylvan, telepathy 60 ft.
+CR 5 (XP 1,800; PB +3)
+Traits
+Magic Resistance. The unicorn has advantage on saving throws against spells and magical effects.
+Actions
+Multiattack. The unicorn attacks once with its hooves and once with its horn.
+Hooves. Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage.
+Horn. Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 10 (3d6) radiant damage. If the target is a creature and the unicorn moves at least 20 feet straight towards the target before the attack, the target takes an extra 9 (2d8) bludgeoning damage and makes a DC 16 Strength saving throw, falling prone on a failure.
+Trample. The unicorn attacks a prone creature with its hooves.
+Darkness Aura (1/Day). A 15-foot radius area of magical darkness emanates from the unicorn, spreading around corners and moving with it. Darkvision and natural light can't penetrate it. If the darkness overlaps with an area of light created by a 2nd-level spell or lower, the spell creating the light is dispelled. The darkness aura lasts for 10 minutes or until the unicorn takes damage. The aura doesn't hinder the unicorn's sight.
+Grant Boon (3/Day). The unicorn touches a willing creature, including itself, with its horn and grants one of the following boons:
+  Healing: The creature magically regains 21 (6d6) hit points. It is cured of all diseases, and poisons affecting it are neutralized.
+  Luck: During the next 24 hours, the creature can roll a d12 and add the result to one ability check, attack roll, or saving throw after seeing the result.
+  Protection: A glowing mote of light orbits the creature's head. The mote lasts 24 hours. When the creature fails a saving throw, it can use its reaction to expend the mote and succeed on the saving throw.
+  Resolution: The creature is immune to being charmed or frightened for 24 hours."#,
+r#"Cosmopolitan Alchemist
+Medium Humanoid
+AC 14 Initiative +3 (13)
+HP 91 (14d8 + 28)
+Speed 30 ft.
+STR 11 +0 +0  DEX 16 +3 +6  CON 14 +2 +5  INT 19 +4 +4  WIS 14 +2 +5  CHA 13 +1 +1
+Skills Arcana +7, Investigation +7, Nature +7, Perception +5, Insight +5, Sleight of Hand +6
+Resistances fire, poison
+Senses passive Perception 15
+Languages any four
+CR 6 (XP 2,300; PB +3)
+Traits
+Alchemy Schooling. The alchemist gains their proficiency bonus and an expertise die (+1d6) on checks made with alchemist's supplies.
+Crafting. So long as the alchemist has the required components and equipment, they are able to craft potions of up to legendary rarity and other magic items of up to very rare rarity.
+Potion Crafter. The alchemist has the following potions on hand:
+  Potion of climbing: For 1 hour, the drinker gains a climb speed equal to its Speed and has advantage on Athletics checks made to climb.
+  Potion of greater healing (3): Restores 14 (4d4 + 4) hit points.
+  Potion of superior healing: Restores 28 (8d4 + 8) hit points.
+  Potion of water breathing: For 1 hour, the drinker can breathe underwater.
+Actions
+Multiattack. The alchemist attacks twice with their dagger.
+Dagger. Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 10 (3d6) poison damage.
+Bomb (3/Day). The alchemist lobs a bomb at a point they can see within 80 feet. Upon impact, the bomb explodes in a 10-foot radius. Creatures in the area make a DC 15 Dexterity saving throw, taking 24 (7d6) fire damage on a failure or half damage on a success.
+Bonus Actions
+Alter Bomb. The alchemist quickly swaps reagents to change the damage dealt by their next bomb to acid, cold, lightning, poison, or thunder.
+Potion. The alchemist drinks or administers a potion.
+Reactions
+Desperate Drink (1/Day, While Bloodied). When the alchemist is dealt damage, they drink a potion."#,
+r#"Coven Green Hag
+Medium Fey
+AC 14 Initiative +2 (12)
+HP 97 (15d8 + 30)
+Speed 30 ft.
+STR 16 +3 +3  DEX 14 +2 +2  CON 14 +2 +4  INT 14 +2 +2  WIS 14 +2 +4  CHA 16 +3 +3
+Skills Arcana +4, Deception +5, Insight +4, Perception +4, Stealth +4
+Senses darkvision 60 ft., passive Perception 14
+Languages Common, Draconic, Sylvan
+CR 5 (XP 1,800; PB +3)
+Traits
+Amphibious. The hag can breathe air and water.
+Innate Spellcasting. The hag's innate spellcasting ability is Charisma (spell save DC 13). It can innately cast the following spells, requiring no material components:
+  At will: dancing lights, disguise self, invisibility, minor illusion
+  1/day: geas
+Mimicry. The hag can mimic voices and animal sounds. Recognizing the sounds as imitation requires a DC 13 Insight check.
+Actions
+Multiattack. The hag attacks twice with its claws and then uses Hex if not in beast form.
+Beast Form. The hag magically transforms into a Large or smaller beast or back into its true form. While in beast form, it retains its game statistics, can't cast spells, can't use Hex, and can't speak. The hag's Speed increases by 10 feet, and when appropriate to its beast form it gains a climb, fly, or swim speed of 40 feet. Any equipment the hag is wearing or wielding merges into its new form.
+Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.
+Hex (Gaze). A creature within 60 feet that is not already under a hag's hex makes a DC 13 Wisdom saving throw. A creature under an obligation to the hag automatically fails this saving throw. On a failed saving throw, the target is cursed with a magical hex that lasts 30 days. The curse ends early if the target suffers harm from the hag or if the hag ends it as an action. Roll 1d4:
+  1. Charm Hex. The target is charmed by the hag.
+  2. Fear Hex. The target is frightened of the hag.
+  3. Ill Fortune Hex. The hag magically divines the target's activities. Whenever the target attempts a long-duration task such as a craft or downtime activity, the hag can cause the activity to fail.
+  4. Sleep Hex. The target falls unconscious. The curse ends early if the target takes damage or if a creature uses an action to shake it awake.
+Invisibility (2nd-Level; V, S, Concentration). The hag is invisible for 1 hour. The spell ends if the hag attacks, uses Hex, or casts a spell."#,
+r#"Coven Night Hag
+Medium Fey
+AC 17 Initiative +2 (12)
+HP 120 (16d8 + 48)
+Speed 30 ft.
+STR 18 +4 +4  DEX 14 +2 +2  CON 16 +3 +6  INT 16 +3 +3  WIS 14 +2 +5  CHA 16 +3 +3
+Skills Arcana +6, Deception +6, Insight +5, Perception +5, Stealth +5
+Senses darkvision 60 ft., passive Perception 15
+Languages Abyssal, Common, Infernal
+CR 7 (XP 2,900; PB +3)
+Traits
+Curse. A creature touched by the hag's claws is magically cursed for 30 days. While under this curse, the target has disadvantage on attack rolls made against the hag.
+Evil. The hag radiates an Evil aura.
+Magic Resistance. The hag has advantage on saving throws against spells and magical effects.
+Actions
+Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 12 (2d8 + 3) slashing damage, and the target is subject to the hag's Curse trait.
+Sleep Touch. Melee Spell Attack: +5 to hit, reach 5 ft., one creature. Hit: The target falls asleep for 4 hours or until it takes damage or is shaken awake. Once the hag successfully hits a target, it can't make this attack again until it finishes a long rest.
+Shapeshift. The hag magically polymorphs into a Small or Medium humanoid. Equipment it is carrying isn't transformed. It retains its claws in any form. It has no true form and remains in its current form when it dies.
+Planar Travel (3/Day). The hag magically enters the Ethereal Plane from the Material Plane, or vice versa. Alternatively, the hag is magically transported to the Material Plane, Hell, or the Abyss, arriving within 10 miles of its desired destination.
+Nightmare Haunting (1/Day). While on the Ethereal Plane, the hag magically touches a sleeping creature that is under the night hag's Curse and is not protected by a magic circle or protection from evil and good spell or similar magic. As long as the touch persists, the target has terrible nightmares. If the nightmares last for 1 hour, the target gains no benefit from the rest, and its hit point maximum is reduced by 5 (1d10) until the curse ends. If this effect reduces the target's hit points maximum to 0, the target dies and the hag captures its soul. The reduction to the target's hit point maximum lasts until removed by greater restoration or similar magic.
+Bonus Actions
+Fragmentary Dream. The hag creates a terrifying illusion visible only to one creature that it can see within 120 feet. The creature makes a DC 14 Wisdom saving throw. It takes 22 (4d10) psychic damage and becomes frightened until the end of its turn on a failure, or takes half damage on a success.
+Reactions
+Steal Magic (3/Day). When a creature the hag can see within 60 feet casts a spell using a 3rd-level or lower spell slot, the hag attempts to steal its power. The caster makes a DC 14 saving throw using its spellcasting ability. On a failure, the spell fails, and the hag gains 5 (1d10) temporary hit points per level of the spell slot used."#,
+r#"Coven Sea Hag
+Medium Fey
+AC 14 Initiative +1 (11)
+HP 75 (10d8 + 30)
+Speed 30 ft., swim 40 ft.
+STR 16 +3 +3  DEX 12 +1 +1  CON 16 +3 +5  INT 12 +1 +1  WIS 12 +1 +3  CHA 16 +3 +3
+Skills Arcana +3, Deception +5, Insight +3
+Senses darkvision 60 ft., passive Perception 11
+Languages Aquan, Common, Giant
+CR 4 (XP 1,100; PB +2)
+Traits
+Amphibious. The hag can breathe air and water.
+Curse. A creature that makes a bargain with the hag is magically cursed for 30 days. While it is cursed, the target automatically fails saving throws against the hag's scrying and geas spells, and the hag can cast control weather centered on the creature.
+Innate Spellcasting. The hag's innate spellcasting ability is Charisma (spell save DC 13). It can innately cast the following spells, requiring no material components:
+  At will: dancing lights, disguise self
+  1/day: control weather, geas, scrying
+Actions
+Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) slashing damage.
+Death Glare (Gaze). One frightened creature within 30 feet makes a DC 11 Wisdom saving throw. On a failed saving throw, the creature drops to 0 hit points. On a success, the creature takes 7 (2d6) psychic damage.
+Multiattack. The hag attacks twice with its claws.
+Lightning Blast (Recharge 5-6). An 80-foot-long, 5-foot-wide lightning bolt springs from the hag's extended claw. Each creature in the area makes a DC 13 Dexterity saving throw, taking 21 (6d6) lightning damage on a failed save or half damage on a success.
+Bonus Actions
+Horrific Transformation. The hag briefly takes on a terrifying form or reveals its true form. Each creature within 30 feet that can see the hag makes a DC 11 Wisdom saving throw. A creature under the hag's curse automatically fails this saving throw. On a failure, the creature is frightened until the end of its next turn. If a creature's saving throw is successful, it is immune to the hag's Horrific Transformation for 24 hours."#,
+r#"Coven Winter Hag
+Medium Fey
+AC 17 Initiative +3 (13)
+HP 135 (18d8 + 54)
+Speed 30 ft.
+STR 18 +4 +4  DEX 16 +3 +3  CON 16 +3 +6  INT 16 +3 +3  WIS 16 +3 +6  CHA 18 +4 +4
+Skills Arcana +6, Deception +7, Insight +6, Perception +6, Stealth +6
+Resistances cold
+Senses darkvision 60 ft., passive Perception 16
+Languages Common, Draconic, Sylvan
+CR 9 (XP 5,000; PB +4)
+Traits
+Curse. A creature that accepts a gift from the hag is magically cursed for 30 days. While it is cursed, the target automatically fails saving throws against the hag's charm person, geas, and scrying spells, and the hag can cast control weather centered on the creature.
+Icy Travel. The hag is not hindered by cold weather, icy surfaces, snow, wind, or storms. Additionally, the hag and her allies leave no trace when walking on snow or ice.
+Innate Spellcasting. The hag's innate spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components:
+  At will: charm person, dancing lights, invisibility, minor illusion, passwall (ice only)
+  1/day: control weather (extreme cold), geas, scrying
+  1/day each: cone of cold, wall of ice
+Actions
+Multiattack. The hag attacks with its claws and uses Ice Bolt.
+Claws. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage.
+Ice Bolt. Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage, and the target makes a DC 15 Constitution saving throw. A creature under the hag's curse automatically fails this saving throw. On a failure, the creature is restrained as it begins to turn to ice. At the end of the creature's next turn, the creature repeats the saving throw. On a success, the effect ends. On a failure, the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.
+Shapeshift. The hag magically polymorphs into a Small or Medium humanoid or back into its true form. Its statistics are the same in each form. Equipment it is carrying isn't transformed. It retains a streak of white hair in any form. It returns to its true form if it dies.
+Invisibility (2nd-Level; V, S, Concentration). The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.
+Cone of Cold (5th-Level; V, S). Frost blasts from the hag in a 60-foot cone. Each creature in the area makes a DC 15 Constitution saving throw, taking 36 (8d8) cold damage on a failure or half damage on a success.
+Wall of Ice (6th-level; V, S, Concentration). The hag magically creates a wall of ice on a solid surface it can see within 120 feet. The wall is flat, 1 foot thick, and can be up to 50 feet long and 20 feet high. The wall lasts for 10 minutes. Each 10-foot section has AC 12, 30 hit points, vulnerability to fire damage, and immunity to cold, poison, and psychic damage. Destroying a 10-foot section of wall leaves behind a sheet of frigid air in the space the section occupied. A creature moving through the sheet of frigid air for the first time on a turn makes a Constitution saving throw, taking 17 (5d6) cold damage on a failed save or half damage on a success.
+  If the wall enters a creature's space when it appears, the creature is pushed to one side of the wall (hag's choice). The creature then makes a Dexterity saving throw, taking 35 (10d6) cold damage on a failed save or half damage on a success.
+Reactions
+Ice Shield. The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage."#,
+r#"Crime Boss
+Medium Humanoid
+AC 15 Initiative +2 (12)
+HP 127 (15d8 + 60)
+Speed 30 ft.
+STR 18 +4 +4  DEX 14 +2 +2  CON 18 +4 +4  INT 16 +3 +3  WIS 16 +3 +3  CHA 16 +3 +3
+Skills Deception +6, Insight +6, Intimidation +6, Perception +6, Persuasion +6, Stealth +5
+Senses passive Perception 16
+Languages any two
+CR 6 (XP 2,300; PB +3)
+Actions
+Multiattack. The boss attacks three times with their shortsword.
+Shortsword. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage.
+Dagger. Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d4 + 4) piercing damage.
+Mark for Death. The boss targets a creature within 30 feet that can see or hear them. For 1 minute or until the boss threatens a different target, the target takes an extra 7 (2d6) damage whenever the boss hits it with a weapon attack.
+Reactions
+Command Bodyguard. When the boss would be hit by an attack, they command an ally within 5 feet to use its reaction to switch places with the boss. The ally is hit by the attack instead of the boss.
+Offhand Dagger. When missed by an attack, the boss makes a dagger attack."#,
+r#"Crusher
+Large Construct
+AC 20 Initiative -1 (9)
+HP 115 (11d10 + 55)
+Speed 20 ft.
+STR 20 +5 +5  DEX 8 -1 -1  CON 20 +5 +5  INT 1 -5 -5  WIS 6 -2 -2  CHA 1 -5 -5
+Skills Perception +2
+Immunities poison, psychic; blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned
+Senses blindsight 60 ft. (blind beyond that range), passive Perception 12
+CR 10 (XP 5,900; PB +4)
+Traits
+Clockwork Nature. A clockwork doesn't require air, nourishment, or rest, and is immune to disease.
+Immutable Form. The clockwork is immune to any effect that would alter its form.
+Actions
+Crush. The crusher moves up to its Speed in a straight line. While doing so, it can attempt to enter Large or smaller creatures' spaces. Whenever the crusher attempts to enter a creature's space, the creature makes a DC 17 Dexterity or Strength saving throw (the creature's choice). If the creature succeeds at a Strength saving throw, the crusher's movement ends for the turn. If the creature succeeds at a Dexterity saving throw, the creature may use its reaction, if available, to move up to half its Speed without provoking opportunity attacks. The first time on the crusher's turn that it enters a creature's space, the creature is knocked prone and takes 50 (10d8 + 5) bludgeoning damage. A creature is prone while in the crusher's space.
+Ram. Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) bludgeoning damage. If the crusher moves at least 20 feet straight towards the target before the attack, the attack deals an extra 18 (4d8) bludgeoning damage.
+Bonus Actions
+Overclock (Recharge 5-6). The crusher takes the Dash action."#,
+r#"Cult Fanatic
+Medium Humanoid
+AC 12 Initiative +2 (12)
+HP 39 (6d8 + 12)
+Speed 30 ft.
+STR 10 +0 +0  DEX 14 +2 +2  CON 14 +2 +2  INT 10 +0 +0  WIS 14 +2 +4  CHA 14 +2 +2
+Skills Deception +4, Persuasion +4, Religion +2
+Senses passive Perception 12
+Languages any one
+CR 2 (XP 450; PB +2)
+Traits
+Fanatic. The cult fanatic has advantage on saving throws against being charmed or frightened.
+Actions
+Dagger. Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Sacred Flame (Cantrip; V, S). One creature the cult fanatic can see within 60 feet makes a DC 12 Dexterity saving throw, taking 4 (1d8) radiant damage on a failure. This spell ignores cover.
+Command (1st-Level; V). One non-undead creature the cult fanatic can see within 60 feet that can hear and understand them makes a DC 12 Wisdom saving throw. On a failure, the target uses its next turn to grovel (falling prone and then ending its turn).
+Inflict Wounds (1st-Level; V, S). Melee Spell Attack: +4 to hit, reach 5 ft., one creature. Hit: 16 (3d10) necrotic damage.
+Blindness/Deafness (2nd-Level; V). One creature the cult fanatic can see within 30 feet makes a DC 12 Constitution saving throw. On a failure, the creature is blinded or deafened (cult fanatic's choice) for 1 minute. The creature repeats the saving throw at the end of each of its turns, ending the effect on a success.
+Hold Person (2nd-Level; V, S, M, Concentration). One humanoid the cult fanatic can see within 60 feet makes a DC 12 Wisdom saving throw. On a failure, the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on a success."#,
+r#"Cutthroat
+Medium Humanoid
+AC 12 Initiative +2 (12)
+HP 27 (6d8)
+Speed 30 ft.
+STR 10 +0 +0  DEX 14 +2 +4  CON 10 +0 +0  INT 12 +1 +1  WIS 14 +2 +4  CHA 14 +2 +2
+Skills Deception +4, Insight +4, Investigation +3, Perception +4, Persuasion +4, Sleight of Hand +4, Stealth +4
+Senses passive Perception 14
+Languages any two
+CR 1 (XP 200; PB +2)
+Traits
+Sneak Attack (1/Turn). The cutthroat deals an extra 7 (2d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the cutthroat's target is within 5 feet of an ally of the cutthroat while the cutthroat doesn't have disadvantage on the attack.
+Actions
+Shortsword. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.
+Hand Crossbow. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 5 (1d6 + 2) piercing damage.
+Bonus Actions
+Cunning Action. The cutthroat takes the Dash, Disengage, Hide, or Use an Object action.
+Rapid Attack. The cutthroat attacks with their shortsword."#,
+r#"Cyclops
+Huge Giant
+AC 13 Initiative +0 (10)
+HP 126 (11d12 + 55)
+Speed 40 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 20 +5 +5  INT 8 -1 -1  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Animal Handling +3, Survival +3
+Senses passive Perception 10
+Languages Giant
+CR 7 (XP 2,900; PB +3)
+Traits
+Panicked Rage. While a cyclops is frightened and the source of its fear is in sight, it makes attack rolls with advantage instead of disadvantage.
+Poor Depth Perception. The cyclops makes all ranged attacks with disadvantage.
+Actions
+Multiattack. The cyclops makes two melee attacks.
+Club. Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage.
+Rock. Ranged Weapon Attack: +8 to hit, range 120 ft. (see Poor Depth Perception), one target. Hit: 32 (5d10 + 5) bludgeoning damage.
+Bonus Actions
+Thick Skulled (1/Day). The cyclops can end one condition on itself that was imposed through a failed Wisdom saving throw.
+Reactions
+Big Windup. When a creature hits the cyclops with a melee attack, the cyclops readies a powerful strike against its attacker. The cyclops has advantage on the next club attack it makes against the attacker before the end of its next turn."#,
+r#"Cyclops Myrmidon
+Huge Giant
+AC 17 Initiative +0 (10)
+HP 126 (11d12 + 55)
+Speed 40 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 20 +5 +5  INT 8 -1 -1  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Animal Handling +4, Survival +3
+Senses passive Perception 10
+Languages Giant
+CR 10 (XP 5,900; PB +4)
+Traits
+Panicked Rage. While a cyclops is frightened and the source of its fear is in sight, it makes attack rolls with advantage instead of disadvantage.
+Poor Depth Perception. The cyclops makes all ranged attacks with disadvantage.
+Actions
+Multiattack. The cyclops makes two melee attacks.
+Maul. Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 26 (6d6 + 5) bludgeoning damage.
+Rock. Ranged Weapon Attack: +8 to hit, range 120 ft. (see Poor Depth Perception), one target. Hit: 32 (5d10 + 5) bludgeoning damage.
+Bonus Actions
+Thick Skulled (1/Day). The cyclops can end one condition on itself that was imposed through a failed Wisdom saving throw.
+Reactions
+Big Windup. When a creature hits the cyclops with a melee attack, the cyclops readies a powerful strike against its attacker. The cyclops has advantage on the next club attack it makes against the attacker before the end of its next turn."#,
+r#"Dead Man's Fingers
+Medium Plant
+AC 15 Initiative +0 (10)
+HP 190 (20d8 + 100)
+Speed 0 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 20 +5 +5  INT 1 -5 -1  WIS 12 +1 +1  CHA 1 -5 -1
+Immunities blinded, charmed, deafened, fatigue, frightened, prone, restrained, stunned
+Senses blindsight 90 ft. (blind beyond this radius), passive Perception 11
+CR 10 (XP 5,900; PB +4)
+Traits
+Ethereal and Material. The dead man's fingers lives simultaneously on the Ethereal and Material Planes. Its senses extend into both planes, and it can touch and be touched by creatures on both planes.
+Ethereal Shift. When a creature on the Material Plane touches the dead man's fingers or hits it with a melee attack, the creature is magically transported to the Ethereal Plane. The creature can see and hear into both the Ethereal and Material Plane but is unaffected by creatures and objects on the Material Plane. It can be seen as a ghostly form by creatures on the Material Plane. It can move in any direction, with each foot of movement up or down costing 2 feet of movement.
+  If the creature is still on the Ethereal Plane when the dead man's fingers dies, the creature returns to the Material Plane. If this would cause a creature to appear in a space occupied by a solid object or creature, it is shunted to the nearest unoccupied space and takes 10 (3d6) force damage.
+Flammable. After taking fire damage, the dead man's fingers catches fire and takes ongoing 11 (2d10) fire damage if it isn't already suffering ongoing fire damage. It can spend an action or bonus action to extinguish this fire.
+Actions
+Multiattack. The dead man's fingers makes two tendril attacks.
+Tendril (Ethereal or Material Plane). Melee Weapon Attack: +9 to hit, reach 20 ft., one creature. Hit: 10 (1d10 + 5) bludgeoning damage plus 10 (3d6) poison damage. A target on the Material Plane is subject to the Ethereal Shift trait.
+Ethereal Spores (While Bloodied, Ethereal Plane Only). Each creature within 30 feet makes a DC 15 Constitution saving throw, taking 31 (9d6) necrotic damage on a failed save or half damage on a success. A creature reduced to 0 hit points by this damage dies. If a creature killed by this attack remains on the Ethereal Plane for 24 hours, its corpse disintegrates, and a new dead man's fingers sprouts from its place.
+Bonus Actions
+Telekinetic Pull (Ethereal or Material Plane). One creature within 90 feet makes a DC 15 Strength saving throw. On a failure, it is magically pulled up to 60 feet straight towards the dead man's fingers."#,
+r#"Deep Dwarf Soldier
+Medium Humanoid
+AC 16 Initiative +1 (11)
+HP 19 (3d8 + 6)
+Speed 30 ft.
+STR 14 +2 +4  DEX 12 +1 +1  CON 14 +2 +4  INT 10 +0 +0  WIS 10 +0 +0  CHA 10 +0 +0
+Skills Perception +2, Survival +2
+Senses passive Perception 12, darkvision 120 ft.
+Languages any one
+CR 1/2 (XP 100; PB +2)
+Traits
+Deep Dwarf Resistance. The soldier has advantage on saving throws against illusions and to resist being charmed or paralyzed.
+Deep Dwarf Magic. The deep dwarf can innately cast enlarge/reduce (self only, enlarge only) and invisibility (self only) once per long rest without using material components, using Intelligence for their spellcasting ability.
+Actions
+War Pick. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage, or 11 (2d8 + 2) piercing damage if within 5 feet of an ally that is not incapacitated, plus 2 (1d4) damage when Enlarged.
+Enlarge (2nd-Level; V, S, Concentration). The soldier and their equipment grow to Large size for 1 minute. They have advantage on Strength checks and Strength saving throws, and their attacks deal an extra 2 (1d4) damage (included in their War Pick attack).
+Invisibility (2nd-Level; V, S, Concentration). The soldier is invisible for 1 hour. The spell ends if the soldier attacks or casts a spell.
+Heavy Crossbow. Ranged Weapon Attack: +3 to hit, range 100/400 ft., one target. Hit: 6 (1d10 + 1) piercing damage.
+Bonus Actions
+Tactical Movement. Until the end of the soldier's turn, their Speed is halved and their movement doesn't provoke opportunity attacks."#,
+r#"Deep Gnome Scout
+Medium Humanoid
+AC 15 Initiative +3 (13)
+HP 19 (3d8 + 6)
+Speed 30 ft.
+STR 10 +0 +0  DEX 16 +3 +5  CON 14 +2 +2  INT 10 +0 +0  WIS 14 +2 +2  CHA 10 +0 +0
+Skills Nature +2, Perception +4, Stealth +5, Survival +4
+Senses passive Perception 16
+Languages any one
+CR 1/2 (XP 100; PB +2)
+Traits
+Keen Hearing and Sight. The scout has advantage on Perception checks that rely on hearing or sight.
+Camouflage. The scout has advantage on Stealth checks made to hide in rocky terrain.
+Deep Gnome Resistance. The scout has advantage on Intelligence, Wisdom, and Charisma saving throws against magic.
+Deep Gnome Magic. The deep gnome can innately cast blindness/deafness (blindness only), disguise self, and nondetection once per long rest without using material components, using Intelligence for their spellcasting ability.
+Actions
+War Pick. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.
+Blindness (2nd-Level; V). A creature within 30 feet makes a DC 10 Constitution saving throw. On a failure, the target is blinded for 1 minute. It repeats the saving throw at the end of each of its turns, ending the effect on a success."#,
+r#"Demilich
+Tiny Undead
+AC 20 Initiative +7 (17)
+HP 159 (29d4 + 87)
+Speed 0 ft., fly 30 ft. (hover)
+STR 10 +0 +6  DEX 24 +7 +7  CON 16 +3 +9  INT 24 +7 +13  WIS 22 +6 +12  CHA 20 +5 +11
+Skills Arcana +13, Perception +12, Stealth +13
+Immunities necrotic, poison, psychic; damage from nonmagical weapons; charmed, deafened, fatigue, frightened, paralyzed, petrified, poisoned, prone, stunned
+Senses truesight 60 ft., passive Perception 22
+Languages understands the languages it knew in life but doesn't speak
+CR 18 (XP 20,000; PB +6)
+Traits
+Avoidance. If the demilich makes a saving throw against an effect that deals half damage on a success, it takes no damage on a success and half damage on a failure.
+Legendary Resistance (5/Day). If the demilich fails a saving throw, it can choose to succeed instead. When it does so, one of the five tiny warding gems set on its forehead or teeth shatters.
+Undead Nature. A demilich doesn't require air, sustenance, or sleep.
+Actions
+Devour Soul. The demilich targets one creature within 120 feet, forcing it to make a DC 17 Wisdom saving throw. On a success, or if all the large soul gems on the demilich's skull are occupied, the creature takes 40 necrotic damage, and the demilich regains the same number of hit points. If the target fails its saving throw and there is at least one unoccupied soul gem on the demilich's skull, the demilich regains 40 hit points, and the target dies instantly. Its soul is trapped in a soul gem on the demilich's skull, visible as a tiny, creature-shaped mote of light. While its soul is trapped, a creature can't be restored to life by any means. A soul that remains in a soul gem for 30 days is destroyed forever. If the demilich is defeated and a soul gem crushed, the creature is restored to life if its body is within 100 miles. A creature that succeeds on a saving throw against this effect is immune to it for 24 hours.
+  A demilich begins combat with one or two empty soul gems.
+Legendary Actions
+The demilich can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. The demilich regains spent legendary actions at the start of its turn.
+Cranial Transposition. The dust surrounding the demilich falls to the ground. The demilich and a nonmagical, unattended skull within 30 teleport, switching places. Until the demilich moves or attacks, it is indistinguishable from a nonmagical skull, and the dust composing the demilich's wraithlike body doesn't reform around it.
+Dust Storm (Costs 2 Actions). The dust of the demilich's body swirls in a 30-foot radius around the demilich. Each creature in the area makes a DC 17 Constitution saving throw. On a failure, the creature takes 21 (6d6) necrotic damage and is blinded until the end of its next turn. The demilich then moves up to its speed.
+Ringing Laugh (Costs 2 Actions). Each creature within 60 feet that can hear the demilich makes a DC 17 Wisdom saving throw. On a failure, a creature is frightened until the end of its next turn.
+Telekinesis. The demilich targets a Huge or smaller creature or an object weighing up to 1,000 pounds within 60 feet. If the target is a creature, it must succeed on a DC 17 Strength saving throw. Otherwise, the demilich moves the target up to 30 feet in any direction, including up. If another creature or object stops the target's movement, both take 10 (3d6) bludgeoning damage. At the end of this movement, the target falls if it is still in the air, taking falling damage as normal."#,
+r#"Demilich Mastermind
+Tiny Undead
+AC 20 Initiative +7 (17)
+HP 319 (58d4 + 174)
+Speed 0 ft., fly 30 ft. (hover)
+STR 10 +0 +6  DEX 24 +7 +7  CON 16 +3 +9  INT 24 +7 +13  WIS 22 +6 +12  CHA 20 +5 +11
+Skills Arcana +13, Perception +12, Stealth +13
+Immunities necrotic, poison, psychic; damage from nonmagical weapons; charmed, deafened, fatigue, frightened, paralyzed, petrified, poisoned, prone, stunned
+Senses truesight 60 ft., passive Perception 22
+Languages understands the languages it knew in life but doesn't speak
+CR 18 (XP 20,000; PB +6)
+Traits
+Avoidance. If the demilich makes a saving throw against an effect that deals half damage on a success, it takes no damage on a success and half damage on a failure.
+Legendary Resistance (5/Day). If the demilich fails a saving throw, it can choose to succeed instead. When it does so, one of the five tiny warding gems set on its forehead or teeth shatters.
+Undead Nature. A demilich doesn't require air, sustenance, or sleep.
+Actions
+Devour Soul. The demilich targets one creature within 120 feet, forcing it to make a DC 17 Wisdom saving throw. On a success, or if all the large soul gems on the demilich's skull are occupied, the creature takes 40 necrotic damage, and the demilich regains the same number of hit points. If the target fails its saving throw and there is at least one unoccupied soul gem on the demilich's skull, the demilich regains 40 hit points, and the target dies instantly. Its soul is trapped in a soul gem on the demilich's skull, visible as a tiny, creature-shaped mote of light. While its soul is trapped, a creature can't be restored to life by any means. A soul that remains in a soul gem for 30 days is destroyed forever. If the demilich is defeated and a soul gem crushed, the creature is restored to life if its body is within 100 miles. A creature that succeeds on a saving throw against this effect is immune to it for 24 hours.
+  A demilich mastermind begins combat with up to four empty soul gems.
+Reactions
+The demilich mastermind has the following additional reactions, which it can use only while bloodied:
+Reflection Arcane. When the demilich succeeds on a saving throw against a spell targeting it, it forces the spell to also target another creature within 30 feet.
+Skull Shock. When the demilich takes damage from a melee attack, the attacker takes 42 (12d6) lightning damage.
+Legendary Actions
+The demilich can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. The demilich regains spent legendary actions at the start of its turn.
+Cranial Transposition. The dust surrounding the demilich falls to the ground. The demilich and a nonmagical, unattended skull within 30 teleport, switching places. Until the demilich moves or attacks, it is indistinguishable from a nonmagical skull, and the dust composing the demilich's wraithlike body doesn't reform around it.
+Dust Storm (Costs 2 Actions). The dust of the demilich's body swirls in a 30-foot radius around the demilich. Each creature in the area makes a DC 17 Constitution saving throw. On a failure, the creature takes 21 (6d6) necrotic damage and is blinded until the end of its next turn. The demilich then moves up to its speed.
+Ringing Laugh (Costs 2 Actions). Each creature within 60 feet that can hear the demilich makes a DC 17 Wisdom saving throw. On a failure, a creature is frightened until the end of its next turn.
+Telekinesis. The demilich targets a Huge or smaller creature or an object weighing up to 1,000 pounds within 60 feet. If the target is a creature, it must succeed on a DC 17 Strength saving throw. Otherwise, the demilich moves the target up to 30 feet in any direction, including up. If another creature or object stops the target's movement, both take 10 (3d6) bludgeoning damage. At the end of this movement, the target falls if it is still in the air, taking falling damage as normal."#,
+r#"Diplodocus
+Gargantuan Beast
+AC 14 Initiative -1 (9)
+HP 139 (9d20 + 45)
+Speed 30 ft.
+STR 24 +7 +7  DEX 8 -1 -1  CON 20 +5 +5  INT 2 -4 -4  WIS 12 +1 +1  CHA 5 -3 -3
+Senses passive Perception 11
+CR 7 (XP 2,900; PB +3)
+Actions
+Multiattack. The diplodocus makes a stomp attack and a tail attack against two different targets.
+Stomp. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 21 (4d6 + 7) bludgeoning damage.
+Tail. Melee Weapon Attack: +10 to hit, reach 15 ft., one target. Hit: 17 (3d6 + 7) bludgeoning damage. If the target is a Large or smaller creature, it is pushed 10 feet away from the diplodocus and knocked prone."#,
+r#"Dire Centipede
+Large Beast
+AC 13 Initiative +0 (10)
+HP 45 (6d10 + 12)
+Speed 30 ft., climb 30 ft.
+STR 14 +2 +2  DEX 10 +0 +0  CON 12 +1 +1  INT 1 -5 -5  WIS 10 +0 +0  CHA 3 -4 -4
+Senses blindsight 30 ft., passive Perception 10
+CR 2 (XP 450; PB +2)
+Traits
+Spider Climb. The centipede can climb even on difficult surfaces and upside down on ceilings.
+Actions
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage and the target makes a DC 11 Constitution saving throw. On a failure, the target takes 10 (3d6) poison damage and is poisoned for 1 minute. The target is paralyzed while poisoned in this way. The target repeats the saving throw at the end of each of its turns, ending the effect on a success."#,
+r#"Dire Tyrannosaurus Rex
+Huge Beast
+AC 13 Initiative +0 (10)
+HP 253 (22d12 + 110)
+Speed 50 ft.
+STR 22 +6 +6  DEX 10 +0 +0  CON 20 +5 +5  INT 6 -2 -2  WIS 16 +3 +3  CHA 5 -3 -3
+Senses passive Perception 11
+CR 8 (XP 3,900; PB +3)
+Actions
+Multiattack. The tyrannosaurus makes a bite attack and a tail attack against two different targets.
+Bite. Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 25 (3d12 + 6) piercing damage. If the target is a creature, it is grappled (escape DC 17). Until this grapple ends, the tyrannosaurus can't bite a different creature and it has advantage on bite attacks against the grappled creature.
+Tail. Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.
+Bonus Actions
+The dire tyrannosaurus rex has the following additional bonus actions, which it can use only while bloodied:
+Elite Recovery. The dire tyrannosaurus rex ends one negative effect currently affecting it. It can use this bonus action as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Trample. The dire tyrannosaurus rex moves up to its speed in a straight line. It can move through the spaces of Large and smaller creatures. Each of these creatures makes a DC 17 Dexterity saving throw, taking 19 (3d8 + 6) bludgeoning damage and falling prone on a failure.
+Tail Sweep. The dire tyrannosaurus rex makes a tail attack against each creature within 10 feet. A creature hit by an attack makes a DC 17 Strength saving throw, falling prone on a failure.
+Roar (1/Day). Each creature of the dire tyrannosaurus rex's choice within 120 feet that hears its roar makes a DC 14 Charisma saving throw. On a failure, a creature is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success."#,
+r#"Diseased Giant Rat
+Small Beast
+AC 12 Initiative +2 (12)
+HP 7 (2d6)
+Speed 30 ft.
+STR 6 -2 -2  DEX 14 +2 +2  CON 10 +0 +0  INT 2 -4 -4  WIS 10 +0 +0  CHA 4 -3 -3
+Senses darkvision 60 ft., passive Perception 10
+CR 1/8 (XP 25; PB +2)
+Traits
+Keen Smell. The rat has advantage on Perception checks that rely on smell.
+Pack Tactics. The giant rat has advantage on attack rolls against a creature if at least one of the rat's allies is within 5 feet of the creature and not incapacitated.
+Actions
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) piercing damage. Giant rats who dwell in sewers and filth can carry debilitating disease. A creature bitten by a diseased giant rat makes a DC 10 Constitution saving throw or it becomes infected with sewer plague."#,
+r#"Divi
+Large Elemental
+AC 18 Initiative +1 (11)
+HP 172 (15d10 + 90)
+Speed 30 ft., burrow 30 ft., fly 30 ft.
+STR 22 +6 +10  DEX 12 +1 +1  CON 22 +6 +10  INT 12 +1 +5  WIS 14 +2 +6  CHA 14 +2 +6
+Skills Athletics +10, Perception +6
+Resistances acid
+Immunities petrified
+Senses darkvision 120 ft., tremorsense 30 ft., passive Perception 16
+Languages Terran
+CR 11 (XP 7,200; PB +4)
+Traits
+Earth Glide. The divi can burrow through nonmagical, unworked earth and stone without disturbing it.
+Innate Spellcasting. The divi's innate spellcasting ability is Charisma (spell save DC 14). It can innately cast the following spells, requiring no material components:
+  At will: alter self (can assume Medium or Large form), detect magic, stone shape
+  3/day each: creation, move earth, passwall, tongues
+  1/day each: conjure elemental (earth elemental only), plane shift (to Elemental Plane of Earth only)
+Siege Monster. The divi deals double damage to objects and structures.
+Elemental Demise. When a genie dies, its body becomes a mote of elemental energy. This mote might take the form of a glowing chunk of earth, a shard of crystallized air, or an ever-burning ember.
+Actions
+Multiattack. The divi makes two melee attacks.
+Crushing Hand. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage, and the target is grappled (escape DC 18). Until this grapple ends, the divi can't use Crushing Hand on another target and has advantage on Crushing Hand attacks against this target, and the target can't breathe.
+Stone Club. Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (4d8 + 6) bludgeoning damage.
+Quake (Recharge 5-6). Amid deafening rumbling, the ground shakes in a 10-foot radius around a point on an earth or stone surface within 90 feet. The area becomes difficult terrain. Each non-elemental creature in the area makes a DC 18 Constitution saving throw, taking 24 (7d6) thunder damage and falling prone on a failure or taking half damage on a success.
+Bonus Actions
+Stone Wall (1/Day). A permanent stone wall magically rises from an earth or stone surface within 60 feet. The wall is 6 inches thick and can be up to 20 feet high and 30 feet long. If it appears in a creature's space, the creature can choose which side of the wall to move to. Each 10-foot-by-10-foot section of the wall is an object with AC 18 and 30 hit points."#,
+r#"Divi Noble
+Large Elemental
+AC 18 Initiative +1 (11)
+HP 345 (30d10 + 180)
+Speed 30 ft., burrow 30 ft., fly 30 ft.
+STR 22 +6 +10  DEX 12 +1 +1  CON 22 +6 +10  INT 12 +1 +5  WIS 14 +2 +6  CHA 14 +2 +6
+Skills Athletics +10, Perception +6
+Resistances acid
+Immunities petrified
+Senses darkvision 120 ft., tremorsense 30 ft., passive Perception 16
+Languages Terran
+CR 11 (XP 7,200; PB +4)
+Traits
+Earth Glide. The divi can burrow through nonmagical, unworked earth and stone without disturbing it.
+Innate Spellcasting. The divi's innate spellcasting ability is Charisma (spell save DC 14). It can innately cast the following spells, requiring no material components:
+  At will: alter self (can assume Medium or Large form), detect magic, stone shape
+  3/day each: creation, move earth, passwall, tongues
+  1/day each: conjure elemental (earth elemental only), plane shift (to Elemental Plane of Earth only)
+Siege Monster. The divi deals double damage to objects and structures.
+Elemental Demise. When a genie dies, its body becomes a mote of elemental energy. This mote might take the form of a glowing chunk of earth, a shard of crystallized air, or an ever-burning ember.
+Elite Recovery. At the end of each of its turns while bloodied, the divi noble ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Magic Resistance. While bloodied, the divi noble has advantage on saving throws against spells and magical effects.
+Wish. Three times per year, the divi noble can cast wish for a mortal, using no material components.
+Actions
+Multiattack. The divi makes two melee attacks.
+Crushing Hand. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage, and the target is grappled (escape DC 18). Until this grapple ends, the divi can't use Crushing Hand on another target and has advantage on Crushing Hand attacks against this target, and the target can't breathe.
+Stone Club. Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (4d8 + 6) bludgeoning damage.
+Quake (Recharge 5-6). Amid deafening rumbling, the ground shakes in a 10-foot radius around a point on an earth or stone surface within 90 feet. The area becomes difficult terrain. Each non-elemental creature in the area makes a DC 18 Constitution saving throw, taking 24 (7d6) thunder damage and falling prone on a failure or taking half damage on a success.
+Bonus Actions
+Stone Wall (1/Day). A permanent stone wall magically rises from an earth or stone surface within 60 feet. The wall is 6 inches thick and can be up to 20 feet high and 30 feet long. If it appears in a creature's space, the creature can choose which side of the wall to move to. Each 10-foot-by-10-foot section of the wall is an object with AC 18 and 30 hit points.
+  The divi noble has the following additional bonus actions, which it can use only while bloodied:
+Quake. The divi uses Quake.
+Meteor Fall (1/Day). Dozens of rocks fall from the sky or ceiling. Each creature of the divi's choice within 120 feet makes a DC 18 Constitution saving throw, taking 49 (14d6) bludgeoning damage on a failure or half damage on a success."#,
+r#"Djinni Noble
+Large Elemental
+AC 16 Initiative +6 (16)
+HP 344 (30d10 + 180)
+Speed 30 ft., fly 90 ft (hover).
+STR 18 +4 +4  DEX 22 +6 +10  CON 22 +6 +6  INT 14 +2 +6  WIS 16 +3 +7  CHA 20 +5 +9
+Skills Acrobatics +10, Insight +7, Perception +7
+Resistances lightning, thunder
+Senses darkvision 120 ft., passive Perception 17
+Languages Auran
+CR 11 (XP 7,200; PB +4)
+Traits
+Innate Spellcasting. The djinni's innate spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components:
+  At will: alter self (can assume Medium or Large form), detect magic, wind wall
+  3/day each: creation, major image, tongues, wind walk
+  1/day each: conjure elemental (air elemental only), control weather, create food and water (10 supply), plane shift (to Elemental Plane of Air only)
+Elemental Demise. When a genie dies, its body becomes a mote of elemental energy. This mote might take the form of a glowing chunk of earth, a shard of crystallized air, or an ever-burning ember.
+Elite Recovery. At the end of each of its turns while bloodied, the djinni noble ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.
+Magic Resistance. While bloodied, the djinni noble has advantage on saving throws against spells and magical effects.
+Wish. Three times per year, the djinni noble can cast wish for a mortal, using no material components.
+Actions
+Multiattack. The djinni makes three scimitar attacks.
+Scimitar. Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.
+Lightning Blast. Ranged Spell Attack: +9 to hit, range 90 ft., one target. Hit: 35 (10d6) lightning damage.
+Scimitar Sweep (1/Day, Giant Form Only). The djinn makes a scimitar attack against each creature of its choice within its reach.
+Bonus Actions
+Giant Form (1/Day, While Not Bloodied). The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.
+Whirlwind (1/Day). A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creature's space. If the whirlwind appears in another creature's space, or when it enters a creature's space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.
+  As a bonus action, the djinni can move the whirlwind up to 30 feet, moving a restrained creature with it. The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.
+Reactions
+The djinni noble has the following additional reactions, which it can use only while bloodied:
+Answering Scimitar. When a creature within 5 feet that the djinni can see misses the djinni noble with a melee attack, the djinni may make a scimitar attack against its attacker. The djinni then flies up to its Speed without provoking opportunity attacks. At the end of this movement, the djinni can make a second scimitar attack.
+Lightning Blast. When the djinni noble takes damage, it uses Lightning Blast."#,
+r#"Dragon Cultist
+Medium Humanoid
+AC 12 Initiative +2 (12)
+HP 39 (6d8 + 12)
+Speed 30 ft.
+STR 10 +0 +0  DEX 14 +2 +2  CON 14 +2 +2  INT 10 +0 +0  WIS 14 +2 +4  CHA 14 +2 +2
+Skills Deception +4, Persuasion +4, Religion +2
+Senses passive Perception 12
+Languages any one
+CR 2 (XP 450; PB +2)
+Traits
+Fanatic. The cult fanatic has advantage on saving throws against being charmed or frightened.
+Immunity. A dragon cultist is immune to one damage type dealt by their draconic master's breath weapon.
+Actions
+Dagger. Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.
+Sacred Flame (Cantrip; V, S). One creature the cult fanatic can see within 60 feet makes a DC 12 Dexterity saving throw, taking 4 (1d8) radiant damage on a failure. This spell ignores cover.
+Command (1st-Level; V). One non-undead creature the cult fanatic can see within 60 feet that can hear and understand them makes a DC 12 Wisdom saving throw. On a failure, the target uses its next turn to grovel (falling prone and then ending its turn).
+Inflict Wounds (1st-Level; V, S). Melee Spell Attack: +4 to hit, reach 5 ft., one creature. Hit: 16 (3d10) necrotic damage.
+Blindness/Deafness (2nd-Level; V). One creature the cult fanatic can see within 30 feet makes a DC 12 Constitution saving throw. On a failure, the creature is blinded or deafened (cult fanatic's choice) for 1 minute. The creature repeats the saving throw at the end of each of its turns, ending the effect on a success.
+Hold Person (2nd-Level; V, S, M, Concentration). One humanoid the cult fanatic can see within 60 feet makes a DC 12 Wisdom saving throw. On a failure, the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on a success."#,
+r#"Dragonbound Warrior
+Medium Humanoid
+AC 13 Initiative +1 (11)
+HP 11 (2d8 + 2)
+Speed 30 ft.
+STR 12 +1 +1  DEX 12 +1 +1  CON 12 +1 +1  INT 10 +0 +0  WIS 14 +2 +2  CHA 10 +0 +0
+Skills Athletics +3, Stealth +3, Perception +4, Survival +4
+Senses passive Perception 14
+Languages any one
+CR 1/4 (XP 50; PB +2)
+Traits
+Draconic Resistance. The warrior is resistant to one damage type dealt by their draconic master's breath weapon.
+Draconic Smite. The warrior's weapon attacks deal an additional (1d6) damage of one damage type dealt by their draconic master's breath weapon.
+Actions
+Spear. Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage."#,
+r#"Drainpipe Gargoyle
+Medium Elemental
+AC 15 Initiative +0 (10)
+HP 45 (6d8 + 18)
+Speed 30 ft., fly 60 ft.
+STR 14 +2 +4  DEX 10 +0 +0  CON 16 +3 +5  INT 8 -1 -1  WIS 14 +2 +2  CHA 8 -1 -1
+Skills Perception +4
+Resistances piercing and slashing damage from nonmagical, non-adamantine weapons
+Immunities poison; fatigue, petrified, poisoned, unconscious
+Senses darkvision 60 ft., passive Perception 14
+Languages Terran
+CR 2 (XP 450; PB +2)
+Traits
+False Appearance. While motionless, the gargoyle is indistinguishable from a normal statue.
+Elemental Nature. Gargoyles don't require air, sustenance, or sleep.
+Actions
+Multiattack. The gargoyle attacks with its bite and its claws.
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.
+Claws. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage, or 9 (2d6 + 2) slashing damage if the gargoyle started its turn at least 20 feet above the target.
+Rock. Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage.
+Spit (Recharge 5-6). The gargoyle spits a steam of water 5 feet wide and 30 feet long. Each creature in the area makes a DC 12 Strength saving throw, taking 10 (3d6) bludgeoning damage and being pushed up to 15 feet from the gargoyle on a failure. On a success, a creature takes half damage."#,
+r#"Dread Knight
+Medium Undead
+AC 18 Initiative +3 (13)
+HP 262 (25d8 + 150)
+Speed 30 ft.
+STR 22 +6 +6  DEX 16 +3 +9  CON 22 +6 +12  INT 14 +2 +8  WIS 18 +4 +10  CHA 20 +5 +11
+Skills History +8, Intimidation +11, Perception +10
+Immunities cold, fire, necrotic, poison; charmed, fatigue, frightened, poisoned, stunned
+Senses truesight 60 ft., passive Perception 20
+Languages the languages it knew in life
+CR 19 (XP 22,000; PB +6)
+Traits
+Undead Nature. A dread knight doesn't require air, sustenance, or sleep.
+Unholy Aura. The dread knight and allies within 30 feet have advantage on saving throws against spells and other magic effects and against features that turn undead. Other creatures of the dread knight's choice within 30 feet have disadvantage on saving throws against spells and other magic effects.
+Actions
+Cursed Greatsword. Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 14 (4d6) necrotic damage, and the target's hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if its hit point maximum is reduced to 0.
+Fire Blast (1/Day). A fiery mote streaks from the dread knight's finger to a point within 120 feet and blossoms into a 20-foot-radius sphere of black fire which spreads around corners. Each creature within the area makes a DC 16 Dexterity saving throw, taking 63 (18d6) fire damage on a failed saving throw or half damage on a success. This damage ignores fire resistance and treats immunity to fire damage as fire resistance.
+Ice Wall (1/Day). The dread knight magically creates a wall of ice on a solid surface it can see within 60 feet. The wall is flat, 1 foot thick, and can be up to 50 feet long and 15 feet high. The wall lasts for 1 minute or until destroyed. Each 10-foot section has AC 12, 30 hit points, vulnerability to fire damage, and immunity to cold, necrotic, poison, and psychic damage.
+  If the wall enters a creature's space when it appears, the creature is pushed to one side of the wall (creature's choice). The creature then makes a DC 16 Dexterity saving throw, taking 49 (14d6) cold damage on a successful save or half damage on a success.
+Soul Wrack (1/Day). A creature within 60 feet makes a DC 16 Constitution saving throw, taking 70 (20d6) necrotic damage and falling prone on a failed save or taking half damage on a success.
+Summon Fiendish Steed (1/Day). A fell nightmare or wyvern magically appears in an empty space within 5 feet. The steed follows the dread knight's commands and acts on its turn. It may attack on the turn on which it is summoned. It remains until the dread knight dismisses it as an action or it is killed.
+Bonus Actions
+Cursed Greatsword. The dread knight makes a cursed greatsword attack.
+Break Magic. The dread knight ends all spell effects created by a 5th-level or lower spell slot on a creature, object, or point within 30 feet."#,
+r#"Dread Knight Champion
+Medium Undead
+AC 18 Initiative +3 (13)
+HP 346 (33d8 + 198)
+Speed 30 ft.
+STR 22 +6 +6  DEX 16 +3 +9  CON 22 +6 +12  INT 14 +2 +8  WIS 18 +4 +10  CHA 20 +5 +11
+Skills History +8, Intimidation +11, Perception +10
+Immunities cold, fire, necrotic, poison; charmed, fatigue, frightened, poisoned, stunned
+Senses truesight 60 ft., passive Perception 20
+Languages the languages it knew in life
+CR 23 (XP 50,000; PB +7)
+Traits
+Undead Nature. A dread knight doesn't require air, sustenance, or sleep.
+Unholy Aura. The dread knight and allies within 30 feet have advantage on saving throws against spells and other magic effects and against features that turn undead. Other creatures of the dread knight's choice within 30 feet have disadvantage on saving throws against spells and other magic effects.
+Legion. The dread knight's sword is a +3 greatsword that grants a +3 bonus to attack and damage rolls when it attacks with its cursed greatsword. A humanoid killed by damage from this sword rises the next dusk as a zombie. While attuned to the sword, the dread knight can use a bonus action to command zombies created in this way.
+Actions
+Cursed Greatsword. Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 14 (4d6) necrotic damage, and the target's hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if its hit point maximum is reduced to 0.
+Fire Blast (1/Day). A fiery mote streaks from the dread knight's finger to a point within 120 feet and blossoms into a 20-foot-radius sphere of black fire which spreads around corners. Each creature within the area makes a DC 16 Dexterity saving throw, taking 63 (18d6) fire damage on a failed saving throw or half damage on a success. This damage ignores fire resistance and treats immunity to fire damage as fire resistance.
+Ice Wall (1/Day). The dread knight magically creates a wall of ice on a solid surface it can see within 60 feet. The wall is flat, 1 foot thick, and can be up to 50 feet long and 15 feet high. The wall lasts for 1 minute or until destroyed. Each 10-foot section has AC 12, 30 hit points, vulnerability to fire damage, and immunity to cold, necrotic, poison, and psychic damage.
+  If the wall enters a creature's space when it appears, the creature is pushed to one side of the wall (creature's choice). The creature then makes a DC 16 Dexterity saving throw, taking 49 (14d6) cold damage on a successful save or half damage on a success.
+Soul Wrack (1/Day). A creature within 60 feet makes a DC 16 Constitution saving throw, taking 70 (20d6) necrotic damage and falling prone on a failed save or taking half damage on a success.
+Summon Fiendish Steed (1/Day). A fell nightmare or wyvern magically appears in an empty space within 5 feet. The steed follows the dread knight's commands and acts on its turn. It may attack on the turn on which it is summoned. It remains until the dread knight dismisses it as an action or it is killed.
+Bonus Actions
+Cursed Greatsword. The dread knight makes a cursed greatsword attack.
+Break Magic. The dread knight ends all spell effects created by a 5th-level or lower spell slot on a creature, object, or point within 30 feet."#,
+r#"Dread Troll
+Large Giant
+AC 15 Initiative +1 (11)
+HP 105 (10d10 + 50)
+Speed 40 ft.
+STR 18 +4 +4  DEX 12 +1 +1  CON 20 +5 +5  INT 8 -1 -1  WIS 12 +1 +1  CHA 8 -1 -1
+Skills Stealth +4
+Senses darkvision 60 ft., passive Perception 11
+Languages Giant
+CR 7 (XP 2,900; PB +3)
+Traits
+Keen Smell. The troll has advantage on Perception checks that rely on smell.
+Regeneration. The troll regains 10 hit points at the start of its turn. If the troll takes acid or fire damage, this trait doesn't function on its next turn. The troll dies only if it starts its turn with 0 hit points and doesn't regenerate.
+Severed Limbs. If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the troll's Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:
+  1-4: Arm. If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.
+  5-6: Head. If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.
+Actions
+Multiattack. The troll makes two bite attacks and three claw attacks."#,
+r#"Drop Bear
+Large Beast
+AC 12 Initiative +0 (10)
+HP 42 (5d10 + 15)
+Speed 40 ft., climb 40 ft.
+STR 20 +5 +5  DEX 10 +0 +0  CON 16 +3 +3  INT 2 -4 -4  WIS 12 +1 +1  CHA 4 -3 -3
+Skills Perception +3
+Senses passive Perception 13
+CR 3 (XP 700; PB +2)
+Traits
+Keen Smell. The bear has advantage on Perception checks that rely on smell.
+Stealthy. The drop bear has advantage on Stealth checks in forested areas.
+Drop. The drop bear takes no damage from falling 40 feet or fewer and deals an extra 7 (2d6) damage when it hits with an attack after falling at least 20 feet. A creature that takes this extra damage is knocked prone.
+Actions
+Multiattack. The bear makes two melee attacks.
+Bite. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 9 (1d8+5) piercing damage.
+Claws. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until this grapple ends, the bear can't attack a different target with its claws."#,
+r#"Duelist
+Medium Humanoid
+AC 16 Initiative +4 (14)
+HP 90 (12d8 + 36)
+Speed 40 ft.
+STR 18 +4 +7  DEX 18 +4 +7  CON 16 +3 +6  INT 10 +0 +0  WIS 12 +1 +4  CHA 14 +2 +2
+Skills Athletics +7, Intimidation +5, Perception +4, Stealth +7, Survival +4
+Senses passive Perception 14
+Languages any one
+CR 5 (XP 1,800; PB +3)
+Actions
+Multiattack. The warrior attacks twice.
+Rapier. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.
+Reactions
+Riposte. When the duelist is missed by a melee attack by an attacker they can see within 5 feet, the duelist makes a rapier attack against the attacker with advantage."#,
+]
