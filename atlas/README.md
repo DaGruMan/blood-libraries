@@ -5,7 +5,7 @@ Maps of dungeons, towns and regions, drawn from a seed.
 ```blood
 let m = atlas.draw("town", 42)        // a kind from atlas.KINDS
 let file = m.to_svg(m.name)           // a whole SVG file
-let notes = m.legend()                // "1. The market hall. ..." and so on
+let notes = m.legend()                // "1. Ironmoor square. The statue has lost its head twice. ..."
 ```
 
 | Dungeon | Town | Region |

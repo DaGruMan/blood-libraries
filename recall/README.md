@@ -3,7 +3,7 @@
 Asks a question of a pile of notes, and gives back the passages that answer it best.
 
 ```blood
-let docs = [
+let docs: Vec<recall.Doc> = [
     recall.Doc { about: "The car", text: "We sold the old van in March. The buyer paid cash." },
     recall.Doc { about: "Kitchen", text: "The tap drips. Nora repaired it twice." },
 ]

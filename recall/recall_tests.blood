@@ -52,7 +52,7 @@ fn story() -> Vec<Doc> {
     [
         Doc { text: "On the road they met a boy who sold them a map. His name was Pip.", from: 1, to: 1, dated: true },
         Doc { text: "A girl at the harbor asked for help. Her name was Wren.", from: 3, to: 3, dated: true },
-        Doc { about: "Hob Tanner", text: "Smith in Dunford.", from: 1, to: 3 },
+        Doc { about: "Hob Tanner", text: "Smith in Oakstead.", from: 1, to: 3 },
     ]
 }
 
