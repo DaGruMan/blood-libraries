@@ -25,5 +25,5 @@ try atlas 'assert atlas.draw("town", 42).to_svg("x").starts_with("<svg")'
 try tabletop 'assert tabletop.budget([3, 3, 3, 4], .Moderate) == 1050'
 try srd 'assert srd.names().len() == 330 && srd.creature("Lich") is .Some(_)'
 try ogl 'assert ogl.names().len() == 297 && ogl.creature("Divi") is .Some(_)'
-try pdfform 'assert (pdfform.read(std.bytes.of_str("no PDF").view_of()) catch { pdfform.Trouble.Unreadable => [], _ => [pdfform.Field { name: "", value: "", page: 0, left: 0.0, bottom: 0.0 }] }).is_empty()'
+try pdfform 'assert pdfform.decode(std.bytes.of_str("plain").view_of()) == "plain"'
 echo "Every library can be added and used."
