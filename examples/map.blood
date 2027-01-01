@@ -1,0 +1,13 @@
+/// Writes a map as an SVG file: blood run examples.map.main -- town 42 > town.svg
+namespace examples.map
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let kind = if args.is_empty() { "town" } else { args[0].clone() }
+        let seed = if args.len() < 2 { 42 } else { std.num.parse_u64(args[1]) ?? 42 }
+        let m = atlas.draw(kind, seed)
+        std.sys.Stdio.write_out(m.to_svg(m.name))?
+        std.sys.Stdio.eprintln("${m.name}. ${m.about}\n${m.legend()}")
+    }
+}

@@ -1,0 +1,10 @@
+/// Saves what someone is writing, as they write it, from a blood-web page.
+Package {
+    name: "drafts"
+    version: "0.1.0"
+    src: "."
+    caps: []
+    deps: [
+        Dep { name: "web", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "3d09b9d3a2099c84f9745422fa05c2d1a091cdfa", path: "pkg/web" } }
+    ]
+}

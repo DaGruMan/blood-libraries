@@ -1,0 +1,22 @@
+/// Asks a question of a few notes: blood run examples.ask.main -- "who bought the car?"
+namespace examples.ask
+
+const NOTES: Vec<(str, str)> = [
+    ("The car", "We sold the old van in March. The buyer, a Ms. Lindqvist, paid cash and never sent the papers back."),
+    ("Kitchen", "The tap drips. Nora repaired it twice. It still drips at night."),
+    ("The flat", "The lease runs out on 30 June. Mr. Okafor wants two months of notice."),
+    ("Garden", "Planted beans along the fence. The foxes are back."),
+]
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let question = if args.is_empty() { "when does our tenancy end?" } else { std.text.join(args, " ") }
+        let docs: Vec<recall.Doc> = []
+        for n in NOTES { docs.push(recall.Doc { about: n.0.clone(), text: n.1.clone() }) }
+        let found = recall.search(docs, recall.read(question, recall.Words.english()), 2)
+        std.sys.Stdio.write_out("$question\n")?
+        if found.is_empty() { std.sys.Stdio.write_out("  Nothing in the notes about that.\n")? }
+        for f in found { std.sys.Stdio.write_out("  ${f.covered}%  ${NOTES[f.doc].0}: ${f.quote}\n")? }
+    }
+}

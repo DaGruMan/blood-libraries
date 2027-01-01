@@ -1,0 +1,7 @@
+/// Small programs that use the libraries.
+Package {
+    name: "examples"
+    src: "."
+    caps: [.Stdio, .Env]
+    deps: [Dep { name: "atlas" }, Dep { name: "folk" }, Dep { name: "mentions" }, Dep { name: "recall" }, Dep { name: "rolls" }]
+}

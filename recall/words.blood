@@ -1,0 +1,142 @@
+namespace recall
+
+/// What [[read]] knows about language. Start from [[Words.english]] or [[Words.fantasy]], or write
+/// your own for another language.
+pub struct Words {
+    /// Each line is words that count as the same, with spaces between them.
+    pub alike: Vec<str>,
+    /// Words that say nothing about what is being looked for, such as "the" and "who".
+    pub silent: Vec<str>,
+    /// What your texts are numbered by, in the singular: "session", "chapter", "meeting". With one
+    /// of these, "last session", "in chapter 3" and "at the beginning" say when to look. Without
+    /// any, those are words like all others.
+    pub periods: Vec<str> = [],
+}
+
+priv const SILENT: str = "a an the and or but if of to in on at by for from with about into out up down off over under than then so as is are was were be been being am do does did done has have had having will would could should can may might must i me my we us our you your ye he him his she her hers they them their it its this that these those there here what who whom whose which where when why how again also just ever never really actually some any all each every one ones someone somebody anyone anybody something anything name names named call calls called remember recall tell know happen happens happened thing things stuff time times back get got give gave go went come came s t d ll re ve m don didn doesn isn wasn not no yes please very kind sort exactly across use make made say said says"
+
+priv const EVERYDAY: Vec<str> = [
+    "kid child children boy girl youth lad lass orphan infant baby toddler teenager youngster son daughter",
+    "man guy fellow bloke gentleman",
+    "woman lady",
+    "die died dead death dying perish killed kill slain slay murder murdered",
+    "pub bar tavern inn",
+    "own owns owner keeper proprietor",
+    "money cash payment coin coins funds",
+    "owe owes owed debt debts",
+    "pay paid payment cost charge charged price fee toll",
+    "blind sight eye eyes",
+    "lead leads led leader boss chief head manager captain founder",
+    "secret secretly hidden hide hiding",
+    "burn burned burnt fire arson flame flames blaze",
+    "steal steals stole stolen thief thieves rob robbed robber theft pickpocket burgle burglar",
+    "merchant trader shopkeeper seller vendor shop store",
+    "letter note message email mail",
+    "fight fought fighting battle battled attack attacked hit",
+    "meet met meeting meets encounter encountered found find finds met bumped stumbled discovered joined",
+    "flower flowers blossom bloom rose",
+    "home house flat apartment",
+    "wear wears wore worn dressed clothes outfit",
+    "sick ill disease fever",
+    "old elder elderly ancient",
+    "brother sister sibling",
+    "father mother parent parents mom dad mum",
+    "wife husband spouse married marry wedding",
+    "jewel gem stone gemstone",
+    "door gate entrance",
+    "promise promised swear swore vow deal agreed agreement",
+    "favor favour",
+    "gift gave present",
+    "angry furious mad temper hates hate",
+    "scared afraid fear fears frightened",
+    "lie lies lied lying liar liars",
+    "drink drinks ale beer wine",
+    "start started begin began beginning",
+    "escape escaped fled flee",
+    "close closed shut seal sealed block blocked boarded",
+    "stay staying stayed sleep slept lodging room rooms hotel",
+    "doctor physician pharmacist chemist",
+    "cure heal healed remedy treatment",
+    "want wants demand demanded asks",
+    "cook chef baker",
+    "river stream creek",
+    "road path trail",
+    "clue clues evidence",
+    "car cars vehicle vehicles automobile auto van truck lorry",
+    "phone telephone mobile call called rang",
+    "buy buys bought purchase purchased order ordered",
+    "sell sells sold sale",
+    "job work employment position role",
+    "rent rented lease tenancy landlord tenant",
+    "bug fault error defect problem issue trouble",
+    "fix fixed repair repaired mend mended solve solved",
+    "delete deleted remove removed erase erased",
+    "picture photo photograph image",
+    "holiday vacation trip journey travel",
+    "end ends ended finish finished stop stopped expire expires expired",
+    "big large huge",
+    "small little tiny",
+    "choose chose chosen pick picked decide decided decision",
+]
+
+/// For stories and games with castles in them.
+priv const FANTASY: Vec<str> = [
+    "gold coin coins crowns silver money debt",
+    "innkeeper keeper owner",
+    "alehouse taproom tavern inn pub",
+    "ruler rule ruled commander master leader",
+    "ambush ambushed combat attack attacked battle",
+    "bandit bandits robber thief",
+    "urchin orphan child",
+    "apothecary healer doctor",
+    "servant maid butler",
+    "spy spies informant",
+    "plague disease",
+    "oath vow promise",
+    "guard sergeant soldier sentry watchman watch constable",
+    "donkey mule horse pony mount steed",
+    "witch hag crone",
+    "wizard mage sorcerer sorceress warlock magician spellcaster",
+    "priest priestess cleric nun monk abbess abbot bishop",
+    "king queen prince princess monarch emperor empress",
+    "duke duchess lord lady baron baroness count countess noble nobles",
+    "monster monsters creature beast",
+    "town city village settlement hamlet",
+    "ship boat vessel ferry sloop",
+    "sword blade dagger knife weapon axe",
+    "forest wood woods grove",
+    "castle keep fort fortress tower citadel",
+    "jail prison cell dungeon gaol arrested imprisoned locked",
+    "gather meet meets hideout base",
+    "impostor imposter double fake false impersonator replaced disguised",
+    "bird crow raven owl hawk",
+    "pet familiar companion animal",
+    "visitor visitors stranger strangers foreigner outsider traveler traveller guest",
+    "grave graves tomb crypt buried burial cemetery graveyard headstone",
+    "poison poisoned venom",
+    "map chart",
+    "magic magical enchanted cursed spell",
+    "trap trapped snare",
+    "curse cursed hex",
+    "god goddess deity",
+    "ghost ghosts spirit spirits haunted haunt",
+    "dragon wyrm drake",
+    "smith blacksmith armorer armourer",
+    "assassin killer murderer",
+    "cave cavern grotto",
+    "reward bounty prize",
+    "prophecy vision omen",
+]
+
+/// Everyday English.
+pub fn Words.english() -> Words {
+    Words { alike: EVERYDAY.clone(), silent: SILENT.split(" ") }
+}
+
+/// Everyday English with witches, castles and dragons, for stories and games.
+pub fn Words.fantasy() -> Words {
+    let w = Words.english()
+    for line in FANTASY { w.alike.push(line.clone()) }
+    for s in ["campaign", "party", "character", "characters", "guys"] { w.silent.push(s.clone()) }
+    w
+}

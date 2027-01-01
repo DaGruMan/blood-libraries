@@ -1,0 +1,80 @@
+/// Points spread out evenly but not in rows, the way trees and stars should be.
+namespace rolls
+
+/// How often to try for a neighbor before giving up on a point. More would fill gaps better.
+priv const TRIES: u64 = 30
+/// The same, for tries that land off the map or at the wrong distance. They say nothing about how
+/// full it is there, and on a narrow map most are like that.
+priv const MISSES: u64 = 400
+/// Most cells to keep track of, so that a tiny gap on a huge map can't take all memory.
+priv const MOST_CELLS: u64 = 4_000_000
+
+/// Points from (0, 0) up to, but not including, (`width`, `height`), none closer together than
+/// `gap`, and with no room left for many more (Bridson's Poisson disk sampling). Whole numbers
+/// only, so a seed gives the same points on every computer. Empty if a side or the gap is 0, a
+/// side is over a million, or the gap is so small that there would be millions of points.
+pub fn scatter(mut rng: std.rand.Rng, width: u64, height: u64, gap: u64) -> Vec<(i64, i64)> {
+    let out: Vec<(i64, i64)> = []
+    if width == 0 || height == 0 || gap == 0 || width > 1_000_000 || height > 1_000_000 { return out }
+    // Two points on the biggest map are never further apart than this.
+    let apart = std.num.min(gap, 2_000_000)
+    // A cell's diagonal is shorter than the gap, so a cell holds one point at most.
+    let size = std.num.max(apart * 1000 / 1415, 1)
+    let cols = (width - 1) / size + 1
+    let rows = (height - 1) / size + 1
+    if cols * rows > MOST_CELLS { return out }
+    let grid: Vec<u64> = Vec.filled(cols * rows, 0)
+    let far = apart.to_i64()
+    let open: Vec<u64> = []
+    let p = (rng.below(std.num.max(width, 1)).to_i64(), rng.below(std.num.max(height, 1)).to_i64())
+    out.push(p)
+    grid[p.1.to_u64() / size * cols + p.0.to_u64() / size] = 1
+    open.push(0)
+    while !open.is_empty() {
+        let k = rng.below(std.num.max(open.len(), 1))
+        let from = out[open[k]]
+        let found = false
+        let tries: u64 = 0
+        for _t in 0..MISSES {
+            let dx = rng.range_i64(-2 * far, 2 * far + 1)
+            let dy = rng.range_i64(-2 * far, 2 * far + 1)
+            let d = dx * dx + dy * dy
+            if d < far * far || d > 4 * far * far { continue }
+            let x = from.0 + dx
+            let y = from.1 + dy
+            if x < 0 || y < 0 || x >= width.to_i64() || y >= height.to_i64() { continue }
+            tries += 1
+            if tries > TRIES { break }
+            if crowded(out, grid, cols, rows, size, far, x, y) { continue }
+            out.push((x, y))
+            grid[y.to_u64() / size * cols + x.to_u64() / size] = out.len()
+            open.push(out.len() - 1)
+            found = true
+            break
+        }
+        if !found {
+            open[k] = open[open.len() - 1]
+            open.truncate(open.len() - 1)
+        }
+    }
+    out
+}
+
+/// Some point is closer to (x, y) than `far`.
+priv fn crowded(points: Vec<(i64, i64)>, grid: Vec<u64>, cols: u64, rows: u64, size: u64, far: i64, x: i64, y: i64) -> bool {
+    // Cells may be much smaller than the gap when it is only a few units wide.
+    let reach = (far.to_u64() + size - 1) / size
+    let cx = x.to_u64() / size
+    let cy = y.to_u64() / size
+    for gy in (if cy > reach { cy - reach } else { 0 })..std.num.min(cy + reach + 1, rows) {
+        for gx in (if cx > reach { cx - reach } else { 0 })..std.num.min(cx + reach + 1, cols) {
+            let n = grid[gy * cols + gx]
+            if n == 0 { continue }
+            let p = points[n - 1]
+            let dx = p.0 - x
+            let dy = p.1 - y
+            if dx * dx + dy * dy < far * far { return true }
+        }
+    }
+    false
+}

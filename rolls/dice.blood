@@ -1,0 +1,145 @@
+/// Dice the way players write them: "d20", "2d6+3", "4d6kh3", "d%".
+namespace rolls
+
+/// Most dice one group may have, and most sides a die may have.
+pub const MOST_DICE: u64 = 1000
+pub const MOST_SIDES: u64 = 1_000_000
+
+/// The text isn't dice. `at` is the byte where it stopped making sense.
+@derive(Copy, Eq, Show)
+pub struct BadDice { at: u64 }
+
+@derive(Copy, Eq, Show)
+pub enum Keep { All, Highest(u64), Lowest(u64) }
+
+/// Some dice of one kind, or a plain number when `sides` is 0.
+@derive(Copy, Eq, Show)
+pub struct Group {
+    pub count: u64,
+    pub sides: u64,
+    pub keep: Keep,
+    /// It is taken off the total.
+    pub minus: bool,
+}
+
+@derive(Eq, Show)
+pub struct Dice { pub groups: Vec<Group> }
+
+@derive(Copy, Eq, Show)
+pub struct Die { pub sides: u64, pub value: u64, pub kept: bool, pub minus: bool }
+
+/// A roll: its total, and each die in the order it was thrown.
+@derive(Eq, Show)
+pub struct Throw { pub total: i64, pub dice: Vec<Die> }
+
+priv fn is_space(b: u8) -> bool { b == ' ' || b == '\t' }
+
+/// The number at `at`, and where it ends. Nothing there gives `missing`.
+priv fn number(s: str, at: u64, missing: u64, most: u64) -> (u64, u64) fails { BadDice } {
+    let end = digits(s, at)
+    if end == at { return (missing, at) }
+    if end - at > 7 { fail BadDice { at } }
+    let n = std.num.parse_u64(s[at..end]) ?? 0
+    if n > most { fail BadDice { at } }
+    (n, end)
+}
+
+/// Reads dice: groups such as "4d6", "d20" and "3", with "+" or "-" between them. "d%" has a hundred
+/// sides. "kh3" keeps the three highest of a group and "kl1" the lowest; "k3" is short for "kh3".
+pub fn parse_dice(text: str) -> Dice fails { BadDice } {
+    let s = std.text.lower(text)
+    let groups: Vec<Group> = []
+    let at = spaces(s, 0)
+    let minus = false
+    if at < s.len() && s.byte(at) == '-' { minus = true; at = spaces(s, at + 1) }
+    while true {
+        let start = at
+        let n = number(s, at, 1, MOST_SIDES)?
+        at = n.1
+        if at < s.len() && s.byte(at) == 'd' {
+            if n.0 == 0 || n.0 > MOST_DICE { fail BadDice { at: start } }
+            at += 1
+            let sides: (u64, u64) = (100, at + 1)
+            if at >= s.len() || s.byte(at) != '%' { sides = number(s, at, 0, MOST_SIDES)? }
+            if sides.0 == 0 { fail BadDice { at } }
+            at = sides.1
+            let keep = Keep.All
+            if at < s.len() && s.byte(at) == 'k' {
+                at += 1
+                let low = at < s.len() && s.byte(at) == 'l'
+                if low || (at < s.len() && s.byte(at) == 'h') { at += 1 }
+                let k = number(s, at, 0, n.0)?
+                if k.0 == 0 { fail BadDice { at } }
+                keep = if low { Keep.Lowest(k.0) } else { Keep.Highest(k.0) }
+                at = k.1
+            }
+            groups.push(Group { count: n.0, sides: sides.0, keep, minus })
+        } else {
+            if at == start { fail BadDice { at } }
+            groups.push(Group { count: n.0, sides: 0, keep: .All, minus })
+        }
+        at = spaces(s, at)
+        if at >= s.len() { break }
+        if s.byte(at) != '+' && s.byte(at) != '-' { fail BadDice { at } }
+        minus = s.byte(at) == '-'
+        at = spaces(s, at + 1)
+    }
+    Dice { groups: move groups }
+}
+
+pub fn Dice.roll(d: Dice, mut rng: std.rand.Rng) -> Throw {
+    let out = Throw { total: 0, dice: [] }
+    for g in d.groups {
+        if g.sides == 0 {
+            out.total += if g.minus { -g.count.to_i64() } else { g.count.to_i64() }
+            continue
+        }
+        let from = out.dice.len()
+        for _i in 0..g.count {
+            out.dice.push(Die { sides: g.sides, value: rng.below(std.num.max(g.sides, 1)) + 1, kept: true, minus: g.minus })
+        }
+        match g.keep {
+            .All => (),
+            .Highest(n) => drop_dice(mut out.dice, from, n, true),
+            .Lowest(n) => drop_dice(mut out.dice, from, n, false),
+        }
+        for i in from..out.dice.len() {
+            let v = out.dice[i].value.to_i64()
+            if out.dice[i].kept { out.total += if g.minus { -v } else { v } }
+        }
+    }
+    out
+}
+
+/// Leaves `keep` of the dice after `from`. Of two that are equal, the earlier one stays.
+priv fn drop_dice(mut dice: Vec<Die>, from: u64, keep: u64, highest: bool) {
+    let order: Vec<u64> = []
+    for i in from..dice.len() { order.push(i) }
+    order.sort_by { (a: u64, b: u64) -> Ordering =>
+        let c = if highest { dice[b].value.cmp(dice[a].value) } else { dice[a].value.cmp(dice[b].value) }
+        if c == Ordering.Equal { a.cmp(b) } else { c }
+    }
+    for k in keep..order.len() {
+        let d = dice[order[k]]
+        d.kept = false
+        dice[order[k]] = d
+    }
+}
+
+/// The lowest and the highest total.
+pub fn Dice.range(d: Dice) -> (i64, i64) {
+    let low: i64 = 0
+    let high: i64 = 0
+    for g in d.groups {
+        let n = match g.keep { .All => g.count, .Highest(k) => k, .Lowest(k) => k }.to_i64()
+        let most = if g.sides == 0 { n } else { n * g.sides.to_i64() }
+        if g.minus { low -= most; high -= n } else { low += n; high += most }
+    }
+    (low, high)
+}
+
+/// Reads and rolls in one go.
+pub fn dice(mut rng: std.rand.Rng, text: str) -> i64 fails { BadDice } {
+    let d = parse_dice(text)?
+    d.roll(mut rng).total
+}

@@ -1,0 +1,27 @@
+# Tests every change, and adds each library to an empty project the way a user would.
+name: Test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with: { persist-credentials: false }
+      - name: Blood 0.0.30
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq clang lld
+          f=blood-0.0.30-linux-x86_64.tar.gz
+          curl -fsSL --retry 3 -o "/tmp/$f" "https://github.com/anomalyco/blood/releases/download/v0.0.30/$f"
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  /tmp/$f" | tee /tmp/sums | sha256sum -c
+          sed -i 's#/tmp/##' /tmp/sums
+          curl -fsSL --retry 3 -o /tmp/install.sh https://raw.githubusercontent.com/anomalyco/blood/c28f09053cb2fdabfd3bd6ee6aa8222ad3614309/tools/install/install.sh
+          sh /tmp/install.sh --version 0.0.30 --archive "/tmp/$f" --checksums /tmp/sums
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - run: blood check
+      - run: blood test
+      - run: ./try-adding.sh

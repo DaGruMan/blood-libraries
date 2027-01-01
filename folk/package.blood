@@ -1,0 +1,7 @@
+/// People and names, rolled from a seed.
+Package {
+    name: "folk"
+    version: "0.1.0"
+    src: "."
+    caps: []
+}

@@ -1,0 +1,7 @@
+/// Finds which known names a text uses, and which names it uses that nobody has recorded yet.
+Package {
+    name: "mentions"
+    version: "0.1.0"
+    src: "."
+    caps: []
+}

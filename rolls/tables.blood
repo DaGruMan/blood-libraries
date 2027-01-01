@@ -1,0 +1,142 @@
+/// Random tables out of plain text. Each line is a result. Lines may be numbered the way a printed
+/// table is, "1-3 Fog" and "4. Rain", and then the ranges say how likely each one is. A result can
+/// ask for a roll on another table by its name in braces, or for dice: "{2d6} wolves in the {weather}".
+namespace rolls
+
+@derive(Eq, Show)
+pub struct Row {
+    /// The numbers it comes up on, both included.
+    pub from: u64,
+    pub to: u64,
+    pub text: str,
+}
+
+/// What came up, and the number that was rolled for it.
+@derive(Eq, Show)
+pub struct Result { pub number: u64, pub text: str }
+
+/// How deep tables may ask for other tables, so that two that ask for each other come to an end.
+pub const DEEPEST: u64 = 8
+/// How many braces one roll may fill in, for tables that ask for each other several times over.
+pub const MOST_FILLED: u64 = 1000
+
+priv fn digits(s: str, at: u64) -> u64 { s.skip_bytes(at, |b: u8| -> bool { b >= '0' && b <= '9' }) }
+priv fn spaces(s: str, at: u64) -> u64 { s.skip_bytes(at, |b: u8| -> bool { b == ' ' || b == '\t' }) }
+
+/// The dash at `at`, which may be a long one, or `at` if there is none.
+priv fn dash(s: str, at: u64) -> u64 {
+    for d in ["-", "–", "—"] { if s[at..s.len()].starts_with(d) { return at + d.len() } }
+    at
+}
+
+/// Reads "4", "1-3", "4." or "1–3:" off the front of a line.
+priv fn numbered(line: str) -> Option<Row> {
+    let end = digits(line, 0)
+    if end == 0 || end > 6 { return .None }
+    let from = std.num.parse_u64(line[0..end]) ?? 0
+    let to = from
+    let at = end
+    let after = dash(line, spaces(line, end))
+    if after != spaces(line, end) {
+        let start = spaces(line, after)
+        let stop = digits(line, start)
+        if stop > start && stop - start <= 6 {
+            to = std.num.parse_u64(line[start..stop]) ?? 0
+            at = stop
+        }
+    }
+    if at < line.len() && (line.byte(at) == '.' || line.byte(at) == ':' || line.byte(at) == ')') { at += 1 }
+    let begin = spaces(line, at)
+    if begin == at || begin >= line.len() || to < from { return .None }
+    .Some(Row { from, to, text: line[begin..line.len()].trim() })
+}
+
+priv fn bare(line: str) -> str {
+    let t = line.trim()
+    for mark in ["- ", "* ", "• "] { if t.starts_with(mark) { return t[mark.len()..t.len()].trim() } }
+    t
+}
+
+/// The rows of a table. The numbers count only if they run from 1 without a gap. Otherwise they
+/// are part of the results, as in "2 wolves", and every line is as likely as the next.
+pub fn parse(text: str) -> Vec<Row> {
+    let plain: Vec<Row> = []
+    let counted: Vec<Row> = []
+    let next: u64 = 1
+    for line in text.lines() {
+        let t = bare(line)
+        if t.is_empty() { continue }
+        let n = plain.len() + 1
+        plain.push(Row { from: n, to: n, text: t.clone() })
+        if numbered(t) is .Some(r) {
+            if r.from == next { next = r.to + 1; counted.push(r.clone()) }
+        }
+    }
+    if counted.len() == plain.len() { counted } else { plain }
+}
+
+/// The highest number on the table, or 0 for an empty one.
+pub fn size(rows: Vec<Row>) -> u64 { if rows.is_empty() { 0 } else { rows[rows.len() - 1].to } }
+
+/// Tables that can ask for each other.
+pub struct Tables { priv by_name: Map<str, Vec<Row>> }
+
+pub fn Tables.new() -> Tables { Tables { by_name: Map.new<str, Vec<Row>>() } }
+
+priv fn key_of(name: str) -> str { std.text.lower(name.trim()) }
+
+/// Adds the table that [[parse]] reads from `text`, in place of an older one with that name. Names
+/// ignore case.
+pub fn Tables.add(mut t: Tables, name: str, text: str) { t.by_name.insert(key_of(name), parse(text)) }
+
+/// Rolls on table `name`. None if there is no such table, or nothing on it.
+pub fn Tables.roll(t: Tables, mut rng: std.rand.Rng, name: str) -> Option<Result> {
+    let room = MOST_FILLED
+    t.roll_at(mut rng, name, 0, mut room)
+}
+
+/// Fills in the braces of any text, as if it were a result.
+pub fn Tables.fill(t: Tables, mut rng: std.rand.Rng, text: str) -> str {
+    let room = MOST_FILLED
+    t.fill_at(mut rng, text, 0, mut room)
+}
+
+priv fn Tables.roll_at(t: Tables, mut rng: std.rand.Rng, name: str, depth: u64, mut room: u64) -> Option<Result> {
+    let .Some(rows) = t.by_name.get_view(key_of(name)) else { return .None }
+    if rows.is_empty() { return .None }
+    let number = rng.below(std.num.max(rows[rows.len() - 1].to, 1)) + 1
+    for r in rows {
+        if number >= r.from && number <= r.to { return .Some(Result { number, text: t.fill_at(mut rng, r.text, depth, mut room) }) }
+    }
+    .None
+}
+
+/// Puts a roll in place of everything in braces. What is neither a table nor dice stays as written.
+priv fn Tables.fill_at(t: Tables, mut rng: std.rand.Rng, text: str, depth: u64, mut room: u64) -> str {
+    let out = ""
+    let at: u64 = 0
+    while true {
+        let spot_a: Option<u64> = try text.find_from("{", at)
+        let .Some(a) = spot_a else { break }
+        let spot_b: Option<u64> = try text.find_from("}", a + 1)
+        let .Some(b) = spot_b else { break }
+        out.push(text[at..a])
+        at = b + 1
+        let inside = text[a + 1..b].clone()
+        if depth < DEEPEST && room > 0 {
+            room -= 1
+            if t.roll_at(mut rng, inside, depth + 1, mut room) is .Some(r) {
+                out.push(r.text)
+                continue
+            }
+            let thrown: Option<i64> = try dice(mut rng, inside)
+            if thrown is .Some(n) {
+                out.push("$n")
+                continue
+            }
+        }
+        out.push("{$inside}")
+    }
+    out.push(text[at..text.len()])
+    out
+}

@@ -1,0 +1,75 @@
+/// Choosing fairly, or unfairly on purpose.
+namespace rolls
+
+/// A generator of its own for `label`. Roll a world's rivers from `fork(seed, "rivers")` and its
+/// towns from `fork(seed, "towns")`, and changing how rivers are made leaves every town in place.
+pub fn fork(seed: u64, label: str) -> std.rand.Rng {
+    // FNV-1a over the label, mixed with the seed.
+    let h: u64 = 0xcbf29ce484222325
+    for i in 0..label.len() { h = (h ^ label.byte(i).to_u64()).wrapping_mul(0x100000001b3) }
+    std.rand.seeded(std.rand.splitmix_mix(seed.wrapping_add(std.rand.splitmix_mix(h))))
+}
+
+/// An index into `weights`, where one with weight 3 comes up three times as often as one with
+/// weight 1. None if they are all 0 or add up to more than a u64 holds.
+pub fn weighted(mut rng: std.rand.Rng, weights: [u64]) -> Option<u64> {
+    let sum: u64 = 0
+    for w in weights {
+        if w > std.u64.MAX - sum { return .None }
+        sum += w
+    }
+    if sum == 0 { return .None }
+    let left = rng.below(std.num.max(sum, 1))
+    for i in 0..weights.len() {
+        if left < weights[i] { return .Some(i) }
+        left -= weights[i]
+    }
+    .None
+}
+
+/// `k` different numbers below `n`, in the order they were drawn. Fewer if `n` is less than `k`.
+pub fn sample(mut rng: std.rand.Rng, n: u64, k: u64) -> Vec<u64> {
+    // Floyd's way needs memory for what is drawn, not for everything it is drawn from.
+    let want = std.num.min(n, k)
+    let seen: Set<u64> = Set.new<u64>()
+    let out: Vec<u64> = []
+    for top in n - want..n {
+        let x = rng.below(std.num.max(top + 1, 1))
+        if seen.insert(x) { out.push(x) } else {
+            let _ = seen.insert(top)
+            out.push(top)
+        }
+    }
+    rng.shuffle(mut out)
+    out
+}
+
+/// Hands out 0 to `size` - 1 in a random order, all of them before any comes again, and never the
+/// same one twice in a row. For barks, music and blocks, where real chance feels unfair.
+@derive(Eq, Show)
+pub struct Bag {
+    priv size: u64,
+    priv left: Vec<u64>,
+    priv last: Option<u64>,
+}
+
+pub fn Bag.new(size: u64) -> Bag { Bag { size, left: [], last: .None } }
+
+/// None only for an empty bag.
+pub fn Bag.next(mut b: Bag, mut rng: std.rand.Rng) -> Option<u64> {
+    if b.left.is_empty() {
+        for i in 0..b.size { b.left.push(i) }
+        rng.shuffle(mut b.left)
+        // They are taken from the end, so the one that would repeat goes somewhere before it.
+        let n = b.left.len()
+        if n > 1 && b.last == .Some(b.left[n - 1]) {
+            let k = rng.below(std.num.max(n - 1, 1))
+            let x = b.left[k]
+            b.left[k] = b.left[n - 1]
+            b.left[n - 1] = x
+        }
+    }
+    let got: Option<u64> = try b.left.pop()
+    if got is .Some(_) { b.last = got }
+    got
+}

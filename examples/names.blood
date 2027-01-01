@@ -1,0 +1,14 @@
+/// Links the names in a text, and finds the ones nobody has written down yet.
+namespace examples.names
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let people: Vec<str> = ["Mara Vell", "Tam", "The Salt Crown"]
+        let text = "Mara Vell slept at the Salt Crown. Tam's boat was gone, and Lady Corwen Ash with it."
+        let known = mentions.Index.new()
+        for i in 0..people.len() { known.add(people[i], i) }
+        std.sys.Stdio.write_out("$text\n")?
+        for hit in known.scan(text) { std.sys.Stdio.write_out("  ${people[hit.owner]}: ${hit.count}\n")? }
+        for name in mentions.unknown(text, people, 8) { std.sys.Stdio.write_out("  new: $name\n")? }
+    }
+}

@@ -1,0 +1,98 @@
+namespace recall
+
+fn house() -> Vec<Doc> {
+    [
+        Doc { about: "The car", text: "We sold the old van in March. The buyer paid cash and never sent the papers back." },
+        Doc { about: "Kitchen", text: "The tap drips. Nora repaired it twice. It still drips at night." },
+        Doc { about: "The flat", text: "The lease runs out on 30 June. Rent is due on the first. Mr. Okafor wants two months of notice." },
+    ]
+}
+
+fn first(q: str) -> str {
+    let found = search(house(), read(q, Words.english()), 3)
+    if found.is_empty() { "" } else { found[0].core.clone() }
+}
+
+test "other words for the same thing" {
+    assert first("when did we get rid of the vehicle, and who bought it").contains("van")
+    assert first("who fixed the tap") == "The tap drips. Nora repaired it twice."
+    assert first("when does my tenancy end").contains("30 June")
+}
+
+test "any ending of a word, and a name with a slip in it" {
+    assert stem("burning") == stem("burned")
+    assert stem("parties") == stem("party")
+    assert first("what did Mr. Okafro want").contains("Okafor")
+}
+
+test "what nobody wrote is not answered" {
+    assert first("where is the parrot").is_empty()
+    assert first("").is_empty()
+    assert search([], read("who is Nora", Words.english()), 3).is_empty()
+}
+
+test "the quote is from the text, and says what comes after" {
+    let f = search(house(), read("tap", Words.english()), 1)[0]
+    assert f.doc == 1
+    assert f.core == "The tap drips."
+    assert f.after == "Nora repaired it twice. It still drips at night."
+    assert f.covered > 90
+}
+
+test "your own words" {
+    let w = Words.english()
+    assert search(house(), read("Flurbel", w), 1).is_empty()
+    w.alike.push("flurbel tap")
+    assert search(house(), read("Flurbel", w), 1)[0].doc == 1
+}
+
+// ── Texts in order ───────────────────────────────────────────────────────────
+
+fn story() -> Vec<Doc> {
+    [
+        Doc { text: "On the road they met a boy who sold them a map. His name was Pip.", from: 1, to: 1, dated: true },
+        Doc { text: "A girl at the harbor asked for help. Her name was Wren.", from: 3, to: 3, dated: true },
+        Doc { about: "Hob Tanner", text: "Smith in Dunford.", from: 1, to: 3 },
+    ]
+}
+
+fn sessions() -> Words {
+    let w = Words.fantasy()
+    w.periods.push("session")
+    w
+}
+
+fn told(q: str) -> u64 { search(story(), read(q, sessions()), 3)[0].doc }
+
+test "when it was" {
+    assert told("what was the kid called that we met at the beginning") == 0
+    assert told("which child did they meet in session 3") == 1
+    assert told("what was the child called that came up recently") == 1
+    assert told("the blacksmith") == 2
+}
+
+test "a question about time alone gives the account of that time" {
+    let last = search(story(), read("what happened last session", sessions()), 3)
+    assert last.len() == 1 && last[0].doc == 1
+    assert search(story(), read("what happened in session 1", sessions()), 3)[0].doc == 0
+}
+
+test "without periods, words about time are words" {
+    assert read("when does the last session start", Words.english()).words == ["last", "session", "start"]
+    assert read("when does the last session start", sessions()).words.is_empty() == false
+    assert read("what happened last session", sessions()).when == When.Last
+}
+
+test "any text at all" (seed: u64) {
+    let rng = std.rand.seeded(seed)
+    let parts = ["a", "ss", "ied", "ing", "倀", "倀", "é", "’s", ". ", " ", "\n", "!", "“", "🩸", "\u{2000}", "session", "9", "99999999999999999999", "xes", "-", "B"]
+    for _i in 0..150 {
+        let a = ""
+        let b = ""
+        for _k in 0..rng.below(14) { a.push(parts[rng.below(parts.len())]) }
+        for _k in 0..rng.below(14) { b.push(parts[rng.below(parts.len())]) }
+        let docs: Vec<Doc> = [Doc { about: a.clone(), text: b.clone(), from: rng.below(3), to: rng.below(3) }, Doc { text: a.clone(), dated: true }]
+        for f in search(docs, read(b, sessions()), 5) { assert f.score > 0 && f.covered <= 100 }
+        for f in search(docs, read(a, sessions()), 1) { assert f.doc < 2 }
+    }
+}
