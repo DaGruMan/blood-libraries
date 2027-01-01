@@ -1,0 +1,17 @@
+/// Shows what was filled in on a PDF form: blood run examples.form.main -- form.pdf
+namespace examples.form
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.is_empty() { std.sys.Stdio.write_out("Name a PDF file.\n")?; return }
+        let data = std.sys.Fs.read(args[0])?
+        let fields = pdfform.read(data.view_of()) catch {
+            pdfform.Trouble.Locked => { std.sys.Stdio.write_out("It needs a password.\n")?; return },
+            pdfform.Trouble.TooBig => { std.sys.Stdio.write_out("It is too big.\n")?; return },
+            pdfform.Trouble.Unreadable => { std.sys.Stdio.write_out("It can't be read as a PDF.\n")?; return },
+        }
+        if fields.is_empty() { std.sys.Stdio.write_out("It has no boxes to fill in.\n")? }
+        for f in fields { std.sys.Stdio.write_out("page ${f.page}  ${f.name}: ${f.value}\n")? }
+    }
+}

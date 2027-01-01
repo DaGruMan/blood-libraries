@@ -1,6 +1,6 @@
 # Blood libraries
 
-Nine small libraries for [Blood](https://github.com/anomalyco/blood), taken out of
+Ten small libraries for [Blood](https://github.com/anomalyco/blood), taken out of
 [Lorebook](https://github.com/DaGruMan/lorebook), a campaign notebook written in it. Each one is a package of its own,
 so you add only what you need.
 
@@ -15,6 +15,7 @@ so you add only what you need.
 | [`tabletop`](tabletop/README.md) | Fifth edition character sheets, stat blocks, encounter difficulty and treasure |
 | [`srd`](srd/README.md) | The 330 creatures and 308 magic items of the SRD 5.2.1, for `tabletop` |
 | [`ogl`](ogl/README.md) | 297 more creatures for `tabletop`, under the Open Game License, which asks more of you than the others |
+| [`pdfform`](pdfform/README.md) | What somebody filled in on a PDF form: each box's name, value and place |
 
 They are pure Blood with `caps: []`: no files, no network, no clock and no C. Whatever is random comes from a seed, so the
 same seed always gives the same result.
@@ -27,7 +28,7 @@ same seed always gives the same result.
 blood pkg add github:DaGruMan/blood-libraries@v0.2.0 --path rolls --name rolls
 ```
 
-Put another library's name in both places to get that one. `atlas` brings `folk` with it, `srd` and `ogl` bring `tabletop` (add that too if you name its types), and `drafts` brings blood-web.
+Put another library's name in both places to get that one. `atlas` brings `folk` with it, `srd` and `ogl` bring `tabletop` (add that too if you name its types), `drafts` brings blood-web, and `pdfform` brings Blood's own `pdf`.
 
 ## Try them
 
@@ -38,6 +39,7 @@ blood run examples.night.main -- 7
 blood run examples.names.main
 blood run examples.map.main -- town 42 > town.svg
 blood run examples.fight.main -- 3 3 3 4
+blood run examples.form.main -- form.pdf
 ```
 
 ## Versions

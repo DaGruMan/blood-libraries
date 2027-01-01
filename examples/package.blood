@@ -3,6 +3,6 @@ Package {
     name: "examples"
     version: "0.1.0"
     src: "."
-    caps: [.Stdio, .Env]
-    deps: [Dep { name: "atlas" }, Dep { name: "folk" }, Dep { name: "mentions" }, Dep { name: "recall" }, Dep { name: "rolls" }, Dep { name: "srd" }, Dep { name: "tabletop" }]
+    caps: [.Stdio, .Env, .Fs]
+    deps: [Dep { name: "atlas" }, Dep { name: "folk" }, Dep { name: "mentions" }, Dep { name: "pdfform" }, Dep { name: "recall" }, Dep { name: "rolls" }, Dep { name: "srd" }, Dep { name: "tabletop" }]
 }
