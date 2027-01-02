@@ -14,7 +14,7 @@ let edge = stats.range()                     // (3, 18)
 ```
 
 `kh` keeps the highest and `kl` the lowest, `d%` has a hundred sides, and groups and numbers can be added and taken away.
-What isn't dice fails with `BadDice`, which says where.
+What isn't dice fails with `BadDice`, which says where, and so does a throw of more than 10,000 dice.
 
 ## Random tables
 
@@ -26,8 +26,8 @@ let r = t.roll(mut rng, "weather")                                // .Some(Resul
 let line = t.fill(mut rng, "A night of {weather}. You meet {meeting}.")
 ```
 
-One result on a line, with bullets or not. Lines numbered like a printed table are as likely as their range is wide. A name
-in braces rolls on that table, and dice in braces are thrown. Tables that ask for each other come to an end.
+One result on a line, with bullets or not. Lines numbered like a printed table are as likely as their range is wide, and `00` is a hundred. A name
+in braces rolls on that table, and dice in braces are thrown. Tables that ask for each other come to an end, and one roll brings in a megabyte of text at most.
 
 ## Picks
 
@@ -43,3 +43,8 @@ in braces rolls on that table, and dice in braces are thrown. Tables that ask fo
 spawn points. Whole numbers only.
 
 For terrain and textures, use Blood's own `noise` package.
+
+## Changes
+
+Since v0.2.0: `scatter` fills maps narrower than half the gap, where it used to leave most of them empty, so a seed gives other
+points there. In a d100 table, `00` is 100. `parse_dice` takes at most 10,000 dice, and `Tables.fill` writes at most 1 MB.

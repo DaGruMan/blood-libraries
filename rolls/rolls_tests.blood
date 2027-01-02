@@ -228,3 +228,47 @@ test "seeds give what they always gave" {
     let f = fork(1, "a")
     assert f.next() == 16434937685191996708
 }
+
+// ── Too much of everything ───────────────────────────────────────────────────
+
+test "all the dice together have a limit too" {
+    assert parse_dice("1000d6+1000d6")?.groups.len() == 2
+    let many = "1000d6"
+    for _i in 0..10 { many.push("+1000d6") }
+    assert bad_at(many) is .Some(_)
+}
+
+test "tables can't be made to write without end" {
+    let t = Tables.new()
+    let long = ""
+    for _i in 0..100_000 { long.push("x") }
+    let ask = ""
+    for _i in 0..900 { ask.push("{b}") }
+    t.add("a", ask)
+    t.add("b", long)
+    let rng = std.rand.seeded(1)
+    let .Some(r) = t.roll(mut rng, "a") else { assert false; return }
+    assert r.text.len() <= 1_000_000 + ask.len()
+}
+
+test "00 on a printed table is a hundred" {
+    let rows = parse("01-50 Fog\n51-95 Rain\n96-00 Snow")
+    assert rows.len() == 3 && rows[0].text == "Fog" && rows[2].from == 96 && rows[2].to == 100
+    assert size(parse("1-99 Nothing\n00 A dragon")) == 100
+}
+
+test "a strip that is narrower than the gap is filled along its length" {
+    for seed in 0u64..8 {
+        let rng = std.rand.seeded(seed)
+        assert scatter(mut rng, 100_000, 1, 1000).len() >= 45
+        assert scatter(mut rng, 50, 100_000, 1000).len() >= 45
+        assert scatter(mut rng, 300, 100_000, 1000).len() >= 45
+    }
+}
+
+test "a map that is only a little narrower than the gap comes out as it always has" {
+    let rng = std.rand.seeded(1)
+    let all = scatter(mut rng, 800, 20, 25)
+    assert all.len() == 28
+    assert all[0] == (65, 19) && all[1] == (31, 10) && all[2] == (101, 14)
+}

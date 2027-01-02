@@ -43,7 +43,7 @@ let packs = tabletop.suggest(mut rng, [3, 3, 3, 4], .High, ratings)   // which o
 ```
 
 `suggest` spends as much of the budget as it can without going over. It takes at most three kinds of creature and two for
-each character, and none rated above the lowest level in the party.
+each character, and none rated above the lowest level in the party. Creatures worth next to nothing are only picked when no others fit.
 
 ## Treasure
 
