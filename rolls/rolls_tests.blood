@@ -262,6 +262,7 @@ test "a strip that is narrower than the gap is filled along its length" {
         let rng = std.rand.seeded(seed)
         assert scatter(mut rng, 100_000, 1, 1000).len() >= 45
         assert scatter(mut rng, 50, 100_000, 1000).len() >= 45
+        assert scatter(mut rng, 300, 100_000, 1000).len() >= 45
     }
 }
 

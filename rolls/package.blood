@@ -1,7 +1,7 @@
 /// Dice, weighted picks, shuffle bags, random tables and evenly scattered points, all from a seed.
 Package {
     name: "rolls"
-    version: "0.1.0"
+    version: "0.2.0"
     src: "."
     caps: []
 }
