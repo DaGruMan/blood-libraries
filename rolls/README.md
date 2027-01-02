@@ -46,5 +46,5 @@ For terrain and textures, use Blood's own `noise` package.
 
 ## Changes
 
-0.2.0: `scatter` fills maps narrower than half the gap, where it used to leave most of them empty, so a seed gives other
+Since v0.2.0: `scatter` fills maps narrower than half the gap, where it used to leave most of them empty, so a seed gives other
 points there. In a d100 table, `00` is 100. `parse_dice` takes at most 10,000 dice, and `Tables.fill` writes at most 1 MB.
