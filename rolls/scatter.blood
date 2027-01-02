@@ -30,9 +30,9 @@ pub fn scatter(mut rng: std.rand.Rng, width: u64, height: u64, gap: u64) -> Vec<
     out.push(p)
     grid[p.1.to_u64() / size * cols + p.0.to_u64() / size] = 1
     open.push(0)
-    // On a strip narrower than the gap nearly every try would miss, so there they all land on it. Wider maps keep the
-    // simpler way, because the points a seed gives may not change.
-    let strip = width < apart || height < apart
+    // On a strip much narrower than the gap nearly every try would miss, so there they all land on it. Wider maps keep
+    // the simpler way, because the points a seed gives may not change.
+    let strip = width < apart / 8 || height < apart / 8
     while !open.is_empty() {
         let k = rng.below(std.num.max(open.len(), 1))
         let from = out[open[k]]

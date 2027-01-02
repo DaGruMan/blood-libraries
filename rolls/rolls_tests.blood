@@ -264,3 +264,10 @@ test "a strip that is narrower than the gap is filled along its length" {
         assert scatter(mut rng, 50, 100_000, 1000).len() >= 45
     }
 }
+
+test "a map that is only a little narrower than the gap comes out as it always has" {
+    let rng = std.rand.seeded(1)
+    let all = scatter(mut rng, 800, 20, 25)
+    assert all.len() == 28
+    assert all[0] == (65, 19) && all[1] == (31, 10) && all[2] == (101, 14)
+}
