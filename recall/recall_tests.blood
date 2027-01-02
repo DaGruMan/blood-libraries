@@ -96,3 +96,18 @@ test "any text at all" (seed: u64) {
         for f in search(docs, read(a, sessions()), 1) { assert f.doc < 2 }
     }
 }
+
+test "spaces and marks from other keyboards end a word" {
+    for text in ["The\u{a0}lantern\u{a0}broke.", "The «lantern» broke.", "The lantern\u{3000}broke."] {
+        assert search([Doc { text: text.clone() }], read("lantern", Words.english()), 1).len() == 1
+    }
+}
+
+test "any numbers will do for when something happened" {
+    let late = 1_800_000_000_000_000_000u64
+    let first = Doc { text: "", from: 1, to: 1 }
+    let last = Doc { text: "", from: late, to: late }
+    assert in_time(.Early, first, late) == 170 && in_time(.Early, last, late) == 100
+    assert in_time(.Late, first, late) == 100 && in_time(.Late, last, late) == 170
+    assert in_time(.Early, first, 3) == 170 && in_time(.Late, Doc { text: "", from: 2, to: 2 }, 3) == 135
+}

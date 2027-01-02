@@ -30,14 +30,17 @@ pub fn scatter(mut rng: std.rand.Rng, width: u64, height: u64, gap: u64) -> Vec<
     out.push(p)
     grid[p.1.to_u64() / size * cols + p.0.to_u64() / size] = 1
     open.push(0)
+    // On a strip narrower than the gap nearly every try would miss, so there they all land on it. Wider maps keep the
+    // simpler way, because the points a seed gives may not change.
+    let strip = width < apart || height < apart
     while !open.is_empty() {
         let k = rng.below(std.num.max(open.len(), 1))
         let from = out[open[k]]
         let found = false
         let tries: u64 = 0
         for _t in 0..MISSES {
-            let dx = rng.range_i64(-2 * far, 2 * far + 1)
-            let dy = rng.range_i64(-2 * far, 2 * far + 1)
+            let dx = if strip { within(mut rng, from.0, width.to_i64(), 2 * far) } else { rng.range_i64(-2 * far, 2 * far + 1) }
+            let dy = if strip { within(mut rng, from.1, height.to_i64(), 2 * far) } else { rng.range_i64(-2 * far, 2 * far + 1) }
             let d = dx * dx + dy * dy
             if d < far * far || d > 4 * far * far { continue }
             let x = from.0 + dx
@@ -58,6 +61,11 @@ pub fn scatter(mut rng: std.rand.Rng, width: u64, height: u64, gap: u64) -> Vec<
         }
     }
     out
+}
+
+/// A step of at most `reach` either way from `at` that stays between 0 and `size`.
+priv fn within(mut rng: std.rand.Rng, at: i64, size: i64, reach: i64) -> i64 {
+    rng.range_i64(std.num.max(-reach, -at), std.num.min(reach, size - 1 - at) + 1)
 }
 
 /// Some point is closer to (x, y) than `far`.

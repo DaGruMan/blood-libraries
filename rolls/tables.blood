@@ -19,6 +19,11 @@ pub struct Result { pub number: u64, pub text: str }
 pub const DEEPEST: u64 = 8
 /// How many braces one roll may fill in, for tables that ask for each other several times over.
 pub const MOST_FILLED: u64 = 1000
+/// How many bytes of other tables' results one roll may bring in.
+pub const MOST_WRITTEN: u64 = 1_000_000
+
+/// What is left of the two limits above.
+priv struct Room { braces: u64, bytes: u64 }
 
 priv fn digits(s: str, at: u64) -> u64 { s.skip_bytes(at, |b: u8| -> bool { b >= '0' && b <= '9' }) }
 priv fn spaces(s: str, at: u64) -> u64 { s.skip_bytes(at, |b: u8| -> bool { b == ' ' || b == '\t' }) }
@@ -29,11 +34,14 @@ priv fn dash(s: str, at: u64) -> u64 {
     at
 }
 
+/// A printed table writes 100 as "00".
+priv fn number_of(digits: str) -> u64 { if digits == "00" { 100 } else { std.num.parse_u64(digits) ?? 0 } }
+
 /// Reads "4", "1-3", "4." or "1–3:" off the front of a line.
 priv fn numbered(line: str) -> Option<Row> {
     let end = digits(line, 0)
     if end == 0 || end > 6 { return .None }
-    let from = std.num.parse_u64(line[0..end]) ?? 0
+    let from = number_of(line[0..end])
     let to = from
     let at = end
     let after = dash(line, spaces(line, end))
@@ -41,7 +49,7 @@ priv fn numbered(line: str) -> Option<Row> {
         let start = spaces(line, after)
         let stop = digits(line, start)
         if stop > start && stop - start <= 6 {
-            to = std.num.parse_u64(line[start..stop]) ?? 0
+            to = number_of(line[start..stop])
             at = stop
         }
     }
@@ -91,28 +99,34 @@ pub fn Tables.add(mut t: Tables, name: str, text: str) { t.by_name.insert(key_of
 
 /// Rolls on table `name`. None if there is no such table, or nothing on it.
 pub fn Tables.roll(t: Tables, mut rng: std.rand.Rng, name: str) -> Option<Result> {
-    let room = MOST_FILLED
+    let room = Room { braces: MOST_FILLED, bytes: MOST_WRITTEN }
     t.roll_at(mut rng, name, 0, mut room)
 }
 
 /// Fills in the braces of any text, as if it were a result.
 pub fn Tables.fill(t: Tables, mut rng: std.rand.Rng, text: str) -> str {
-    let room = MOST_FILLED
+    let room = Room { braces: MOST_FILLED, bytes: MOST_WRITTEN }
     t.fill_at(mut rng, text, 0, mut room)
 }
 
-priv fn Tables.roll_at(t: Tables, mut rng: std.rand.Rng, name: str, depth: u64, mut room: u64) -> Option<Result> {
+priv fn Tables.roll_at(t: Tables, mut rng: std.rand.Rng, name: str, depth: u64, mut room: Room) -> Option<Result> {
     let .Some(rows) = t.by_name.get_view(key_of(name)) else { return .None }
     if rows.is_empty() { return .None }
     let number = rng.below(std.num.max(rows[rows.len() - 1].to, 1)) + 1
     for r in rows {
-        if number >= r.from && number <= r.to { return .Some(Result { number, text: t.fill_at(mut rng, r.text, depth, mut room) }) }
+        if number >= r.from && number <= r.to {
+            if depth > 0 {
+                if r.text.len() > room.bytes { return .None }
+                room.bytes -= r.text.len()
+            }
+            return .Some(Result { number, text: t.fill_at(mut rng, r.text, depth, mut room) })
+        }
     }
     .None
 }
 
 /// Puts a roll in place of everything in braces. What is neither a table nor dice stays as written.
-priv fn Tables.fill_at(t: Tables, mut rng: std.rand.Rng, text: str, depth: u64, mut room: u64) -> str {
+priv fn Tables.fill_at(t: Tables, mut rng: std.rand.Rng, text: str, depth: u64, mut room: Room) -> str {
     let out = ""
     let at: u64 = 0
     while true {
@@ -123,8 +137,8 @@ priv fn Tables.fill_at(t: Tables, mut rng: std.rand.Rng, text: str, depth: u64, 
         out.push(text[at..a])
         at = b + 1
         let inside = text[a + 1..b].clone()
-        if depth < DEEPEST && room > 0 {
-            room -= 1
+        if depth < DEEPEST && room.braces > 0 {
+            room.braces -= 1
             if t.roll_at(mut rng, inside, depth + 1, mut room) is .Some(r) {
                 out.push(r.text)
                 continue

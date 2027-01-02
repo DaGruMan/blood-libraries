@@ -4,6 +4,8 @@ namespace rolls
 /// Most dice one group may have, and most sides a die may have.
 pub const MOST_DICE: u64 = 1000
 pub const MOST_SIDES: u64 = 1_000_000
+/// Most dice all the groups may have together.
+pub const MOST_THROWN: u64 = 10_000
 
 /// The text isn't dice. `at` is the byte where it stopped making sense.
 @derive(Copy, Eq, Show)
@@ -51,13 +53,15 @@ pub fn parse_dice(text: str) -> Dice fails { BadDice } {
     let groups: Vec<Group> = []
     let at = spaces(s, 0)
     let minus = false
+    let thrown: u64 = 0
     if at < s.len() && s.byte(at) == '-' { minus = true; at = spaces(s, at + 1) }
     while true {
         let start = at
         let n = number(s, at, 1, MOST_SIDES)?
         at = n.1
         if at < s.len() && s.byte(at) == 'd' {
-            if n.0 == 0 || n.0 > MOST_DICE { fail BadDice { at: start } }
+            if n.0 == 0 || n.0 > MOST_DICE || thrown + n.0 > MOST_THROWN { fail BadDice { at: start } }
+            thrown += n.0
             at += 1
             let sides: (u64, u64) = (100, at + 1)
             if at >= s.len() || s.byte(at) != '%' { sides = number(s, at, 0, MOST_SIDES)? }
